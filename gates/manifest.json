@@ -1,0 +1,402 @@
+{
+  "schema_version": 1,
+  "manual_sha256": "c4e3e173830b2e50118f16faddf8bef222f18db953473b83c07ff2f4e4cf62d5",
+  "cross_cutting_pages": [
+    2,
+    3,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    35,
+    36,
+    37
+  ],
+  "invalidation_policy": "Conservative: any source, lock, fixture, gate or environment change invalidates M00 and every successor. Evidence is excluded.",
+  "modules": [
+    {
+      "id": "M00",
+      "title": "Reproducible baseline and gate runner",
+      "specification_page": 21,
+      "requirements": "M00      Reproducible baseline and gate runner\n\n Build                        Inventory the repo. Compare upstream reuse, patch and replacement\n                              costs. Pin Sculta, Freefall, OpenBot and DeskDive commits, toolchains\n                              and licenses. Enforce page 20. Create gates/manifest.json, Makefile,\n                              runner and CI. No product features yet.\n\n Test to pass                 Run the positive fixture and deliberately fail a check. Prove skips, zero\n                              tests, missing artifacts, stale hashes and attempts to run M02 early all fail\n                              closed. Confirm two clean bootstraps resolve identical dependencies.\n\n Measure                      Record clean and cached bootstrap time, disk use, tool versions and\n                              memory baseline. Repeat each twice. Both must succeed.\n\n Evidence                     Environment manifest, upstream ledger, decision log, test registry and\n                              self-test transcripts. Verify M00 using its own runner.",
+      "implemented": true,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [
+        "tests.test_gate.GateTests.test_positive_fixture",
+        "tests.test_gate.GateTests.test_deliberate_failure",
+        "tests.test_gate.GateTests.test_skipped_check_rejected",
+        "tests.test_gate.GateTests.test_zero_tests_rejected",
+        "tests.test_gate.GateTests.test_missing_artifact_rejected",
+        "tests.test_gate.GateTests.test_stale_hash_rejected",
+        "tests.test_gate.GateTests.test_m02_early_rejected",
+        "tests.test_gate.GateTests.test_xfail_rejected",
+        "tests.test_gate.GateTests.test_unexpected_test_rejected",
+        "tests.test_gate.GateTests.test_duplicate_test_rejected",
+        "tests.test_gate.GateTests.test_threshold_failure_rejected",
+        "tests.test_gate.GateTests.test_nonfinite_metric_rejected",
+        "tests.test_gate.GateTests.test_empty_artifacts_rejected",
+        "tests.test_gate.GateTests.test_artifact_escape_rejected",
+        "tests.test_gate.GateTests.test_symlink_rejected",
+        "tests.test_gate.GateTests.test_nonzero_exit_rejected",
+        "tests.test_gate.GateTests.test_timeout_recorded",
+        "tests.test_gate.GateTests.test_source_change_invalidates",
+        "tests.test_gate.GateTests.test_evidence_excluded_from_source",
+        "tests.test_gate.GateTests.test_unknown_module_rejected",
+        "tests.test_gate.GateTests.test_single_writer",
+        "tests.test_gate.GateTests.test_atomic_index",
+        "tests.test_gate.GateTests.test_merge_requires_ci",
+        "tests.test_gate.GateTests.test_merge_requires_matching_source",
+        "tests.test_gate.GateTests.test_missing_chain_rejected",
+        "tests.test_gate.GateTests.test_no_self_hash",
+        "tests.test_gate.GateTests.test_interrupted_attempt_nonpassing",
+        "tests.test_gate.GateTests.test_ci_merge_workflow_positive_fixture",
+        "tests.test_gate.GateTests.test_ci_skipped_gate_blocks_merge",
+        "tests.test_gate.GateTests.test_ci_failed_gate_blocks_merge",
+        "tests.test_gate.GateTests.test_expired_ci_evidence_blocks_merge",
+        "tests.test_gate.GateTests.test_unprotected_branch_blocks_merge",
+        "tests.test_gate.GateTests.test_moved_default_branch_blocks_merge",
+        "tests.test_gate.GateTests.test_wrong_workflow_source_blocks_merge",
+        "tests.test_gate.GateTests.test_paginated_checks_block_merge",
+        "tests.test_gate.GateTests.test_real_gate_failure_preserves_attempt",
+        "tests.test_gate.GateTests.test_real_m02_rejection_has_no_attempt"
+      ],
+      "checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ]
+    },
+    {
+      "id": "M01",
+      "title": "Sculta geometry adapter",
+      "specification_page": 21,
+      "requirements": "M01      Sculta geometry adapter\n\n Build                        Build only the selected kernel and language libraries. Wrap session\n                              creation, typed evaluation, inspection and mesh extraction. Check server\n                              overlap before reusing any transport. Expose errors without panics.\n\n Test to pass                 Run applicable upstream suites. Generate a 100 x 50 x 20 mm block, cut\n                              a centred 10 mm through-hole and inspect bounds. Reject malformed\n                              syntax, impossible dimensions and unknown units. Failed edits must leave\n                              geometry and units unchanged.\n\n Measure                      Compare cold CLI and warm library evaluation on the same fixtures.\n                              Record p50, p95, peak RSS and output bytes. Require equal bounds\n                              within 1 mm and zero invalid meshes.\n\n Evidence                     Pinned adapter API, mesh fixtures, geometry measurements, rollback\n                              assertions and upstream patch diff.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M02",
+      "title": "Semantic scene and dependency graph",
+      "specification_page": 22,
+      "requirements": "M02      Semantic scene and dependency graph\n\n Build                        Implement command, geometry and scene seeds. Store stable IDs, layer\n                              purpose, typed parameters, constraints and ownership. Separate the\n                              object hierarchy from the dependency DAG. Use deterministic topological\n                              ordering.\n\n Test to pass                 Build the table fixture on page 10. At 1,400 mm expect leg centres at \u00b1620\n                              mm. Reject cycles, orphan references and locked dependent edits. Verify\n                              material changes preserve mesh hashes. Round-trip IDs and\n                              relationships.\n\n Measure                      Replay 100 edits on 50 objects. Check the exact changed-ID set for every\n                              edit. Zero unrelated mesh rebuilds on colour or transform edits.\n\n Evidence                     Versioned JSON Schema, fixture generator, golden object tree,\n                              dependency graph and per-edit invalidation trace.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M03",
+      "title": "Streaming statements and script editor API",
+      "specification_page": 22,
+      "requirements": "M03      Streaming statements and script editor API\n\n Build                        Define newline-delimited JSON operations with escaped strings. Buffer\n                              incomplete UTF-8 and JSON across reads. Compile validated operations\n                              to restricted Sculta statements. Expose reviewable recipes and typed\n                              script edits.\n\n Test to pass                 Split every fixture at every byte boundary and batch several records.\n                              Expect the same output as unsplit input. Reject incomplete final records,\n                              invalid types, disallowed imports, nonfinite values, excessive recursion\n                              and duplicate IDs with conflicting payloads.\n\n Measure                      Limit one record to 64 KiB and nesting to 16 levels. Test just below, at and\n                              above each limit. Run 10,000 seeded malformed inputs with zero crashes\n                              or unintended commits.\n\n Evidence                     Protocol corpus, parse traces, rejection codes, reproducible seed and\n                              accepted recipe examples.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M04",
+      "title": "Persistence and revision history",
+      "specification_page": 23,
+      "requirements": "M04      Persistence and revision history\n\n Build                        Create SQLite migrations, content-addressed assets and grouped\n                              undo/redo. Commit metadata and revision atomically. Stage new files\n                              before referencing them. Add checkpoint replay and archive restore.\n\n Test to pass                 Crash before and after commit and replay a duplicate request. Reopen\n                              exactly the old or new revision. Verify undo, redo, missing assets, invalid\n                              archive paths, migration rollback and restoration in a clean directory.\n\n Measure                      Run 1,000 small edits. Report database growth, checkpoint time and\n                              restore latency. Require identical canonical scene and asset hashes after\n                              restoration.\n\n Evidence                     Migration scripts, consistency checker, backup/restore instructions and\n                              crash-injection log.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M05",
+      "title": "Rust host and shared 3D editor",
+      "specification_page": 23,
+      "requirements": "M05      Rust host and shared 3D editor\n\n Build                        Serve a Svelte PWA and Three.js from Axum. Add health endpoint,\n                              project routes, selection, dimensions, script view, layer inspector,\n                              keyboard and touch controls. Provide make run and automatic teardown\n                              for smoke runs.\n\n Test to pass                 Start a release build on loopback. Create the table, select and resize it,\n                              undo, reload and export a project archive. Verify screen sizes 360 x 800\n                              and 1440 x 900, no clipped primary controls, correct axis orientation and\n                              no unhandled browser errors.\n\n Measure                      Measure stripped server, initial compressed web assets, idle RSS and\n                              edit-to-frame p95. Apply the distribution, idle and local editing budgets on\n                              page 14. Record all external helper sizes.\n\n Evidence                     Production build, browser automation, screenshots, health log,\n                              component-size breakdown and a rendered frame trace.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M06",
+      "title": "Pairing and multi-device synchronization",
+      "specification_page": 24,
+      "requirements": "M06      Pairing and multi-device synchronization\n\n Build                        Add trusted HTTPS, secure WebSockets, short-lived device codes and\n                              host approval. Serialize writes by revision. Transfer changed properties\n                              and missing mesh buffers only. Keep camera controls local.\n\n Test to pass                 Pair a real phone and desktop. Reject reused or expired codes and\n                              revoked clients. Race conflicting edits, disconnect, reconnect and replay\n                              duplicate events. Both clients must converge without overwriting a newer\n                              edit.\n\n Measure                      Send 100 edits over the reference LAN. Require round-trip p95 under 50\n                              ms. A colour change must deliver zero mesh bytes. Log network\n                              conditions and total bytes.\n\n Evidence                     Redacted connection trace, revision comparison, device matrix and\n                              bandwidth table.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M07",
+      "title": "WASM geometry parity",
+      "specification_page": 24,
+      "requirements": "M07      WASM geometry parity\n\n Build                        Compile the Rust domain and supported Sculta operations to WASM.\n                              Wrap sessions in a worker. Disable filesystem access. Define capability\n                              errors for unsupported operations.\n\n Test to pass                 Replay the native box, enclosure and assembly fixtures. Match IDs, units\n                              and bounds within 1 mm. Reject malformed inputs and stale worker\n                              results. Terminate and restart a stalled worker.\n\n Measure                      Record compressed module bytes, startup, transfer and peak memory.\n                              Keep the viewport interactive. Require no WASM download in connected\n                              mode.\n\n Evidence                     Native versus browser comparison and feature matrix.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M08",
+      "title": "Standalone desktop and phone",
+      "specification_page": 25,
+      "requirements": "M08      Standalone desktop and phone\n\n Build                        Implement IndexedDB storage, worker communication, service worker\n                              updates and explicit local branches. Use the same responsive PWA on\n                              tablet.\n\n Test to pass                 With the laptop host off, open cached app, create, edit, save and reopen a\n                              project on phone and desktop separately. Test storage denial, quota, two\n                              tabs, offline restart and rejoining a host.\n\n Measure                      Measure first load, cached startup and storage growth. Verify no server\n                              dependency for basic geometry and zero unapproved transfers.\n\n Evidence                     Real device videos, storage audit and archive import comparison.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M09",
+      "title": "Docker and deployment profiles",
+      "specification_page": 25,
+      "requirements": "M09      Docker and deployment profiles\n\n Build                        Deliver the image and Compose profiles on page 19. Run from a clean\n                              checkout. Keep all inference services optional.\n\n Test to pass                 Build, start, check health, create a project, restart and restore into a clean\n                              volume. Test CPU-only and failed health checks. Test all profile\n                              commands with available runners.\n\n Measure                      Record image size, cold start, idle and loaded memory. Verify no\n                              credentials or model files in layers. Enforce app process budgets\n                              independently.\n\n Evidence                     Image digest, SBOM, health logs and restore hashes.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M10",
+      "title": "Provider interfaces and access controls",
+      "specification_page": 26,
+      "requirements": "M10      Provider interfaces and access controls\n\n Build                        Implement capability discovery, BYOK storage, local endpoints and\n                              managed service identities. Use an isolated test gateway. Reserve spend\n                              before dispatch.\n\n Test to pass                 Test all four configuration choices, unsupported capability, budget denial,\n                              expiry, disconnect and simultaneous users. Use fixtures here. Live proofs\n                              follow at M11-M14.\n\n Measure                      Assert zero exposed credentials, cross-account responses or implicit paid\n                              fallbacks. Measure idle provider overhead and adapter load count.\n\n Evidence                     Redacted contract tests, threat review and billing ledger.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M11",
+      "title": "Subscription adapters from OpenBot",
+      "specification_page": 26,
+      "requirements": "M11      Subscription adapters from OpenBot\n\n Build                        Complete page 17 research. Use eligible OpenBot source where\n                              available. Pin code origin and replace agent-specific coupling with a direct\n                              provider interface.\n\n Test to pass                 Prove one eligible plan with a real authorized request, cancellation and\n                              disconnect. Test expiry and revocation. Verify ChatGPT, Gemini and other\n                              plan status separately. Deny unsupported plans.\n\n Measure                      Record connection and first response time. Require zero OpenBot runtime\n                              calls, copied secrets, silent charges or unrelated agent dependencies.\n\n Evidence                     Source-to-adapter map, rights review, eligibility matrix and sanitized\n                              request proof.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M12",
+      "title": "Unified and per-task model routing",
+      "specification_page": 27,
+      "requirements": "M12      Unified and per-task model routing\n\n Build                        Implement the page 18 settings, capability badges, per-project defaults\n                              and explicit overrides. Connect a real local endpoint, a cloud API and\n                              managed service.\n\n Test to pass                 Run a real request on each declared enabled route. Change provider\n                              mid-turn. Prove isolation and quota handling. Test single-model and split\n                              profiles. Exercise ASR and TTS routing contracts using fixtures until their\n                              live gates.\n\n Measure                      Log routing latency and usage. Require zero fallback billing surprises and\n                              no duplicate requests after retry.\n\n Evidence                     Provider matrix, quota tests, request IDs and error mappings.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M13",
+      "title": "Local AI and streaming modeling",
+      "specification_page": 27,
+      "requirements": "M13      Local AI and streaming modeling\n\n Build                        Select one locally licensed model using the page 35 protocol. Expose a\n                              provider trait, constrained decoding where available and per-turn\n                              cancellation. Route simple edits directly. Support optional cloud\n                              configuration with explicit consent. Use typed fixtures until M14.\n\n Test to pass                 Use recorded streams for parser faults and a real local endpoint for\n                              acceptance. Use the typed path. Require geometry before the final record\n                              for streamed multi-step cases. Test timeout, empty output, wrong target\n                              and provider loss. No silent cloud call.\n\n Measure                      Measure model load, first token, first complete operation, accuracy, RAM\n                              and VRAM. Require 27 of 30 correct final scenes and zero unvalidated\n                              commits. Direct edits must invoke no model.\n\n Evidence                     Model card, license, file digest, prompts, transcript-to-operation pairs,\n                              timing data and error analysis.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M14",
+      "title": "Streaming speech and fast commands",
+      "specification_page": 28,
+      "requirements": "M14      Streaming speech and fast commands\n\n Build                        Capture browser audio with permission. Normalize sample rate, segment\n                              speech, expose partial and final text. Compare streaming recognition\n                              against pause-triggered transcription. Add visible recording state, stop and\n                              typed fallback.\n\n Test to pass                 Run live microphone tests and the consented recordings on page 35.\n                              Include decimals, units, accents, silence, interruptions, denied permission\n                              and a disconnected microphone. An ambiguous dimension must be\n                              flagged before commit.\n\n Measure                      Require at least 27 of 30 correct normalized command interpretations,\n                              zero incorrect dimension commits and stop recognition on every dedicated\n                              stop fixture. Record partial latency and transcription error rate.\n\n Evidence                     Audio fixture IDs, expected and actual slots, device settings, microphone\n                              smoke log and latency distributions.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M15",
+      "title": "Concurrent drafts and corrections",
+      "specification_page": 28,
+      "requirements": "M15      Concurrent drafts and corrections\n\n Build                        Join speech, planning and geometry streams. Add a cancellable draft\n                              revision to every worker job. Keep draft geometry separate from\n                              authoritative state. Stop freezes, cancel discards, undo reverses the last\n                              accepted group.\n\n Test to pass                 Run 100 reordered correction races. Change 1.6 m to 1.4 m and deliver\n                              the older mesh last. Require zero stale commits or stale final frames.\n                              Show a preview before speech ends for every paced long-command\n                              fixture.\n\n Measure                      Apply both speech latency targets on page 14. Compare live operation\n                              with the end-of-prompt baseline. Verify all committed fixture dimensions\n                              and stable unrelated geometry.\n\n Evidence                     Timestamped speech, model and frame traces, screen recording, race log\n                              and baseline comparison.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M16",
+      "title": "Live chat and scene-aware assistance",
+      "specification_page": 29,
+      "requirements": "M16      Live chat and scene-aware assistance\n\n Build                        Add streaming chat, project memory and Build, Edit, Explain and\n                              Brainstorm modes. Link answers to the active revision and selected\n                              objects.\n\n Test to pass                 Run typed and spoken examples in all modes. Require graph and history\n                              unchanged after 20 read-only requests. Preview an alternative, discard it,\n                              then apply once. Verify no cross-project context.\n\n Measure                      Measure first response and cancellation. Require all reported fixture\n                              dimensions to match the selected part or be explicitly unknown.\n\n Evidence                     Conversation fixtures, context budgets and revision diffs.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M17",
+      "title": "Spoken replies and voice independence",
+      "specification_page": 29,
+      "requirements": "M17      Spoken replies and voice independence\n\n Build                        Offer an optional English TTS route. Keep ASR active independently.\n                              Support mute, stop, interrupt and recovery. Require visible microphone\n                              status even with chat closed.\n\n Test to pass                 On desktop, tablet and phone test ASR with TTS off, on and interrupted.\n                              Deny microphone permission and recover. Disable TTS and retest Build\n                              and Edit. Repeat in AR at M20.\n\n Measure                      Run ten playback interruptions per device. Zero self-triggered edits. Verify\n                              no TTS request or voice-pack download when disabled.\n\n Evidence                     Audio routing records, consent evidence and device test matrix.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M18",
+      "title": "Image-guided shape and material edits",
+      "specification_page": 30,
+      "requirements": "M18      Image-guided shape and material edits\n\n Build                        Support cropped image input, palette extraction and shape suggestions.\n                              Use a local vision adapter or deterministic contour fitting. Ask for scale,\n                              orientation and uncertain depth. Store source attribution and editable\n                              accepted parameters.\n\n Test to pass                 Test 12 labeled references covering shapes, finishes and ambiguous\n                              views. Reject corrupt or oversized images. Treat image text as untrusted.\n                              Preserve locked dimensions. Require an editable outline for each\n                              calibrated simple silhouette.\n\n Measure                      Measure preprocessing time, model RAM and contour fit. Require\n                              intersection over union of at least 0.90 on six clean calibrated silhouettes.\n                              No unconfirmed hidden measurement may become authoritative.\n\n Evidence                     Fixture rights, masks, overlay comparisons, uncertainty labels and privacy\n                              test logs.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M19",
+      "title": "Progressive renderer and exchange",
+      "specification_page": 30,
+      "requirements": "M19      Progressive renderer and exchange\n\n Build                        Add coarse previews, shared instances, PBR materials, lighting,\n                              progressive mesh detail and disposal. Import GLB as a bounded asset.\n                              Export entire committed scenes plus a separate editable archive.\n\n Test to pass                 Verify correct normals, textures and dimensions on fixed views. Review\n                              transparent glass, repeated legs and an asymmetric enclosure. Reimport\n                              exported GLB in an independent viewer. Confirm archive restoration\n                              preserves editable recipes.\n\n Measure                      Run the page 35 room workload on both devices. Meet frame-time\n                              budgets. After 100 load/unload cycles, require no retained\n                              application-owned mesh handles from closed scenes.\n\n Evidence                     Fixed-camera captures, visual checklist, frame timings, GPU resource\n                              counts and export round-trip report.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M20",
+      "title": "WebXR and camera fallback",
+      "specification_page": 31,
+      "requirements": "M20      WebXR and camera fallback\n\n Build                        Feature-detect immersive AR, surface hit testing, anchors and optional\n                              depth. Store the scene-to-tracking transform separately. Add manual\n                              camera overlay and orbit view. Keep voice edits connected during\n                              placement.\n\n Test to pass                 Test on a physical WebXR phone and an unsupported or\n                              capability-disabled client. Place a measured object, move around it, resize\n                              it by voice, interrupt tracking and realign. No silent scale change or\n                              commit from an unresolved hit.\n\n Measure                      Run 10 placements in each of three rooms at 2 m viewing distance.\n                              Proposed median position error under 5 cm per room. Report p95, drift\n                              and failures. Never replace physical tests with emulation.\n\n Evidence                     Device/browser matrix, reference measurements, spatial recordings with\n                              consent, fallback captures and drift tables.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M21",
+      "title": "Offline operation and failure recovery",
+      "specification_page": 31,
+      "requirements": "M21      Offline operation and failure recovery\n\n Build                        Enforce project authorization, bounded queueing, cancellation and data\n                              retention. Validate cloud consent through a controlled test endpoint.\n                              Protect credentials and validate project archives. Restore locally without\n                              internet.\n\n Test to pass                 Disable internet with LAN intact. Repeat voice, typed, image and save\n                              tasks using local dependencies. Simulate full disk, provider failure, quota\n                              exhaustion, rejected origins and session revocation. Verify no private data\n                              leaves the configured boundary. Test interrupted migrations, restore and\n                              explicit resolution of offline forks across modes.\n\n Measure                      Run a 30-minute mixed session. Require zero lost accepted edits,\n                              unapproved egress or unhandled crashes. Bound queue depth to\n                              configured limits. Confirm recovery after overload.\n\n Evidence                     Redacted network summary, failure matrix, recovery trace, consent\n                              checks and memory time series.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M22",
+      "title": "Responsive UX and accessibility",
+      "specification_page": 32,
+      "requirements": "M22      Responsive UX and accessibility\n\n Build                        Implement the full page 16 layout, keyboard and touch controls,\n                              screen-reader names, reduced motion, focus return, visible selection and\n                              confirmation flows.\n\n Test to pass                 Test 360 x 800, tablet portrait, phone landscape and desktop. Reach\n                              every command with keyboard or touch. No overlap of microphone, stop,\n                              undo or confirm with the virtual keyboard.\n\n Measure                      Record viewport response and frames during panel changes. Require\n                              zero blocked core controls and zero critical automated accessibility\n                              failures.\n\n Evidence                     Screenshots, keyboard checklist, touch recordings and accessibility\n                              report.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M23",
+      "title": "Mandatory English voice matrix",
+      "specification_page": 32,
+      "requirements": "M23      Mandatory English voice matrix\n\n Build                        Test actual microphones on desktop, phone, tablet and an immersive\n                              WebXR device. Cover standalone, paired and hosted. Include offline\n                              English commands on target standalone desktop and mobile.\n\n Test to pass                 Require create, resize, stop, cancel, explain and undo in every supported\n                              interactive mode. Test a local path and a cloud speech adapter. For offline\n                              command-only mode disclose unavailable chat and test a local facts\n                              response.\n\n Measure                      Repeat M14 scoring by device class. No text-only substitutions. Require\n                              zero stale commits and no microphone failure during AR placement.\n\n Evidence                     Hardware identifiers, active route, speech scores, permission recovery\n                              and device traces.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M24",
+      "title": "Resource optimization and endurance",
+      "specification_page": 33,
+      "requirements": "M24      Resource optimization and endurance\n\n Build                        Profile native, Docker and WASM separately. Cap queues, unload inactive\n                              models and dispose of replaced GPU buffers. Test adaptive quality\n                              without changing design dimensions.\n\n Test to pass                 Replay 100 model changes and 100 project switches. Exercise memory\n                              pressure and background resume. Verify exact geometry parity after\n                              quality reduction.\n\n Measure                      Enforce page 14 targets in declared profiles. Record browser memory,\n                              GPU use, model weights, full first-use download and total cold start in\n                              addition to application-only costs.\n\n Evidence                     Before/after profiles and full system cost table.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M25",
+      "title": "Supply chain and distribution review",
+      "specification_page": 33,
+      "requirements": "M25      Supply chain and distribution review\n\n Build                        Audit all copied files, native crates, browser packages, assets and models.\n                              Generate a component inventory and notices. Keep the product license\n                              decision explicitly open until resolved.\n\n Test to pass                 Check each distribution artifact against rights and attribution records.\n                              Audit dependencies and scan for secrets. Block any unresolved release\n                              obligation or unaddressed critical finding.\n\n Measure                      Require full provenance coverage and zero unauthorized embedded\n                              credentials or external agent runtimes. Record all excluded proprietary\n                              code.\n\n Evidence                     SBOM, notices, audited patch list, remediation and distribution record.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M26",
+      "title": "End-to-end evaluation",
+      "specification_page": 34,
+      "requirements": "M26      End-to-end evaluation\n\n Build                        Freeze the release candidate. Compare whole-prompt and streaming\n                              modes under matched conditions. Run the room, electronics enclosure\n                              and assembly workflows from page 36. Examine every missed target.\n\n Test to pass                 Repeat all required suites. Require all scripted acceptance workflows, no\n                              stale commits, correct dependency edits and successful desktop-to-phone\n                              continuity. Separate failed model trials from deterministic regression\n                              failures.\n\n Measure                      Enforce all page 14 budgets and page 35 comparative criteria. Publish\n                              actual total resource use. Diagnose regressions before proceeding. Do\n                              not discard failed trials or relabel results.\n\n Evidence                     Raw datasets, graphs, test inventory, reproduction commands, limitations,\n                              design decisions and final research analysis.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    },
+    {
+      "id": "M27",
+      "title": "Package and verify release",
+      "specification_page": 34,
+      "requirements": "M27      Package and verify release\n\n Build                        Produce a versioned local release with checksums, dependency notices,\n                              model setup, troubleshooting, sample projects and upgrade/restore\n                              instructions. Include source and build materials as required by applicable\n                              licenses.\n\n Test to pass                 Install from a clean directory on a fresh compatible Linux environment.\n                              Start, pair, create, edit, save, reopen, export and uninstall without deleting\n                              user projects. Rebuild from the locked source and verify equivalent\n                              outputs.\n\n Measure                      Repeat package and startup measurements. Confirm no omitted runtime\n                              dependencies, zero missing tests or invalid evidence and matching final\n                              artifact hashes. Run make verify after M27 evidence is sealed.\n\n Evidence                     Release archive, source ledger, SBOM, clean-install log, user manual,\n                              final report and gate index. Deliver privately unless publication is\n                              separately authorized.",
+      "implemented": false,
+      "dependency_paths": [
+        "**"
+      ],
+      "expected_tests": [],
+      "checks": []
+    }
+  ]
+}

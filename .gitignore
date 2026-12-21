@@ -1,0 +1,13 @@
+/reports/
+/.build/
+/.cache/
+__pycache__/
+*.pyc
+.env
+*.pem
+/models/
+/projects/
+/recordings/
+/node_modules/
+/target/
+/docs/execution-ledger.json

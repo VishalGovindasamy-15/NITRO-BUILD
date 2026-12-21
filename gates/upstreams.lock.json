@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "upstreams": [
+    {
+      "name": "sculta",
+      "url": "https://github.com/wrong-nebula/sculta.git",
+      "commit": "729f70ed2d481e4f271a4d2ef160ddcc878a7669",
+      "license": "GPL-3.0-or-later",
+      "toolchain_requirements": {
+        "rust_min": "1.82"
+      },
+      "files": {
+        "Cargo.toml": "1f4964619faf0f31b6c82b1bf7d5e269e22a1b7e55ac12b4edb69cfc585bb9f4",
+        "Cargo.lock": "43f2affb1a50227bdcfc322a3ebcc9cfaf004c8aafb627ef39d0a226b000c20d",
+        "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+        "crates/sculta-core/Cargo.toml": "24b09d762f856df0dbf4af2c2308b5f78f5fbeebd892faa4d364368ffcd7cf4b",
+        "crates/sculta-lang/Cargo.toml": "9770c1e784aaa2bc928aa1fd32ef1384765acee51242d6101d8540b05a6b2beb",
+        "crates/sculta-lang/src/lib.rs": "1137a26364f9cf462e877a66f4aceb5afdfc46d9ddf13cf1a3c33f0caafdee42",
+        "crates/sculta-server/Cargo.toml": "6deddc53f12593fcabdd0a08e5f179c164e8ad95bfbef452b447cbf690732502"
+      },
+      "integration_status": "research_only",
+      "copied_files": [],
+      "modifications": []
+    },
+    {
+      "name": "freefall",
+      "url": "https://github.com/walidboulanouar/freefall.git",
+      "commit": "67d375713405aab12cea4bc5eadab121d822af71",
+      "license": "MIT",
+      "toolchain_requirements": {
+        "python_min": "3.11"
+      },
+      "files": {
+        "pyproject.toml": "25cce1915d1489ae93538db6d46b4128575e8ce6fc2f9e48e2dcef3c1941df7f",
+        "LICENSE": "88609e5af51d7179633b2f967375596b4d99dc9f3c58d713d3be57b23ba9d9ad",
+        "src/freefall/audio/early.py": "5cf65fa71fb705aac0617d01d941f2924bbde2751a46cd34f9ac46b043579911",
+        "src/freefall/decide/local.py": "10b3b6b937d543ee8e77748bf53cb9963d5e3413f2716e5af3ce75b7fa57db91",
+        "scripts/brain-lock.txt": "f75cc2d584183906a63eac8c99b6e2815d24ebe09bbc2d431e53ec048aaf1685"
+      },
+      "integration_status": "research_only",
+      "copied_files": [],
+      "modifications": []
+    },
+    {
+      "name": "deskdive",
+      "url": "https://github.com/lymvista/DeskDive.git",
+      "commit": "e80f97468190952895000d6d43c1236844648c64",
+      "license": "MIT OR Apache-2.0",
+      "toolchain_requirements": {
+        "rust_min": "1.89"
+      },
+      "files": {
+        "Cargo.toml": "e2654126a17edcfe2ff3758709da5f726ed500cfe1b42d91990a86b4dac969fd",
+        "Cargo.lock": "31f00944377a0712c83d2b64dccf6ef8ff8fc30c686410ebda289c6bf72d30fa",
+        "LICENSE-MIT": "40f8dcde58755f5701edbca55b9c717905700e0b8347bd7295a3dd999c8f3b5a",
+        "LICENSE-APACHE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+        "src/models/brain/ollama.rs": "cc6ececc1798c16ac527a286b9fd4577d4a31bf9f19092439a49beb95fd11694",
+        "src/models/speech/openai.rs": "09871c51966be1f7175d11bc345de4bc89fc514d744e7cc2a6e839e64b3b465e"
+      },
+      "integration_status": "research_only",
+      "copied_files": [],
+      "modifications": []
+    },
+    {
+      "name": "openbot",
+      "url": "https://github.com/CopilotKit/OpenBot.git",
+      "commit": "9d046e09c3b1087fad8852f543d9f67b4ccffbd8",
+      "license": "MIT (app only; separately licensed services excluded)",
+      "toolchain_requirements": {
+        "rust_min": "1.90",
+        "bun": "1.4.5"
+      },
+      "files": {
+        "package.json": "f2df82a0fc17ecceae71547c72fb552d22327195b7e7aa254ded36f904541a82",
+        "bun.lock": "36a307323916ac937c892143df7df2901ff68651011a4b5a0edb4a45d0e4c7fe",
+        "LICENSE": "6d35a6bb107ae508da34636387f6208e75a6938e797bc0d5bfa9489d2ca95bad",
+        "desktop/src-tauri/Cargo.toml": "ff482d8cfa54b36d06e4898f3d5fa48a05e60eb20bc3cbeb12ab1b2f83b50b41",
+        "desktop/src-tauri/src/chatgpt_sign_in.rs": "c75e62603e32f0a299ddcd4bd73a8a55d3d13f63e632ee402370b32010afe00e",
+        "desktop/src-tauri/src/chatgpt_sign_in_tests.rs": "285dba34fa027db2a269f24e627bf9670bd3a50ec81d5445d5f763c803aa9302",
+        "desktop/src-tauri/src/provider_oauth.rs": "6b20d86011d868a1ed840e66e7cb168b156eb454374d1edb8fb1e3d0060752bb",
+        "desktop/src-tauri/src/loopback_redirect.rs": "83a8393e676b6bd2fa0cb428e5a4d3e4d30668882442338271241d9485ed1ee1"
+      },
+      "integration_status": "research_only",
+      "copied_files": [],
+      "modifications": []
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "module": "M00",
+  "python": "3.12.3",
+  "dependencies": [],
+  "resolution": "Python standard library only; venv without pip; no product dependencies installed",
+  "future_toolchains": {
+    "rust": "1.100.1",
+    "node": "25.5.0",
+    "npm": "11.8.0"
+  }
+}

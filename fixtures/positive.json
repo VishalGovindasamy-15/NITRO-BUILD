@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "case": "M00-positive",
+  "expected": "gate runner responds with the same fixture ID"
+}
