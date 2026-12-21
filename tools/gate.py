@@ -88,7 +88,8 @@ def source_files(root):
             path = Path(directory) / name
             relative = path.relative_to(root)
             if (relative.parts[0] in EXCLUDED or name.endswith(".pyc")
-                    or relative.as_posix() == "docs/execution-ledger.json"):
+                    or relative.as_posix() in {"docs/execution-ledger.json", "PROJECT_TRACKER.md",
+                                               "docs/execution-strategy.md", "gates/manual-pages.json", "gates/original-manifest.json"}):
                 continue
             if path.is_symlink():
                 raise GateError(f"Source symlink requires explicit review: {relative}")
@@ -176,6 +177,9 @@ def validate_merge_receipt(receipt, source):
 
 
 def precheck(module, manifest, index):
+    if (manifest.get("schema_version") == 2 or (ROOT / "gates/execution-plan.json").is_file()):
+        from tools import plan
+        return plan.precheck(module, plan.load_plan(ROOT), index)
     ids = [m["id"] for m in manifest["modules"]]
     if module not in ids:
         raise GateError(f"Unknown module {module}")
@@ -185,6 +189,10 @@ def precheck(module, manifest, index):
 
 
 def audit_chain(root, index, source, environment=None):
+    manifest_path = root / "gates/manifest.json"
+    if manifest_path.exists() and (read_json(manifest_path).get("schema_version") == 2 or (root / "gates/execution-plan.json").is_file()):
+        from tools import plan
+        return plan.audit_current(root, index, plan.load_plan(root))
     previous = None
     for module, entry in sorted(index.items()):
         relative = Path(entry["run"])
@@ -299,6 +307,9 @@ def benchmark():
 
 
 def validate_manifest(manifest):
+    if (manifest.get("schema_version") == 2 or (ROOT / "gates/execution-plan.json").is_file()):
+        from tools import plan
+        return plan.validate(plan.load_plan(ROOT), manifest, read_json(ROOT / "gates/coverage.json"), ROOT)
     if manifest.get("schema_version") != 1 or [m["id"] for m in manifest["modules"]] != [f"M{i:02}" for i in range(28)]:
         raise GateError("Ordered versioned 28-module manifest required")
     for module in manifest["modules"]:
@@ -372,6 +383,9 @@ def git_info():
 
 def gate_run(module):
     manifest = read_json(ROOT / "gates/manifest.json")
+    if (manifest.get("schema_version") == 2 or (ROOT / "gates/execution-plan.json").is_file()):
+        from tools import plan
+        return plan.run(module)
     validate_manifest(manifest)
     index_path = ROOT / "reports/index.json"
     precheck(module, manifest, read_json(index_path) if index_path.exists() else {})
@@ -457,6 +471,9 @@ def gate_run(module):
 
 def status(complete=False):
     manifest = read_json(ROOT / "gates/manifest.json")
+    if (manifest.get("schema_version") == 2 or (ROOT / "gates/execution-plan.json").is_file()):
+        from tools import plan
+        return plan.status(ROOT, complete)
     index_path = ROOT / "reports/index.json"
     index = read_json(index_path) if index_path.exists() else {}
     audit_chain(ROOT, index, source_fingerprint(ROOT), digest(environment_identity()))
@@ -472,13 +489,21 @@ def status(complete=False):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["doctor", "bootstrap", "status", "gate", "run", "smoke", "bench", "report", "verify", "build", "lint"])
-    parser.add_argument("--module", default="M00")
+    parser.add_argument("action", choices=["doctor", "bootstrap", "status", "gate", "run", "smoke", "bench", "report", "verify", "build", "lint", "tracker"])
+    parser.add_argument("--module", default="auto")
     parser.add_argument("--destination", type=Path, default=ROOT / ".build/venv")
     args = parser.parse_args()
     try:
+        phased = (read_json(ROOT / "gates/manifest.json").get("schema_version") == 2 or (ROOT / "gates/execution-plan.json").is_file())
+        if args.module == "auto":
+            from tools import plan
+            index = read_json(ROOT / "reports/index.json") if (ROOT / "reports/index.json").exists() else {}
+            args.module = next((s["id"] for s in plan.load_plan(ROOT)["checkpoints"] if index.get(s["id"], {}).get("state") != "MERGED_VERIFIED"), "M27") if phased else "M00"
         if args.action == "gate":
             gate_run(args.module)
+        elif args.action == "tracker":
+            from tools import plan
+            print(plan.tracker(ROOT))
         elif args.action in {"status", "verify"}:
             print(status(complete=args.action == "verify"))
         elif args.action == "bootstrap":
@@ -486,7 +511,7 @@ def main():
         elif args.action in {"doctor", "build", "lint"}:
             print(json.dumps(globals()[args.action](), indent=2))
         elif args.action in {"smoke", "bench"}:
-            if args.module != "M00":
+            if args.module not in {"M00", "PLAN"}:
                 raise GateError("Module command is unavailable before its verified implementation")
             print(json.dumps(smoke() if args.action == "smoke" else benchmark(), indent=2))
         elif args.action == "report":

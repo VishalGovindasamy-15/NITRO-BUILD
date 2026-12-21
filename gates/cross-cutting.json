@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "manual_sha256": "c4e3e173830b2e50118f16faddf8bef222f18db953473b83c07ff2f4e4cf62d5",
+  "pages": {
+    "1": {
+      "source_text_sha256": "f715ff3d7988bf5fb15082874f1354359f21bf3038755a4b48ea8abf2869743e",
+      "criteria": [
+        "P01-C01",
+        "P01-C02",
+        "P01-C03"
+      ]
+    },
+    "2": {
+      "source_text_sha256": "f23481ea0f3605f2ba6406bcb50ecc2508e42b19c69d06d540f760b665ad5ed9",
+      "criteria": [
+        "P02-C01",
+        "P02-C02",
+        "P02-C03",
+        "P02-C04",
+        "P02-C05"
+      ]
+    },
+    "3": {
+      "source_text_sha256": "af6ae4e4e20396d770c5a4e537d9c64d917118c75910e14dcf2a504a43f7a1f3",
+      "criteria": [
+        "P03-C01",
+        "P03-C02",
+        "P03-C03",
+        "P03-C04"
+      ]
+    },
+    "4": {
+      "source_text_sha256": "8277d3f98a31621beb9f85dfcfbaee2fd9d3f5afdd29887ee6f3df40bd91e59c",
+      "criteria": [
+        "P04-C01",
+        "P04-C02",
+        "P04-C03",
+        "P04-C04",
+        "P04-C05"
+      ]
+    },
+    "5": {
+      "source_text_sha256": "3db6f7c01090d5b35f739749a295581714870cdc714ddd55a38b99d9262805b6",
+      "criteria": [
+        "P05-C01",
+        "P05-C02",
+        "P05-C03",
+        "P05-C04",
+        "P05-C05"
+      ]
+    },
+    "6": {
+      "source_text_sha256": "c283b54bfb66843973f9c10495408f91950cdc56c43c5201bf7e90c62e234dbd",
+      "criteria": [
+        "P06-C01",
+        "P06-C02",
+        "P06-C03",
+        "P06-C04"
+      ]
+    },
+    "7": {
+      "source_text_sha256": "824dc92b7ee1e90dc09db8a006b89eee71bd8d18b1897feb69d3c3bf963fe52f",
+      "criteria": [
+        "P07-C01",
+        "P07-C02",
+        "P07-C03",
+        "P07-C04"
+      ]
+    },
+    "8": {
+      "source_text_sha256": "389e7848bf631bfb361a25a9de61ce14f7aebc23f446d75a5f58ad80501e34e4",
+      "criteria": [
+        "P08-C01",
+        "P08-C02",
+        "P08-C03",
+        "P08-C04",
+        "P08-C05"
+      ]
+    },
+    "9": {
+      "source_text_sha256": "0fc61fbb246d196648f7a20ff8295f5a56a559855e267b4f281910b1b3d70de5",
+      "criteria": [
+        "P09-C01",
+        "P09-C02",
+        "P09-C03",
+        "P09-C04",
+        "P09-C05"
+      ]
+    },
+    "10": {
+      "source_text_sha256": "12507bcbfb3019705f2b6f7d866fe0838a0e0cc90fd3194da0389bebfb15a062",
+      "criteria": [
+        "P10-C01",
+        "P10-C02",
+        "P10-C03",
+        "P10-C04",
+        "P10-C05"
+      ]
+    },
+    "11": {
+      "source_text_sha256": "74ccba09bd5a9d50acbb317c16a61b64187597ad750de820696750c336f0bf0f",
+      "criteria": [
+        "P11-C01",
+        "P11-C02",
+        "P11-C03",
+        "P11-C04",
+        "P11-C05"
+      ]
+    },
+    "12": {
+      "source_text_sha256": "9aef162bdb4aa0d30dd09a99e3568233f7f878b3bec54d917b720eb6af9d60a1",
+      "criteria": [
+        "P12-C01",
+        "P12-C02",
+        "P12-C03",
+        "P12-C04",
+        "P12-C05"
+      ]
+    },
+    "13": {
+      "source_text_sha256": "2cbb65be5ec3526c83ffdfeed6870fa67f327859777efc940e4acbc48a86eb3d",
+      "criteria": [
+        "P13-C01",
+        "P13-C02",
+        "P13-C03",
+        "P13-C04",
+        "P13-C05"
+      ]
+    },
+    "14": {
+      "source_text_sha256": "cf1127c49e8cf0a3c40bd3dcdf1853ab96c5542cf1e727047690a67d6f11cda6",
+      "criteria": [
+        "P14-C01",
+        "P14-C02",
+        "P14-C03",
+        "P14-C04"
+      ]
+    },
+    "15": {
+      "source_text_sha256": "eae4e0a2e926fe45ccc43afcbbcb4456e5dfd68f5f1f465180ea56cb10308e01",
+      "criteria": [
+        "P15-C01",
+        "P15-C02",
+        "P15-C03",
+        "P15-C04",
+        "P15-C05"
+      ]
+    },
+    "16": {
+      "source_text_sha256": "4732f1d70406d35c2641fa49c669cc9afa5dd3797d69c0bc3d99e9627c92169a",
+      "criteria": [
+        "P16-C01",
+        "P16-C02",
+        "P16-C03",
+        "P16-C04",
+        "P16-C05"
+      ]
+    },
+    "17": {
+      "source_text_sha256": "4f107f35c725e02437e5a1bac647241f6a39993c5e7236871484fa43e466307c",
+      "criteria": [
+        "P17-C01",
+        "P17-C02",
+        "P17-C03",
+        "P17-C04",
+        "P17-C05"
+      ]
+    },
+    "18": {
+      "source_text_sha256": "1cc3a48d109c125567230ff65bff3a1fa62cc758365cc2aa39dd9fc4bbea26c2",
+      "criteria": [
+        "P18-C01",
+        "P18-C02",
+        "P18-C03",
+        "P18-C04",
+        "P18-C05"
+      ]
+    },
+    "19": {
+      "source_text_sha256": "b7ea44dd2535e095d45bedab3af1b7f1ae6e52a8f5dad25b6f23de6a573d77b0",
+      "criteria": [
+        "P19-C01",
+        "P19-C02",
+        "P19-C03",
+        "P19-C04",
+        "P19-C05",
+        "P19-C06"
+      ]
+    },
+    "20": {
+      "source_text_sha256": "36371c941db2ea86015b60b4a7fb34bae3603ac06e736bb6416498df495f4525",
+      "criteria": [
+        "P20-C01",
+        "P20-C02",
+        "P20-C03",
+        "P20-C04",
+        "P20-C05",
+        "P20-C06"
+      ]
+    },
+    "35": {
+      "source_text_sha256": "a1a69286ef20de3168cdf215b4d5811b69e0e6b46b7b1eedddd667073eb32c8f",
+      "criteria": [
+        "P35-C01",
+        "P35-C02",
+        "P35-C03",
+        "P35-C04",
+        "P35-C05",
+        "P35-C06",
+        "P35-C07"
+      ]
+    },
+    "36": {
+      "source_text_sha256": "75a8358e63d7e0735986c05cfb8ab5d41d91111978639706d63e7f932986f0c9",
+      "criteria": [
+        "P36-C01",
+        "P36-C02",
+        "P36-C03",
+        "P36-C04",
+        "P36-C05",
+        "P36-C06"
+      ]
+    },
+    "37": {
+      "source_text_sha256": "51b6ec52c6c88aae5c990755a395e7ac06306df108ac3ab34b3c49f309b38ef8",
+      "criteria": [
+        "P37-C01",
+        "P37-C02",
+        "P37-C03",
+        "P37-C04",
+        "P37-C05",
+        "P37-C06"
+      ]
+    },
+    "38": {
+      "source_text_sha256": "22ffbbce26a331032f387884d2cf0b305b47b2ece20594c23ee00460bfa06b6c",
+      "criteria": [
+        "P38-C01",
+        "P38-C02"
+      ]
+    },
+    "39": {
+      "source_text_sha256": "6d6c255c2f325c704fcf8061c8a7de0498eb2858d455e43b4475391255a8193d",
+      "criteria": [
+        "P39-C01",
+        "P39-C02",
+        "P39-C03",
+        "P39-C04"
+      ]
+    }
+  }
+}

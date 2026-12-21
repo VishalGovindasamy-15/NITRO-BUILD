@@ -21,7 +21,7 @@ def github(path):
         return json.load(response)
 
 
-def validate_remote(pr, branch, checks, workflows, artifacts, head_sha, merge_sha):
+def validate_remote(pr, branch, checks, workflows, artifacts, head_sha, merge_sha, checkpoint="M00"):
     if not (pr.get("merged") is True and pr.get("merge_commit_sha") == merge_sha
             and pr.get("head", {}).get("sha") == head_sha
             and pr.get("base", {}).get("ref") == "main"
@@ -45,7 +45,7 @@ def validate_remote(pr, branch, checks, workflows, artifacts, head_sha, merge_sh
         raise gate.GateError("No successful source-bound PR gate workflow")
     run = max(matched, key=lambda r: r["id"])
     evidence = [a for a in artifacts.get("artifacts", [])
-                if a.get("name", "").startswith("M00-evidence-") and not a.get("expired")
+                if a.get("name", "").startswith(checkpoint + "-evidence-") and not a.get("expired")
                 and a.get("workflow_run", {}).get("id", run["id"]) == run["id"]
                 and a.get("digest") and a.get("size_in_bytes", 0) > 0]
     if not evidence:
@@ -56,11 +56,17 @@ def validate_remote(pr, branch, checks, workflows, artifacts, head_sha, merge_sh
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--pr", required=True, type=int)
+    parser.add_argument("--checkpoint", default="M00")
     parser.add_argument("--candidate-run", required=True, type=gate.Path)
     args = parser.parse_args()
     try:
         candidate = gate.read_json(args.candidate_run / "gate.json")
         gate.require_pass(candidate)
+        from tools import plan
+        execution = plan.load_plan(gate.ROOT)
+        gate.validate_result(candidate, plan.expected_tests(execution, args.checkpoint), args.candidate_run)
+        if candidate["module"] != args.checkpoint:
+            raise gate.GateError("Candidate attempt belongs to a different checkpoint")
         source = gate.source_fingerprint(gate.ROOT)
         if candidate["source_digest"] != source:
             raise gate.GateError("Candidate source differs from current integrated tree")
@@ -74,6 +80,9 @@ def main():
         if compare["exit_code"]:
             raise gate.GateError("Integrated tree differs from tested PR source; retest the updated candidate")
         branch = github("branches/main")
+        contexts = branch.get("protection", {}).get("required_status_checks", {}).get("contexts", [])
+        if "M00 cumulative gate" not in contexts:
+            raise gate.GateError("Required cumulative status check is not enforced")
         checks = github(f"commits/{head_sha}/check-runs?per_page=100")
         workflows = github(f"actions/runs?head_sha={head_sha}&per_page=100")
         matching = [r for r in workflows.get("workflow_runs", []) if r.get("path") == ".github/workflows/gates.yml"
@@ -82,8 +91,8 @@ def main():
             raise gate.GateError("No successful PR workflow")
         run_id = max(matching, key=lambda r: r["id"])["id"]
         artifacts = github(f"actions/runs/{run_id}/artifacts?per_page=100")
-        ci, evidence = validate_remote(pr, branch, checks, workflows, artifacts, head_sha, merge_sha)
-        integrated = gate.gate_run("M00")
+        ci, evidence = validate_remote(pr, branch, checks, workflows, artifacts, head_sha, merge_sha, args.checkpoint)
+        integrated = gate.gate_run(args.checkpoint)
         with gate.writer_lock(gate.ROOT / "reports"):
             index_path = gate.ROOT / "reports/index.json"
             index = gate.read_json(index_path)
@@ -93,10 +102,18 @@ def main():
                        "verified_utc": gate.utc(), "ci_artifacts": evidence,
                        "remote_evidence": {"pr": pr, "branch": branch, "checks": checks, "workflows": workflows}}
             gate.validate_merge_receipt(receipt, source)
-            gate.atomic_json(gate.ROOT / "reports/merges/M00.json", receipt)
-            index["M00"]["state"] = "MERGED_VERIFIED"
+            receipt_path = gate.ROOT / "reports/merges" / (args.checkpoint + ".json")
+            if receipt_path.exists() and gate.read_json(receipt_path).get("merge_sha") != merge_sha:
+                raise gate.GateError("Refusing to overwrite a historical merge receipt")
+            if receipt_path.exists():
+                gate.atomic_json(gate.ROOT / "reports/receipt-history" / args.checkpoint / (gate.file_hash(receipt_path) + ".json"),
+                                 gate.read_json(receipt_path))
+            gate.atomic_json(receipt_path, receipt)
+            index[args.checkpoint].update(state="MERGED_VERIFIED", receipt_digest=gate.file_hash(receipt_path),
+                                          pr_url=pr["html_url"], ci_url=ci["html_url"])
             gate.atomic_json(index_path, index)
-        print("M00 MERGED_VERIFIED; preserve reports/merges/M00.json in trusted durable storage")
+        plan.tracker(gate.ROOT)
+        print(f"{args.checkpoint} MERGED_VERIFIED; preserve reports/merges/{args.checkpoint}.json in trusted durable storage")
     except (gate.GateError, OSError, ValueError, KeyError) as exc:
         print(f"BLOCKED/FAIL: {exc}", file=sys.stderr)
         return 1

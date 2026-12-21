@@ -1,5 +1,35 @@
 # Engineering runbook
 
+## P1 scheduling amendment
+
+M00's original merged revision and receipt are retained. The approved strategy in docs/phased-execution.md changes scheduling only. The versioned execution plan in gates/execution-plan.json defines the exact phased prefix and predecessor edges; the original 28-module requirements remain in gates/manifest.json and the frozen original baseline manifest. See docs/requirement-coverage.md for named scheduled tests and split ownership.
+
+```sh
+make tracker
+make status
+make gate MODULE=PLAN
+make report MODULE=PLAN
+make verify
+```
+
+`make gate` defaults to the earliest checkpoint lacking a verified merge. A request to jump ahead fails before running a stage. The active engineering gate executes all cumulative registered tests; future product tests are explicitly scheduled and cannot count as executions. Only M00 and PLAN have executors at this amendment. All product build, upstream, browser, provider and physical-device tests must be registered at their implementation checkpoint; engineering fixtures cannot substitute for them.
+
+Historical receipts and current-code revalidation are separate. Preserve reports/merges/, receipt-history/, all attempts and the index. Source, test, lock, fixture, gate, declared dependency or environment changes can make current evidence stale. Rerun the cumulative checkpoint to recheck affected predecessors. Unknown dependencies must be declared or conservatively invalidated; unrelated work does not require merging unchanged modules again. Both halves of every split module must be MERGED_VERIFIED. Final verification cannot pass before all 28 originals and PLAN close.
+
+The root PROJECT_TRACKER.md is generated and ignored; attempts, make status, make tracker and merge verification refresh it. Its artifact copy is reports/PROJECT_TRACKER.md. Never edit the view to authorize advancement. Commit the last verified snapshot and receipt in the next PR, not the current run's generated progress. CI restores earlier proof from source-bound GitHub artifacts; a missing/expired/mismatched artifact blocks. Archive the access-controlled evidence before 90-day expiry.
+
+CI keeps `M00 cumulative gate` as the required status context. It reads active_checkpoint from the versioned plan, restores genuine predecessor evidence, builds/tests/audits and uploads all reports. A push of an actual merged PR to main additionally retrieves the successful PR candidate artifact and runs the integrated verifier. A failure blocks the main workflow and no verified receipt is emitted. Do not weaken protections or manually manufacture CI statuses.
+
+For local post-merge verification use the actual recovered candidate directory:
+
+```sh
+python3 -m tools.verify_merge --checkpoint PLAN --pr PR_NUMBER --candidate-run ACTUAL_RECOVERED_RUN_DIRECTORY
+```
+
+The placeholders above are documentation only; never execute them unchanged. Fetch both tested head and actual main, check out the integrated tree in a worktree, validate downloaded artifact digests, then run the command with real values. An integrated rerun must match the tested source tree, all required checks and retained CI artifacts. The historical M00 verifier remains available at its frozen original revision for auditing its original receipt.
+
+The instructions below document the original M00 baseline; P1 replaces only their numeric ordering and all-source fingerprint policy.
+
 M00 only. There is no studio or product release yet.
 
 Prerequisites: Linux, Git, Make and Python 3.12.3 with venv. No third-party Python packages. Rust 1.100.1 and Node 25.5.0 are pinned for later modules. No CUDA assumption or administrator access.

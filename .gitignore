@@ -11,3 +11,7 @@ __pycache__/
 /node_modules/
 /target/
 /docs/execution-ledger.json
+/PROJECT_TRACKER.md
+/docs/execution-strategy.md
+/gates/manual-pages.json
+/gates/original-manifest.json

@@ -1,0 +1,2315 @@
+{
+  "schema_version": 1,
+  "manual_sha256": "c4e3e173830b2e50118f16faddf8bef222f18db953473b83c07ff2f4e4cf62d5",
+  "requirements": [
+    {
+      "id": "M00.build",
+      "module": "M00",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M00",
+          "test_id": "checks.M00.provenance",
+          "state": "REGISTERED"
+        }
+      ],
+      "source_text_sha256": "545aec73794b47eb07f638685d9bbde721d1d8dde4ee12a28d94ba9505012ae2"
+    },
+    {
+      "id": "M00.acceptance",
+      "module": "M00",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M00",
+          "test_id": "checks.M00.tests",
+          "state": "REGISTERED"
+        }
+      ],
+      "source_text_sha256": "6cd336aa635044a0436c85f805aa10228531789ac4d36d1a245c710751d2acd1"
+    },
+    {
+      "id": "M00.measure",
+      "module": "M00",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M00",
+          "test_id": "checks.M00.benchmark",
+          "state": "REGISTERED"
+        }
+      ],
+      "source_text_sha256": "e029def934c2a09a6679dc768b90d205dbaff2fe75f143c315513c5eda3a1dce"
+    },
+    {
+      "id": "M00.evidence",
+      "module": "M00",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M00",
+          "test_id": "checks.M00.evidence",
+          "state": "REGISTERED"
+        }
+      ],
+      "source_text_sha256": "ceebba188d421782340bae14c59c2186a461f4cca1d443eb82ffdf518ee9e794"
+    },
+    {
+      "id": "M01.build",
+      "module": "M01",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M01",
+          "test_id": "acceptance.M01.M01_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "a036a4a821f9c79eaf9f3f28d9f0fcd2f78cf0d2144a7cafdbd173dc28661229"
+    },
+    {
+      "id": "M01.acceptance",
+      "module": "M01",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M01",
+          "test_id": "acceptance.M01.M01_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "c19cfa45f2599f255cbd694f80711302795348e7bc402b49d2396a3acf5f636f"
+    },
+    {
+      "id": "M01.measure",
+      "module": "M01",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M01",
+          "test_id": "acceptance.M01.M01_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "af5938113f1c71fab3528f38a728cbc38ab91587ff85b8038e2ce6bab8310af2"
+    },
+    {
+      "id": "M01.evidence",
+      "module": "M01",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M01",
+          "test_id": "acceptance.M01.M01_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "ac30e0756cd2c943f8790afc120b9a0c1fe39c70d138094508734eb60dcb90c9"
+    },
+    {
+      "id": "M02.build",
+      "module": "M02",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M02",
+          "test_id": "acceptance.M02.M02_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "971b7def749338bf38b6a2e1b35c6fa9a0a977114ddb43759732d487faa86450"
+    },
+    {
+      "id": "M02.acceptance",
+      "module": "M02",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M02",
+          "test_id": "acceptance.M02.M02_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "f6aa34d2ff6201ee594e7115195ca484dd3164ed4803c21b12e0a0281801116c"
+    },
+    {
+      "id": "M02.measure",
+      "module": "M02",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M02",
+          "test_id": "acceptance.M02.M02_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "fb55ad5c94f267b92bd8da7593ec240d59e3b8cb89f2f41de0c23ba3536548a6"
+    },
+    {
+      "id": "M02.evidence",
+      "module": "M02",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M02",
+          "test_id": "acceptance.M02.M02_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "98ecde34191e5ddf8e5d253fe7c68d8a99aefb803d3c7fa297c6ceda04b0411a"
+    },
+    {
+      "id": "M03.build",
+      "module": "M03",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M03",
+          "test_id": "acceptance.M03.M03_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "ece39cfb595fc1939553d78454ae7e5538611e5a3532fecc6e660562ead3976c"
+    },
+    {
+      "id": "M03.acceptance",
+      "module": "M03",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M03",
+          "test_id": "acceptance.M03.M03_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "1f99b3cd34a6e2a5670f59fc5b6aa474e8ad53cbb5898d60437450fcc2ee26a1"
+    },
+    {
+      "id": "M03.measure",
+      "module": "M03",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M03",
+          "test_id": "acceptance.M03.M03_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "711bc368e9a8225890f560afb46c2d8d698588e6ce342fa9764d6ea54f1adfc8"
+    },
+    {
+      "id": "M03.evidence",
+      "module": "M03",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M03",
+          "test_id": "acceptance.M03.M03_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "804c398e8d1c1e53c51c40904cc61219f6dc304a37cbe7f7c052dd5581e269ba"
+    },
+    {
+      "id": "M04.build",
+      "module": "M04",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M04",
+          "test_id": "acceptance.M04.M04_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "71294531bfacad82d41a588a3a6506b2bccaac4887d360e72b51326f913fe924"
+    },
+    {
+      "id": "M04.acceptance",
+      "module": "M04",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M04",
+          "test_id": "acceptance.M04.M04_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "fdfba851514d3747fd7539ddf3986a2a2f81a04af7f10b8e4fc3cc9a42611d4c"
+    },
+    {
+      "id": "M04.measure",
+      "module": "M04",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M04",
+          "test_id": "acceptance.M04.M04_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "2cbfcd4663ad5be95d87fdf2e423958623907b0426e442bbf766de4241de679f"
+    },
+    {
+      "id": "M04.evidence",
+      "module": "M04",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M04",
+          "test_id": "acceptance.M04.M04_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "47f2448ebd0fbee66bedc49d7b0923da3356c8026d9d9dc3bab0a5c8f6677c6a"
+    },
+    {
+      "id": "M05.build",
+      "module": "M05",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M05A",
+          "test_id": "acceptance.M05A.M05_build",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M05B",
+          "test_id": "acceptance.M05B.M05_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "8bf3c23dab1be1dc8bd9686eb4644dc65346064369160da87ab0bb95daf5c855"
+    },
+    {
+      "id": "M05.acceptance",
+      "module": "M05",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M05A",
+          "test_id": "acceptance.M05A.M05_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M05B",
+          "test_id": "acceptance.M05B.M05_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "22f52682c545b4a119dfcf76ad46eeda30c4b7afc614a1193d58ae3068a4489e"
+    },
+    {
+      "id": "M05.measure",
+      "module": "M05",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M05A",
+          "test_id": "acceptance.M05A.M05_measure",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M05B",
+          "test_id": "acceptance.M05B.M05_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "500a55ca052467b83920cce70ee95115a2eb022ee57cdc42d07f757e33f8fb0b"
+    },
+    {
+      "id": "M05.evidence",
+      "module": "M05",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M05A",
+          "test_id": "acceptance.M05A.M05_evidence",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M05B",
+          "test_id": "acceptance.M05B.M05_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "7c594fd8a9cf41fcfcf57992ae803f6dd44893635fc928b04169f069694bfdea"
+    },
+    {
+      "id": "M06.build",
+      "module": "M06",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M06",
+          "test_id": "acceptance.M06.M06_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "713b283c18f6dcb57d5f1838012852998056d5351fd341d246c8050f81f284d5"
+    },
+    {
+      "id": "M06.acceptance",
+      "module": "M06",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M06",
+          "test_id": "acceptance.M06.M06_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "2e657a49d91f39a883b69482a522f1987bb31218b9af4669158e963dbff59704"
+    },
+    {
+      "id": "M06.measure",
+      "module": "M06",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M06",
+          "test_id": "acceptance.M06.M06_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "10088b1a468667b00f211bd55fdcea40ac822144a9258e6546a54b9da5279706"
+    },
+    {
+      "id": "M06.evidence",
+      "module": "M06",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M06",
+          "test_id": "acceptance.M06.M06_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "c321d63d5ed27954be56c4907e7cdec65d24750f3d7ad52503d77d488ff15e24"
+    },
+    {
+      "id": "M07.build",
+      "module": "M07",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M07",
+          "test_id": "acceptance.M07.M07_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "9b9994af636d4722ddd7785e686e45313d378f3ea5054ef312febd286d6b03e0"
+    },
+    {
+      "id": "M07.acceptance",
+      "module": "M07",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M07",
+          "test_id": "acceptance.M07.M07_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "d62627a1367fc182a58e2d16d449a80f6150743552115271f81eb06b58ef3a9f"
+    },
+    {
+      "id": "M07.measure",
+      "module": "M07",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M07",
+          "test_id": "acceptance.M07.M07_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "0b19d6422dcf9e8f3dc0f165f7e8018e0c0ccbc6c6f0f33423a8a493e45b9d74"
+    },
+    {
+      "id": "M07.evidence",
+      "module": "M07",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M07",
+          "test_id": "acceptance.M07.M07_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "eea7d92b60aafc7112246528dbfc5f89ab1909a8faa67b37fd3e2d735f60a4e3"
+    },
+    {
+      "id": "M08.build",
+      "module": "M08",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M08",
+          "test_id": "acceptance.M08.M08_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "0f4ece221b63bcc45dec362e93736b12ca341b419b64eec70c12da7249b6198f"
+    },
+    {
+      "id": "M08.acceptance",
+      "module": "M08",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M08",
+          "test_id": "acceptance.M08.M08_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "0f44e69a59e51bf535c0cde12a14d714e216141712ba34e6ef38ded1c7063689"
+    },
+    {
+      "id": "M08.measure",
+      "module": "M08",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M08",
+          "test_id": "acceptance.M08.M08_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "c18cdba49dcec55ebc795fdd059d4cbe50a7de7bc23244227017e6d7ec08565d"
+    },
+    {
+      "id": "M08.evidence",
+      "module": "M08",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M08",
+          "test_id": "acceptance.M08.M08_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "fb9cf3111389f060b95b021d2ace4a42952f36dfaf23774add4d52d11b56b9db"
+    },
+    {
+      "id": "M09.build",
+      "module": "M09",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M09",
+          "test_id": "acceptance.M09.M09_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "06ada0d604e4a20b8e34e94dcfc9d84fcab56a85e827cfbd156089e203ca3148"
+    },
+    {
+      "id": "M09.acceptance",
+      "module": "M09",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M09",
+          "test_id": "acceptance.M09.M09_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "33412e7935b86b78f786423b7ea4092eb6c9f4b778c75e4b3aab64f93c730e11"
+    },
+    {
+      "id": "M09.measure",
+      "module": "M09",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M09",
+          "test_id": "acceptance.M09.M09_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "63461245b6f204fe7182a7d06917990417edd32e7b15b043391f8b53f2d8cd0d"
+    },
+    {
+      "id": "M09.evidence",
+      "module": "M09",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M09",
+          "test_id": "acceptance.M09.M09_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "52eca228979c7736f470e22c48cdfa54b9ac98adb19db9fa865bc524d508e722"
+    },
+    {
+      "id": "M10.build",
+      "module": "M10",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M10",
+          "test_id": "acceptance.M10.M10_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "ced966743303c863580f38457468b6898ef1be21ef51e45afa8813db08c41c33"
+    },
+    {
+      "id": "M10.acceptance",
+      "module": "M10",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M10",
+          "test_id": "acceptance.M10.M10_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "4846a726e3a378a6a40e1f965a9b4a3a3ac277a227781c130870098a67f676a6"
+    },
+    {
+      "id": "M10.measure",
+      "module": "M10",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M10",
+          "test_id": "acceptance.M10.M10_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "6131fb11f2dc689f08865ed1aaaf671ab28c5ad5968bed21945509bbcbe6588b"
+    },
+    {
+      "id": "M10.evidence",
+      "module": "M10",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M10",
+          "test_id": "acceptance.M10.M10_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "f007a97028db13c6fef1afebd15eca94791093fff1aec6748f5294be2de9fc3d"
+    },
+    {
+      "id": "M11.build",
+      "module": "M11",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M11",
+          "test_id": "acceptance.M11.M11_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "6d1e39f295bdb25b0704c926902ff2b49dc3dd28a73a5a09fa71477e9dd91029"
+    },
+    {
+      "id": "M11.acceptance",
+      "module": "M11",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M11",
+          "test_id": "acceptance.M11.M11_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "1eb07ae45038ec1020fc8ae5185d59105deafe637a71685bb671970d04cef464"
+    },
+    {
+      "id": "M11.measure",
+      "module": "M11",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M11",
+          "test_id": "acceptance.M11.M11_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "4aee4a63cf45e52fbd166c6bcc61e621e5236d1f70a154bcdfee3aa6f71d4148"
+    },
+    {
+      "id": "M11.evidence",
+      "module": "M11",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M11",
+          "test_id": "acceptance.M11.M11_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "11d726d9e9a1812856d0605b43f6a8a4b40c6f064c53093c67744dfef1224cdb"
+    },
+    {
+      "id": "M12.build",
+      "module": "M12",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M12A",
+          "test_id": "acceptance.M12A.M12_build",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M12B",
+          "test_id": "acceptance.M12B.M12_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "bb7fd765178447bfbba6eff5af93ad3f8cb37ab7de16f97364fbdfa451afd5be"
+    },
+    {
+      "id": "M12.acceptance",
+      "module": "M12",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M12A",
+          "test_id": "acceptance.M12A.M12_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M12B",
+          "test_id": "acceptance.M12B.M12_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "ef2791163e498462479c0d0eaa4a8c18fd24ce66d786d0272700608363d4398c"
+    },
+    {
+      "id": "M12.measure",
+      "module": "M12",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M12A",
+          "test_id": "acceptance.M12A.M12_measure",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M12B",
+          "test_id": "acceptance.M12B.M12_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "167828a5f0f45e4d8911726fbb4ffc7ad7e9593c3820fd5e3bdca260bc554ecd"
+    },
+    {
+      "id": "M12.evidence",
+      "module": "M12",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M12A",
+          "test_id": "acceptance.M12A.M12_evidence",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M12B",
+          "test_id": "acceptance.M12B.M12_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "199786c0fbb21d511a22f502d1448f47b957d1c7a7e81d9d6df1c715bf8b2827"
+    },
+    {
+      "id": "M13.build",
+      "module": "M13",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M13A",
+          "test_id": "acceptance.M13A.M13_build",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M13B",
+          "test_id": "acceptance.M13B.M13_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "ced2dc64dc6bb9ebc3c9731840e035b39eee490dcfc496ca1912436481fbfcde"
+    },
+    {
+      "id": "M13.acceptance",
+      "module": "M13",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M13A",
+          "test_id": "acceptance.M13A.M13_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M13B",
+          "test_id": "acceptance.M13B.M13_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "7f9e52425c3ff95831a93f8eb5d6cb11944ab9745bd0aaa063d111fca836cc9b"
+    },
+    {
+      "id": "M13.measure",
+      "module": "M13",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M13A",
+          "test_id": "acceptance.M13A.M13_measure",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M13B",
+          "test_id": "acceptance.M13B.M13_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "836c344f4eab0b32794e960829845855fd363d56289ef96fa63dd0c91b03c81b"
+    },
+    {
+      "id": "M13.evidence",
+      "module": "M13",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M13A",
+          "test_id": "acceptance.M13A.M13_evidence",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M13B",
+          "test_id": "acceptance.M13B.M13_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "e90882cda1b6ed89d610be682140c3053b52a067186e11a6033cdee2fed349da"
+    },
+    {
+      "id": "M14.build",
+      "module": "M14",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M14",
+          "test_id": "acceptance.M14.M14_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "eba99474215eaa4342cc6ab289569e87dd36414ef1b2756759535c988cad04af"
+    },
+    {
+      "id": "M14.acceptance",
+      "module": "M14",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M14",
+          "test_id": "acceptance.M14.M14_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.M14_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M23",
+          "test_id": "acceptance.M23.M14_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "c3c87a0e6dced19180081c4526d7e7663d154e018f0cd22dd3ce61f447fdb6b2"
+    },
+    {
+      "id": "M14.measure",
+      "module": "M14",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M14",
+          "test_id": "acceptance.M14.M14_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "00743648666886eb110f33f89633cc1938c41bd32792c4b804af03f30dd75518"
+    },
+    {
+      "id": "M14.evidence",
+      "module": "M14",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M14",
+          "test_id": "acceptance.M14.M14_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "8d48161c26cbdc7ae5a787057c7394222e9fd1a0060fc929d3fdbb322a060a01"
+    },
+    {
+      "id": "M15.build",
+      "module": "M15",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M15",
+          "test_id": "acceptance.M15.M15_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "66fa01fa56de47dde442ebac1dd91b50445361dc86a4a144cc66014da6910fbc"
+    },
+    {
+      "id": "M15.acceptance",
+      "module": "M15",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M15",
+          "test_id": "acceptance.M15.M15_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.M15_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M23",
+          "test_id": "acceptance.M23.M15_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "7ec4a6d04cc3085d7b61f6589f7dfef407a6233fff09f618e8b159a1d60b1769"
+    },
+    {
+      "id": "M15.measure",
+      "module": "M15",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M15",
+          "test_id": "acceptance.M15.M15_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "cf3a88b2cee987c6c96e86bda4396d31983a9bfc50340c20647cdf57c10d065f"
+    },
+    {
+      "id": "M15.evidence",
+      "module": "M15",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M15",
+          "test_id": "acceptance.M15.M15_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "42ff6f393750d5ae08a298bbb32a7c6a3f073c7eee91846d905d2888ee431a6f"
+    },
+    {
+      "id": "M16.build",
+      "module": "M16",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M16",
+          "test_id": "acceptance.M16.M16_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "eca62a131c9cf5d1f6e2c243f761f3ee0b27b3553d46b3fafd1426cb051a1e23"
+    },
+    {
+      "id": "M16.acceptance",
+      "module": "M16",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M16",
+          "test_id": "acceptance.M16.M16_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.M16_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M23",
+          "test_id": "acceptance.M23.M16_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "8924c055391e6e40c4378972f0548c37f404df9ac3543faec3499489af096e6b"
+    },
+    {
+      "id": "M16.measure",
+      "module": "M16",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M16",
+          "test_id": "acceptance.M16.M16_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "79f7bf8a332fe5ecfeea6fe3831325423a9f21d622ec196e8ab9051f688ae66a"
+    },
+    {
+      "id": "M16.evidence",
+      "module": "M16",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M16",
+          "test_id": "acceptance.M16.M16_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "e1993647dd67d85a77f91595600d1d5595882447ff52cc6b9f1577bb161d4ebb"
+    },
+    {
+      "id": "M17.build",
+      "module": "M17",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M17",
+          "test_id": "acceptance.M17.M17_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "11b91e96545a4683d9fa421c8d9139314ae4da6dc38fc0ee96f18c68a321acbc"
+    },
+    {
+      "id": "M17.acceptance",
+      "module": "M17",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M17",
+          "test_id": "acceptance.M17.M17_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.M17_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M23",
+          "test_id": "acceptance.M23.M17_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "df2bba91db696bd4eecbfc8996825ea4f06ad49ea785c52480840c28a423b999"
+    },
+    {
+      "id": "M17.measure",
+      "module": "M17",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M17",
+          "test_id": "acceptance.M17.M17_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "098d086b3fc3e0958d028aedbc342a78318b81a08d16af3866aac2386d276218"
+    },
+    {
+      "id": "M17.evidence",
+      "module": "M17",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M17",
+          "test_id": "acceptance.M17.M17_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "9e1948ff919a8cda103fb75f1dc82fc57bc489ff8cf5f806bfbc4507b40f9648"
+    },
+    {
+      "id": "M18.build",
+      "module": "M18",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M18",
+          "test_id": "acceptance.M18.M18_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "16fd2807d5a175bff573b754c2951b25fba784d933862ac7d97903582562a8dc"
+    },
+    {
+      "id": "M18.acceptance",
+      "module": "M18",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M18",
+          "test_id": "acceptance.M18.M18_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "7887b4634733b9c57faea3521ad37ed94436af750e8e3df4891f1dafad9da353"
+    },
+    {
+      "id": "M18.measure",
+      "module": "M18",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M18",
+          "test_id": "acceptance.M18.M18_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "c4f67817250610f9d1d28245cb380ef35693b10a0507d80950726956b44cd6a6"
+    },
+    {
+      "id": "M18.evidence",
+      "module": "M18",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M18",
+          "test_id": "acceptance.M18.M18_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "34ad5eaa51d8d0e3ae387a403a0215c489de92445159ff3c0ce9cc25f9da1696"
+    },
+    {
+      "id": "M19.build",
+      "module": "M19",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M19",
+          "test_id": "acceptance.M19.M19_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "08ad6c2c6d27fc28e1f145240faf5fa86e256fa93fc99182f8fe7aed2e706e87"
+    },
+    {
+      "id": "M19.acceptance",
+      "module": "M19",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M19",
+          "test_id": "acceptance.M19.M19_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "4144dc15775403c3081046686af6e5170197c11ebc2091250aad0a15e06f3449"
+    },
+    {
+      "id": "M19.measure",
+      "module": "M19",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M19",
+          "test_id": "acceptance.M19.M19_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "ed6a86f236070141f3e211685fa67d50c3c8c50e3f2f05aa42a0c1a8cc93d70b"
+    },
+    {
+      "id": "M19.evidence",
+      "module": "M19",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M19",
+          "test_id": "acceptance.M19.M19_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "d04fb0fe2e7cb1faa8ab7a1d8091c0bc0bf2887879e74b447595e9b29a6459c5"
+    },
+    {
+      "id": "M20.build",
+      "module": "M20",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.M20_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "c6c6e3c6bff7658c91409a48237d48cb9a809aa6eb0dd488cd2ed0f7b2a7198f"
+    },
+    {
+      "id": "M20.acceptance",
+      "module": "M20",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.M20_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "09e501705c3e056d09b487a58d3d92a4c68939636bc1f1032ad0b12c393775c7"
+    },
+    {
+      "id": "M20.measure",
+      "module": "M20",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.M20_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "8659ae301aff4a5089adfe808891ae4d5d195d4714653ddd136bcb6a2d389f82"
+    },
+    {
+      "id": "M20.evidence",
+      "module": "M20",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.M20_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "7b29e9f7a4c76d1450555e70798721a1b1b3363d02eec59ecbcbe43f70de7b17"
+    },
+    {
+      "id": "M21.build",
+      "module": "M21",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M21A",
+          "test_id": "acceptance.M21A.M21_build",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M21B",
+          "test_id": "acceptance.M21B.M21_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "cb455b842ade9f7b66a8d7ee6a41b951a5ad611661065140ee7173d94da41284"
+    },
+    {
+      "id": "M21.acceptance",
+      "module": "M21",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M21A",
+          "test_id": "acceptance.M21A.M21_acceptance",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M21B",
+          "test_id": "acceptance.M21B.M21_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "794e98498cbed2f6eeb44da64bc75f3e09affa50a6549fa17e394210efa31122"
+    },
+    {
+      "id": "M21.measure",
+      "module": "M21",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M21A",
+          "test_id": "acceptance.M21A.M21_measure",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M21B",
+          "test_id": "acceptance.M21B.M21_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "73313ebf193a0fae652e52ffbbe7cf2056c602d54dda473b58421514f83b7c01"
+    },
+    {
+      "id": "M21.evidence",
+      "module": "M21",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M21A",
+          "test_id": "acceptance.M21A.M21_evidence",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M21B",
+          "test_id": "acceptance.M21B.M21_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "def4b76ce048fa24a413d80d9130f43a3ee95e2da83486bf1d5416b75a676b90"
+    },
+    {
+      "id": "M22.build",
+      "module": "M22",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M22",
+          "test_id": "acceptance.M22.M22_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "1b384bad49da7acf3185c660c7332859e7cd2cb170f4f3ee7cf008229777277b"
+    },
+    {
+      "id": "M22.acceptance",
+      "module": "M22",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M22",
+          "test_id": "acceptance.M22.M22_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "01c245429d961ab29cb7b182e805d505995b2bc320f30bc667aabf52eace53cb"
+    },
+    {
+      "id": "M22.measure",
+      "module": "M22",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M22",
+          "test_id": "acceptance.M22.M22_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "f4361d99dd2481dc85335ed2c64a7d74ed10976998a9bbfdc01d0d5b9567f1d9"
+    },
+    {
+      "id": "M22.evidence",
+      "module": "M22",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M22",
+          "test_id": "acceptance.M22.M22_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "c3c6e57594d183896a3d51766c7d0f0f138dfddb05740646e44db477a59e111b"
+    },
+    {
+      "id": "M23.build",
+      "module": "M23",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M23",
+          "test_id": "acceptance.M23.M23_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "7063ffae6f8884bee269383cc2f95ebf5199cd8b1de1bb475513cba23d403df0"
+    },
+    {
+      "id": "M23.acceptance",
+      "module": "M23",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M23",
+          "test_id": "acceptance.M23.M23_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "853a15db2096020ce35fe8aab54a5969d90a276945fd11675686b81fd39c9a93"
+    },
+    {
+      "id": "M23.measure",
+      "module": "M23",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M23",
+          "test_id": "acceptance.M23.M23_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "9bab7e1fddb8da55c323a7363307ba9eee34c146aaa4cf48adf53e933a4800cd"
+    },
+    {
+      "id": "M23.evidence",
+      "module": "M23",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M23",
+          "test_id": "acceptance.M23.M23_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "5dd86ca0fd796c334fdbab5549dc6c90bd2b1a9170c68351269a0f183a4a7e49"
+    },
+    {
+      "id": "M24.build",
+      "module": "M24",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M24",
+          "test_id": "acceptance.M24.M24_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "d9d94c61909b9eaa320a091b5fa5d1070c539182a200a0e89964109e999e0c51"
+    },
+    {
+      "id": "M24.acceptance",
+      "module": "M24",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M24",
+          "test_id": "acceptance.M24.M24_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "f0324cb4683ddfcf8c638cb368a0e2151705789b5f0f521cbbce89ec8d7d63f8"
+    },
+    {
+      "id": "M24.measure",
+      "module": "M24",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M24",
+          "test_id": "acceptance.M24.M24_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "6fbd1dbe76437afcfd4208033c93e2656b972201488d8ac564509dd9a99d52f5"
+    },
+    {
+      "id": "M24.evidence",
+      "module": "M24",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M24",
+          "test_id": "acceptance.M24.M24_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "f566adca7c10e0720824406db8adfd203f7909d8da6d2088e47cb8dc936bc6e6"
+    },
+    {
+      "id": "M25.build",
+      "module": "M25",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M25",
+          "test_id": "acceptance.M25.M25_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "01e7063ff32abce812b296835738b374c1d7609bf0c1512b895ae9c6432d5f1e"
+    },
+    {
+      "id": "M25.acceptance",
+      "module": "M25",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M25",
+          "test_id": "acceptance.M25.M25_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "6be96efa0e3ca4b3ff1f7932153e7a6c0c3c7d66d015ec582f805fb5e38b5c34"
+    },
+    {
+      "id": "M25.measure",
+      "module": "M25",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M25",
+          "test_id": "acceptance.M25.M25_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "42281ac0654219d3abf0d86bf6f81222d503439a6d104f04ede9279af659681e"
+    },
+    {
+      "id": "M25.evidence",
+      "module": "M25",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M25",
+          "test_id": "acceptance.M25.M25_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "87713a29b4d05b65c4f868d70e18bd74a6c9850a65ccd5ea3d7b3d68faa0e69b"
+    },
+    {
+      "id": "M26.build",
+      "module": "M26",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M26",
+          "test_id": "acceptance.M26.M26_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "0975199f277e66e066929a16a55b107b4987dd3ea061a04a7c7092cbe48b17e3"
+    },
+    {
+      "id": "M26.acceptance",
+      "module": "M26",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M26",
+          "test_id": "acceptance.M26.M26_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "f726db29db2406959a05e867cc0d7fcc305f955085d869c7ac56f432a836defb"
+    },
+    {
+      "id": "M26.measure",
+      "module": "M26",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M26",
+          "test_id": "acceptance.M26.M26_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "b0844c89c82ec8179695eb67e74a2715b2d6e19b496fa4d2e6f5311dbea41451"
+    },
+    {
+      "id": "M26.evidence",
+      "module": "M26",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M26",
+          "test_id": "acceptance.M26.M26_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "f472394a782820113060f35f0d30c22906317c119a77e123869d917492ed8b53"
+    },
+    {
+      "id": "M27.build",
+      "module": "M27",
+      "category": "Build",
+      "assignments": [
+        {
+          "checkpoint": "M27",
+          "test_id": "acceptance.M27.M27_build",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "e77730e4316f750eb932abb938c15d78b276e7cca395e70aac2f09c55fe85c51"
+    },
+    {
+      "id": "M27.acceptance",
+      "module": "M27",
+      "category": "Test to pass",
+      "assignments": [
+        {
+          "checkpoint": "M27",
+          "test_id": "acceptance.M27.M27_acceptance",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "3a75562190cc90d87bddd2a86e81ce51f9b7446b3af5c3104fce324cc4bbc205"
+    },
+    {
+      "id": "M27.measure",
+      "module": "M27",
+      "category": "Measure",
+      "assignments": [
+        {
+          "checkpoint": "M27",
+          "test_id": "acceptance.M27.M27_measure",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "6a07d602da969d73d46fd96f763b08c2b221c8d5d9c66ca41453c09be8a7b183"
+    },
+    {
+      "id": "M27.evidence",
+      "module": "M27",
+      "category": "Evidence",
+      "assignments": [
+        {
+          "checkpoint": "M27",
+          "test_id": "acceptance.M27.M27_evidence",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "3857178aeb002dafd497c18cec45f45d4204b4b505789aa9e077d8d0a44d29b8"
+    },
+    {
+      "id": "PAGE-01",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M27",
+          "test_id": "acceptance.M27.manual_page_01",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "f715ff3d7988bf5fb15082874f1354359f21bf3038755a4b48ea8abf2869743e",
+      "criterion_ids": [
+        "P01-C01",
+        "P01-C02",
+        "P01-C03"
+      ]
+    },
+    {
+      "id": "PAGE-02",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "PLAN",
+          "test_id": "checks.PLAN.coverage",
+          "state": "REGISTERED"
+        }
+      ],
+      "source_text_sha256": "f23481ea0f3605f2ba6406bcb50ecc2508e42b19c69d06d540f760b665ad5ed9",
+      "criterion_ids": [
+        "P02-C01",
+        "P02-C02",
+        "P02-C03",
+        "P02-C04",
+        "P02-C05"
+      ]
+    },
+    {
+      "id": "PAGE-03",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "PLAN",
+          "test_id": "checks.PLAN.coverage",
+          "state": "REGISTERED"
+        }
+      ],
+      "source_text_sha256": "af6ae4e4e20396d770c5a4e537d9c64d917118c75910e14dcf2a504a43f7a1f3",
+      "criterion_ids": [
+        "P03-C01",
+        "P03-C02",
+        "P03-C03",
+        "P03-C04"
+      ]
+    },
+    {
+      "id": "PAGE-04",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M05A",
+          "test_id": "acceptance.M05A.manual_page_04",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M14",
+          "test_id": "acceptance.M14.manual_page_04",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M18",
+          "test_id": "acceptance.M18.manual_page_04",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M08",
+          "test_id": "acceptance.M08.manual_page_04",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.manual_page_04",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "8277d3f98a31621beb9f85dfcfbaee2fd9d3f5afdd29887ee6f3df40bd91e59c",
+      "criterion_ids": [
+        "P04-C01",
+        "P04-C02",
+        "P04-C03",
+        "P04-C04",
+        "P04-C05"
+      ]
+    },
+    {
+      "id": "PAGE-05",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M05B",
+          "test_id": "acceptance.M05B.manual_page_05",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M06",
+          "test_id": "acceptance.M06.manual_page_05",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M18",
+          "test_id": "acceptance.M18.manual_page_05",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.manual_page_05",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "3db6f7c01090d5b35f739749a295581714870cdc714ddd55a38b99d9262805b6",
+      "criterion_ids": [
+        "P05-C01",
+        "P05-C02",
+        "P05-C03",
+        "P05-C04",
+        "P05-C05"
+      ]
+    },
+    {
+      "id": "PAGE-06",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M15",
+          "test_id": "acceptance.M15.manual_page_06",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "c283b54bfb66843973f9c10495408f91950cdc56c43c5201bf7e90c62e234dbd",
+      "criterion_ids": [
+        "P06-C01",
+        "P06-C02",
+        "P06-C03",
+        "P06-C04"
+      ]
+    },
+    {
+      "id": "PAGE-07",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M05A",
+          "test_id": "acceptance.M05A.manual_page_07",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M15",
+          "test_id": "acceptance.M15.manual_page_07",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M04",
+          "test_id": "acceptance.M04.manual_page_07",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "824dc92b7ee1e90dc09db8a006b89eee71bd8d18b1897feb69d3c3bf963fe52f",
+      "criterion_ids": [
+        "P07-C01",
+        "P07-C02",
+        "P07-C03",
+        "P07-C04"
+      ]
+    },
+    {
+      "id": "PAGE-08",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M01",
+          "test_id": "acceptance.M01.manual_page_08",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M05A",
+          "test_id": "acceptance.M05A.manual_page_08",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M14",
+          "test_id": "acceptance.M14.manual_page_08",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M13A",
+          "test_id": "acceptance.M13A.manual_page_08",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M07",
+          "test_id": "acceptance.M07.manual_page_08",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M09",
+          "test_id": "acceptance.M09.manual_page_08",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "389e7848bf631bfb361a25a9de61ce14f7aebc23f446d75a5f58ad80501e34e4",
+      "criterion_ids": [
+        "P08-C01",
+        "P08-C02",
+        "P08-C03",
+        "P08-C04",
+        "P08-C05"
+      ]
+    },
+    {
+      "id": "PAGE-09",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M01",
+          "test_id": "acceptance.M01.manual_page_09",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M14",
+          "test_id": "acceptance.M14.manual_page_09",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M13A",
+          "test_id": "acceptance.M13A.manual_page_09",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M25",
+          "test_id": "acceptance.M25.manual_page_09",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "0fc61fbb246d196648f7a20ff8295f5a56a559855e267b4f281910b1b3d70de5",
+      "criterion_ids": [
+        "P09-C01",
+        "P09-C02",
+        "P09-C03",
+        "P09-C04",
+        "P09-C05"
+      ]
+    },
+    {
+      "id": "PAGE-10",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M02",
+          "test_id": "acceptance.M02.manual_page_10",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M04",
+          "test_id": "acceptance.M04.manual_page_10",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "12507bcbfb3019705f2b6f7d866fe0838a0e0cc90fd3194da0389bebfb15a062",
+      "criterion_ids": [
+        "P10-C01",
+        "P10-C02",
+        "P10-C03",
+        "P10-C04",
+        "P10-C05"
+      ]
+    },
+    {
+      "id": "PAGE-11",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M03",
+          "test_id": "acceptance.M03.manual_page_11",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M04",
+          "test_id": "acceptance.M04.manual_page_11",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M06",
+          "test_id": "acceptance.M06.manual_page_11",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "74ccba09bd5a9d50acbb317c16a61b64187597ad750de820696750c336f0bf0f",
+      "criterion_ids": [
+        "P11-C01",
+        "P11-C02",
+        "P11-C03",
+        "P11-C04",
+        "P11-C05"
+      ]
+    },
+    {
+      "id": "PAGE-12",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M01",
+          "test_id": "acceptance.M01.manual_page_12",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M18",
+          "test_id": "acceptance.M18.manual_page_12",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M19",
+          "test_id": "acceptance.M19.manual_page_12",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M20",
+          "test_id": "acceptance.M20.manual_page_12",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "9aef162bdb4aa0d30dd09a99e3568233f7f878b3bec54d917b720eb6af9d60a1",
+      "criterion_ids": [
+        "P12-C01",
+        "P12-C02",
+        "P12-C03",
+        "P12-C04",
+        "P12-C05"
+      ]
+    },
+    {
+      "id": "PAGE-13",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M21A",
+          "test_id": "acceptance.M21A.manual_page_13",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M21B",
+          "test_id": "acceptance.M21B.manual_page_13",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "2cbb65be5ec3526c83ffdfeed6870fa67f327859777efc940e4acbc48a86eb3d",
+      "criterion_ids": [
+        "P13-C01",
+        "P13-C02",
+        "P13-C03",
+        "P13-C04",
+        "P13-C05"
+      ]
+    },
+    {
+      "id": "PAGE-14",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M05A",
+          "test_id": "acceptance.M05A.manual_page_14",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M14",
+          "test_id": "acceptance.M14.manual_page_14",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M15",
+          "test_id": "acceptance.M15.manual_page_14",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M19",
+          "test_id": "acceptance.M19.manual_page_14",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M24",
+          "test_id": "acceptance.M24.manual_page_14",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "cf1127c49e8cf0a3c40bd3dcdf1853ab96c5542cf1e727047690a67d6f11cda6",
+      "criterion_ids": [
+        "P14-C01",
+        "P14-C02",
+        "P14-C03",
+        "P14-C04"
+      ]
+    },
+    {
+      "id": "PAGE-15",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M07",
+          "test_id": "acceptance.M07.manual_page_15",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M08",
+          "test_id": "acceptance.M08.manual_page_15",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M09",
+          "test_id": "acceptance.M09.manual_page_15",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "eae4e0a2e926fe45ccc43afcbbcb4456e5dfd68f5f1f465180ea56cb10308e01",
+      "criterion_ids": [
+        "P15-C01",
+        "P15-C02",
+        "P15-C03",
+        "P15-C04",
+        "P15-C05"
+      ]
+    },
+    {
+      "id": "PAGE-16",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M05A",
+          "test_id": "acceptance.M05A.manual_page_16",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M16",
+          "test_id": "acceptance.M16.manual_page_16",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M17",
+          "test_id": "acceptance.M17.manual_page_16",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M22",
+          "test_id": "acceptance.M22.manual_page_16",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M23",
+          "test_id": "acceptance.M23.manual_page_16",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "4732f1d70406d35c2641fa49c669cc9afa5dd3797d69c0bc3d99e9627c92169a",
+      "criterion_ids": [
+        "P16-C01",
+        "P16-C02",
+        "P16-C03",
+        "P16-C04",
+        "P16-C05"
+      ]
+    },
+    {
+      "id": "PAGE-17",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M11",
+          "test_id": "acceptance.M11.manual_page_17",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "4f107f35c725e02437e5a1bac647241f6a39993c5e7236871484fa43e466307c",
+      "criterion_ids": [
+        "P17-C01",
+        "P17-C02",
+        "P17-C03",
+        "P17-C04",
+        "P17-C05"
+      ]
+    },
+    {
+      "id": "PAGE-18",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M10",
+          "test_id": "acceptance.M10.manual_page_18",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M12A",
+          "test_id": "acceptance.M12A.manual_page_18",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M12B",
+          "test_id": "acceptance.M12B.manual_page_18",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "1cc3a48d109c125567230ff65bff3a1fa62cc758365cc2aa39dd9fc4bbea26c2",
+      "criterion_ids": [
+        "P18-C01",
+        "P18-C02",
+        "P18-C03",
+        "P18-C04",
+        "P18-C05"
+      ]
+    },
+    {
+      "id": "PAGE-19",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M09",
+          "test_id": "acceptance.M09.manual_page_19",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "b7ea44dd2535e095d45bedab3af1b7f1ae6e52a8f5dad25b6f23de6a573d77b0",
+      "criterion_ids": [
+        "P19-C01",
+        "P19-C02",
+        "P19-C03",
+        "P19-C04",
+        "P19-C05",
+        "P19-C06"
+      ]
+    },
+    {
+      "id": "PAGE-20",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "PLAN",
+          "test_id": "checks.PLAN.coverage",
+          "state": "REGISTERED"
+        }
+      ],
+      "source_text_sha256": "36371c941db2ea86015b60b4a7fb34bae3603ac06e736bb6416498df495f4525",
+      "criterion_ids": [
+        "P20-C01",
+        "P20-C02",
+        "P20-C03",
+        "P20-C04",
+        "P20-C05",
+        "P20-C06"
+      ]
+    },
+    {
+      "id": "PAGE-35",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M13A",
+          "test_id": "acceptance.M13A.manual_page_35",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M14",
+          "test_id": "acceptance.M14.manual_page_35",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M19",
+          "test_id": "acceptance.M19.manual_page_35",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M26",
+          "test_id": "acceptance.M26.manual_page_35",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "a1a69286ef20de3168cdf215b4d5811b69e0e6b46b7b1eedddd667073eb32c8f",
+      "criterion_ids": [
+        "P35-C01",
+        "P35-C02",
+        "P35-C03",
+        "P35-C04",
+        "P35-C05",
+        "P35-C06",
+        "P35-C07"
+      ]
+    },
+    {
+      "id": "PAGE-36",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M15",
+          "test_id": "acceptance.M15.manual_page_36",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M18",
+          "test_id": "acceptance.M18.manual_page_36",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M19",
+          "test_id": "acceptance.M19.manual_page_36",
+          "state": "SCHEDULED"
+        },
+        {
+          "checkpoint": "M26",
+          "test_id": "acceptance.M26.manual_page_36",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "75a8358e63d7e0735986c05cfb8ab5d41d91111978639706d63e7f932986f0c9",
+      "criterion_ids": [
+        "P36-C01",
+        "P36-C02",
+        "P36-C03",
+        "P36-C04",
+        "P36-C05",
+        "P36-C06"
+      ]
+    },
+    {
+      "id": "PAGE-37",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "PLAN",
+          "test_id": "checks.PLAN.coverage",
+          "state": "REGISTERED"
+        }
+      ],
+      "source_text_sha256": "51b6ec52c6c88aae5c990755a395e7ac06306df108ac3ab34b3c49f309b38ef8",
+      "criterion_ids": [
+        "P37-C01",
+        "P37-C02",
+        "P37-C03",
+        "P37-C04",
+        "P37-C05",
+        "P37-C06"
+      ]
+    },
+    {
+      "id": "PAGE-38",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M25",
+          "test_id": "acceptance.M25.manual_page_38",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "22ffbbce26a331032f387884d2cf0b305b47b2ece20594c23ee00460bfa06b6c",
+      "criterion_ids": [
+        "P38-C01",
+        "P38-C02"
+      ]
+    },
+    {
+      "id": "PAGE-39",
+      "module": null,
+      "category": "cross-cutting",
+      "assignments": [
+        {
+          "checkpoint": "M27",
+          "test_id": "acceptance.M27.manual_page_39",
+          "state": "SCHEDULED"
+        }
+      ],
+      "source_text_sha256": "6d6c255c2f325c704fcf8061c8a7de0498eb2858d455e43b4475391255a8193d",
+      "criterion_ids": [
+        "P39-C01",
+        "P39-C02",
+        "P39-C03",
+        "P39-C04"
+      ]
+    }
+  ],
+  "budgets": {
+    "stripped_server_MB": 30,
+    "initial_web_compressed_MB": 3,
+    "idle_host_RSS_MB": 150,
+    "voice_preview_ms": 1000,
+    "voice_geometry_ms": 2000,
+    "simple_geometry_ms": 100,
+    "edit_to_frame_p95_ms": 200,
+    "LAN_RTT_p95_ms": 50,
+    "desktop_frame_p95_ms": 16.7,
+    "phone_frame_p95_ms": 33.4,
+    "model_dimension_error_mm": 1,
+    "speech_cases_min": 27,
+    "speech_cases_total": 30,
+    "trials_per_case": 10,
+    "trials_passing_min": 9,
+    "correction_races": 100,
+    "stale_commits_max": 0,
+    "spatial_median_cm_per_room": 5,
+    "spatial_placements_per_room": 10,
+    "spatial_rooms": 3,
+    "silhouette_IoU_min": 0.9,
+    "malformed_seeded_inputs": 10000,
+    "record_bytes_max": 65536,
+    "record_nesting_max": 16,
+    "endurance_minutes": 30
+  }
+}
