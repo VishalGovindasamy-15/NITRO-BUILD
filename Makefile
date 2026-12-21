@@ -1,9 +1,9 @@
 PYTHON ?= python3
-MODULE ?= M00
+MODULE ?= auto
 
-.PHONY: doctor bootstrap status gate run smoke bench report verify build lint test
-doctor bootstrap status gate run smoke bench report verify build lint:
+.PHONY: doctor bootstrap status gate run smoke bench report verify build lint test tracker
+doctor bootstrap status gate run smoke bench report verify build lint tracker:
 	$(PYTHON) -m tools.gate $@ --module $(MODULE)
 
 test:
-	$(PYTHON) -m tools.test_runner --output reports/test-results.json
+	$(PYTHON) -m tools.test_runner --through PLAN --output reports/test-results.json

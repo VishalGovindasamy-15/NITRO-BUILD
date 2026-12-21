@@ -8,6 +8,8 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  pull-requests: read
 
 concurrency:
   group: gates-${{ github.workflow }}-${{ github.ref }}
@@ -28,15 +30,20 @@ jobs:
           python-version: '3.12.3'
       - name: Locked bootstrap
         run: make bootstrap
-      - name: Cumulative local acceptance
-        run: make gate MODULE=M00
+      - name: Select declared checkpoint
+        id: checkpoint
+        run: python3 -m tools.plan active --github-output
+      - name: Cumulative acceptance and integrated verification
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 -m tools.ci
       - name: Audit sealed chain
         run: make status
       - name: Preserve successful and failed evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: M00-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          name: ${{ steps.checkpoint.outputs.id }}-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: reports/
           if-no-files-found: error
           retention-days: 90

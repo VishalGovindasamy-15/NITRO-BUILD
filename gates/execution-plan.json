@@ -1,0 +1,1443 @@
+{
+  "schema_version": 1,
+  "id": "P1",
+  "manual_sha256": "c4e3e173830b2e50118f16faddf8bef222f18db953473b83c07ff2f4e4cf62d5",
+  "original_module_parts": {
+    "M00": [
+      "M00"
+    ],
+    "M01": [
+      "M01"
+    ],
+    "M02": [
+      "M02"
+    ],
+    "M03": [
+      "M03"
+    ],
+    "M04": [
+      "M04"
+    ],
+    "M05": [
+      "M05A",
+      "M05B"
+    ],
+    "M06": [
+      "M06"
+    ],
+    "M07": [
+      "M07"
+    ],
+    "M08": [
+      "M08"
+    ],
+    "M09": [
+      "M09"
+    ],
+    "M10": [
+      "M10"
+    ],
+    "M11": [
+      "M11"
+    ],
+    "M12": [
+      "M12A",
+      "M12B"
+    ],
+    "M13": [
+      "M13A",
+      "M13B"
+    ],
+    "M14": [
+      "M14"
+    ],
+    "M15": [
+      "M15"
+    ],
+    "M16": [
+      "M16"
+    ],
+    "M17": [
+      "M17"
+    ],
+    "M18": [
+      "M18"
+    ],
+    "M19": [
+      "M19"
+    ],
+    "M20": [
+      "M20"
+    ],
+    "M21": [
+      "M21A",
+      "M21B"
+    ],
+    "M22": [
+      "M22"
+    ],
+    "M23": [
+      "M23"
+    ],
+    "M24": [
+      "M24"
+    ],
+    "M25": [
+      "M25"
+    ],
+    "M26": [
+      "M26"
+    ],
+    "M27": [
+      "M27"
+    ]
+  },
+  "checkpoints": [
+    {
+      "id": "M00",
+      "module": "M00",
+      "phase": 1,
+      "predecessors": [],
+      "input_paths": [
+        "tools/**",
+        "tests/test_gate.py",
+        "gates/**",
+        "fixtures/positive.json",
+        "Makefile",
+        ".github/workflows/**",
+        "rust-toolchain.toml",
+        ".node-version",
+        "docs/decisions/**",
+        "docs/runbook.md"
+      ],
+      "implemented": true,
+      "expected_tests": [
+        "tests.test_gate.GateTests.test_positive_fixture",
+        "tests.test_gate.GateTests.test_deliberate_failure",
+        "tests.test_gate.GateTests.test_skipped_check_rejected",
+        "tests.test_gate.GateTests.test_zero_tests_rejected",
+        "tests.test_gate.GateTests.test_missing_artifact_rejected",
+        "tests.test_gate.GateTests.test_stale_hash_rejected",
+        "tests.test_gate.GateTests.test_m02_early_rejected",
+        "tests.test_gate.GateTests.test_xfail_rejected",
+        "tests.test_gate.GateTests.test_unexpected_test_rejected",
+        "tests.test_gate.GateTests.test_duplicate_test_rejected",
+        "tests.test_gate.GateTests.test_threshold_failure_rejected",
+        "tests.test_gate.GateTests.test_nonfinite_metric_rejected",
+        "tests.test_gate.GateTests.test_empty_artifacts_rejected",
+        "tests.test_gate.GateTests.test_artifact_escape_rejected",
+        "tests.test_gate.GateTests.test_symlink_rejected",
+        "tests.test_gate.GateTests.test_nonzero_exit_rejected",
+        "tests.test_gate.GateTests.test_timeout_recorded",
+        "tests.test_gate.GateTests.test_source_change_invalidates",
+        "tests.test_gate.GateTests.test_evidence_excluded_from_source",
+        "tests.test_gate.GateTests.test_unknown_module_rejected",
+        "tests.test_gate.GateTests.test_single_writer",
+        "tests.test_gate.GateTests.test_atomic_index",
+        "tests.test_gate.GateTests.test_merge_requires_ci",
+        "tests.test_gate.GateTests.test_merge_requires_matching_source",
+        "tests.test_gate.GateTests.test_missing_chain_rejected",
+        "tests.test_gate.GateTests.test_no_self_hash",
+        "tests.test_gate.GateTests.test_interrupted_attempt_nonpassing",
+        "tests.test_gate.GateTests.test_ci_merge_workflow_positive_fixture",
+        "tests.test_gate.GateTests.test_ci_skipped_gate_blocks_merge",
+        "tests.test_gate.GateTests.test_ci_failed_gate_blocks_merge",
+        "tests.test_gate.GateTests.test_expired_ci_evidence_blocks_merge",
+        "tests.test_gate.GateTests.test_unprotected_branch_blocks_merge",
+        "tests.test_gate.GateTests.test_moved_default_branch_blocks_merge",
+        "tests.test_gate.GateTests.test_wrong_workflow_source_blocks_merge",
+        "tests.test_gate.GateTests.test_paginated_checks_block_merge",
+        "tests.test_gate.GateTests.test_real_gate_failure_preserves_attempt",
+        "tests.test_gate.GateTests.test_real_m02_rejection_has_no_attempt"
+      ],
+      "test_files": [
+        "tests/test_gate.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "engineering",
+      "commands": {}
+    },
+    {
+      "id": "PLAN",
+      "module": null,
+      "phase": 1,
+      "predecessors": [
+        "M00"
+      ],
+      "input_paths": [
+        "tools/**",
+        "tests/test_plan.py",
+        "tests/test_gate.py",
+        "gates/**",
+        "Makefile",
+        ".github/workflows/**",
+        "docs/phased-execution.md",
+        "docs/runbook.md"
+      ],
+      "implemented": true,
+      "expected_tests": [
+        "tests.test_plan.PlanTests.test_exact_phased_order",
+        "tests.test_plan.PlanTests.test_all_28_requirements_preserved",
+        "tests.test_plan.PlanTests.test_missing_coverage_blocks",
+        "tests.test_plan.PlanTests.test_modified_original_requirement_blocks",
+        "tests.test_plan.PlanTests.test_unnamed_future_test_blocks",
+        "tests.test_plan.PlanTests.test_future_pass_is_not_scheduled",
+        "tests.test_plan.PlanTests.test_cyclic_dependency_blocks",
+        "tests.test_plan.PlanTests.test_jump_rejected_before_execution",
+        "tests.test_plan.PlanTests.test_unknown_checkpoint_rejected",
+        "tests.test_plan.PlanTests.test_split_a_does_not_close_module",
+        "tests.test_plan.PlanTests.test_all_parts_close_module_once",
+        "tests.test_plan.PlanTests.test_final_verification_rejects_missing_part",
+        "tests.test_plan.PlanTests.test_per_module_fingerprint_ignores_unrelated_work",
+        "tests.test_plan.PlanTests.test_relevant_change_invalidates_input",
+        "tests.test_plan.PlanTests.test_generated_progress_excluded",
+        "tests.test_plan.PlanTests.test_missing_declared_path_is_in_fingerprint",
+        "tests.test_plan.PlanTests.test_stale_validation_blocks",
+        "tests.test_plan.PlanTests.test_future_suite_not_counted_as_executed",
+        "tests.test_plan.PlanTests.test_tracker_is_not_authority",
+        "tests.test_plan.PlanTests.test_snapshot_does_not_mutate_receipt",
+        "tests.test_plan.PlanTests.test_full_budget_inventory_preserved",
+        "tests.test_plan.PlanTests.test_plan_is_maintenance_not_original_module",
+        "tests.test_plan.PlanTests.test_missing_split_owner_blocks",
+        "tests.test_plan.PlanTests.test_private_source_documents_excluded",
+        "tests.test_plan.PlanTests.test_public_inventory_does_not_embed_source_pages"
+      ],
+      "test_files": [
+        "tests/test_plan.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance",
+        "coverage"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "engineering",
+      "commands": {}
+    },
+    {
+      "id": "M01",
+      "module": "M01",
+      "phase": 1,
+      "predecessors": [
+        "PLAN"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m01.py",
+        "crates/geometry/**",
+        "vendor/sculta/**",
+        "Cargo.toml",
+        "Cargo.lock",
+        "rust-toolchain.toml"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M01.M01_build",
+        "acceptance.M01.M01_acceptance",
+        "acceptance.M01.M01_measure",
+        "acceptance.M01.M01_evidence",
+        "acceptance.M01.manual_page_08",
+        "acceptance.M01.manual_page_09",
+        "acceptance.M01.manual_page_12"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m01.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M02",
+      "module": "M02",
+      "phase": 1,
+      "predecessors": [
+        "M01"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m02.py",
+        "crates/domain/**",
+        "fixtures/scene/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M02.M02_build",
+        "acceptance.M02.M02_acceptance",
+        "acceptance.M02.M02_measure",
+        "acceptance.M02.M02_evidence",
+        "acceptance.M02.manual_page_10"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m02.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M03",
+      "module": "M03",
+      "phase": 1,
+      "predecessors": [
+        "M02"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m03.py",
+        "crates/protocol/**",
+        "fixtures/protocol/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M03.M03_build",
+        "acceptance.M03.M03_acceptance",
+        "acceptance.M03.M03_measure",
+        "acceptance.M03.M03_evidence",
+        "acceptance.M03.manual_page_11"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m03.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M05A",
+      "module": "M05",
+      "phase": 1,
+      "predecessors": [
+        "M03"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m05a.py",
+        "crates/host/**",
+        "web/**",
+        "fixtures/editor/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M05A.M05_build",
+        "acceptance.M05A.M05_acceptance",
+        "acceptance.M05A.M05_measure",
+        "acceptance.M05A.M05_evidence",
+        "acceptance.M05A.manual_page_04",
+        "acceptance.M05A.manual_page_07",
+        "acceptance.M05A.manual_page_08",
+        "acceptance.M05A.manual_page_14",
+        "acceptance.M05A.manual_page_16"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m05a.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "In-memory responsive viewport, selection, dimension editing, script panel, grouped undo, health, keyboard/touch, browser smoke and initial page-14 build/latency budgets. No persistence substitution.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M13A",
+      "module": "M13",
+      "phase": 1,
+      "predecessors": [
+        "M05A"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m13a.py",
+        "crates/modeling/**",
+        "fixtures/models/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M13A.M13_build",
+        "acceptance.M13A.M13_acceptance",
+        "acceptance.M13A.M13_measure",
+        "acceptance.M13A.M13_evidence",
+        "acceptance.M13A.manual_page_08",
+        "acceptance.M13A.manual_page_09",
+        "acceptance.M13A.manual_page_35"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m13a.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "Real local Ollama/llama.cpp, typed 30-case evaluation, 27/30 minimum, transport/validation faults, direct commands, cancellation, offline loss behavior and local resource/streaming timings.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M14",
+      "module": "M14",
+      "phase": 1,
+      "predecessors": [
+        "M13A"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m14.py",
+        "crates/speech/**",
+        "web/src/audio/**",
+        "fixtures/speech/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M14.M14_build",
+        "acceptance.M14.M14_acceptance",
+        "acceptance.M14.M14_measure",
+        "acceptance.M14.M14_evidence",
+        "acceptance.M14.manual_page_04",
+        "acceptance.M14.manual_page_08",
+        "acceptance.M14.manual_page_09",
+        "acceptance.M14.manual_page_14",
+        "acceptance.M14.manual_page_35"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m14.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "First real desktop ASR and consented fixtures with original 27/30, dimension and stop thresholds; platform repeats remain mandatory at M20/M23.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M15",
+      "module": "M15",
+      "phase": 1,
+      "predecessors": [
+        "M14"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m15.py",
+        "crates/drafts/**",
+        "fixtures/races/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M15.M15_build",
+        "acceptance.M15.M15_acceptance",
+        "acceptance.M15.M15_measure",
+        "acceptance.M15.M15_evidence",
+        "acceptance.M15.manual_page_06",
+        "acceptance.M15.manual_page_07",
+        "acceptance.M15.manual_page_14",
+        "acceptance.M15.manual_page_36"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m15.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "First desktop joined-stream demo, 100 correction races, phrase/geometry latency and preserved dimensions; platform repeats at M20/M23.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M04",
+      "module": "M04",
+      "phase": 2,
+      "predecessors": [
+        "M15"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m04.py",
+        "crates/storage/**",
+        "fixtures/storage/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M04.M04_build",
+        "acceptance.M04.M04_acceptance",
+        "acceptance.M04.M04_measure",
+        "acceptance.M04.M04_evidence",
+        "acceptance.M04.manual_page_07",
+        "acceptance.M04.manual_page_10",
+        "acceptance.M04.manual_page_11"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m04.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M05B",
+      "module": "M05",
+      "phase": 2,
+      "predecessors": [
+        "M04"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m05b.py",
+        "crates/host/**",
+        "web/**",
+        "fixtures/editor/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M05B.M05_build",
+        "acceptance.M05B.M05_acceptance",
+        "acceptance.M05B.M05_measure",
+        "acceptance.M05B.M05_evidence",
+        "acceptance.M05B.manual_page_05"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m05b.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "All M05 persistence, restart, reload and archive/export assertions after M04; rerun M05A baseline and all original M05 requirements.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M16",
+      "module": "M16",
+      "phase": 2,
+      "predecessors": [
+        "M05B"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m16.py",
+        "crates/chat/**",
+        "web/src/chat/**",
+        "fixtures/chat/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M16.M16_build",
+        "acceptance.M16.M16_acceptance",
+        "acceptance.M16.M16_measure",
+        "acceptance.M16.M16_evidence",
+        "acceptance.M16.manual_page_16"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m16.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "First desktop typed/spoken Build/Edit/Explain/Brainstorm with original read-only and context checks; platform repeats at M20/M23.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M17",
+      "module": "M17",
+      "phase": 2,
+      "predecessors": [
+        "M16"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m17.py",
+        "crates/tts/**",
+        "web/src/tts/**",
+        "fixtures/tts/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M17.M17_build",
+        "acceptance.M17.M17_acceptance",
+        "acceptance.M17.M17_measure",
+        "acceptance.M17.M17_evidence",
+        "acceptance.M17.manual_page_16"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m17.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "First desktop ten playback interruptions, ASR/TTS independence, permission recovery and zero self-edits; phone/tablet and immersive repeats at M20/M23.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M18",
+      "module": "M18",
+      "phase": 2,
+      "predecessors": [
+        "M17"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m18.py",
+        "crates/vision/**",
+        "web/src/images/**",
+        "fixtures/vision/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M18.M18_build",
+        "acceptance.M18.M18_acceptance",
+        "acceptance.M18.M18_measure",
+        "acceptance.M18.M18_evidence",
+        "acceptance.M18.manual_page_04",
+        "acceptance.M18.manual_page_05",
+        "acceptance.M18.manual_page_12",
+        "acceptance.M18.manual_page_36"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m18.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M19",
+      "module": "M19",
+      "phase": 2,
+      "predecessors": [
+        "M18"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m19.py",
+        "web/src/renderer/**",
+        "crates/exchange/**",
+        "fixtures/exchange/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M19.M19_build",
+        "acceptance.M19.M19_acceptance",
+        "acceptance.M19.M19_measure",
+        "acceptance.M19.M19_evidence",
+        "acceptance.M19.manual_page_12",
+        "acceptance.M19.manual_page_14",
+        "acceptance.M19.manual_page_35",
+        "acceptance.M19.manual_page_36"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m19.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M06",
+      "module": "M06",
+      "phase": 3,
+      "predecessors": [
+        "M19"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m06.py",
+        "crates/sync/**",
+        "web/src/sync/**",
+        "fixtures/sync/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M06.M06_build",
+        "acceptance.M06.M06_acceptance",
+        "acceptance.M06.M06_measure",
+        "acceptance.M06.M06_evidence",
+        "acceptance.M06.manual_page_05",
+        "acceptance.M06.manual_page_11"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m06.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M07",
+      "module": "M07",
+      "phase": 3,
+      "predecessors": [
+        "M06"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m07.py",
+        "crates/wasm/**",
+        "web/src/worker/**",
+        "fixtures/parity/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M07.M07_build",
+        "acceptance.M07.M07_acceptance",
+        "acceptance.M07.M07_measure",
+        "acceptance.M07.M07_evidence",
+        "acceptance.M07.manual_page_08",
+        "acceptance.M07.manual_page_15"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m07.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M08",
+      "module": "M08",
+      "phase": 3,
+      "predecessors": [
+        "M07"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m08.py",
+        "web/src/storage/**",
+        "web/src/service-worker*",
+        "fixtures/standalone/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M08.M08_build",
+        "acceptance.M08.M08_acceptance",
+        "acceptance.M08.M08_measure",
+        "acceptance.M08.M08_evidence",
+        "acceptance.M08.manual_page_04",
+        "acceptance.M08.manual_page_15"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m08.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M22",
+      "module": "M22",
+      "phase": 3,
+      "predecessors": [
+        "M08"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m22.py",
+        "web/**",
+        "fixtures/accessibility/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M22.M22_build",
+        "acceptance.M22.M22_acceptance",
+        "acceptance.M22.M22_measure",
+        "acceptance.M22.M22_evidence",
+        "acceptance.M22.manual_page_16"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m22.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M20",
+      "module": "M20",
+      "phase": 3,
+      "predecessors": [
+        "M22"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m20.py",
+        "web/src/xr/**",
+        "fixtures/spatial/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M20.M14_acceptance",
+        "acceptance.M20.M15_acceptance",
+        "acceptance.M20.M16_acceptance",
+        "acceptance.M20.M17_acceptance",
+        "acceptance.M20.M20_build",
+        "acceptance.M20.M20_acceptance",
+        "acceptance.M20.M20_measure",
+        "acceptance.M20.M20_evidence",
+        "acceptance.M20.manual_page_04",
+        "acceptance.M20.manual_page_05",
+        "acceptance.M20.manual_page_12"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m20.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M21A",
+      "module": "M21",
+      "phase": 3,
+      "predecessors": [
+        "M20"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m21a.py",
+        "crates/recovery/**",
+        "fixtures/recovery/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M21A.M21_build",
+        "acceptance.M21A.M21_acceptance",
+        "acceptance.M21A.M21_measure",
+        "acceptance.M21A.M21_evidence",
+        "acceptance.M21A.manual_page_13"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m21a.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "All local, standalone browser and paired recovery, archive/credential privacy, overload, offline tasks and 30-minute failure checks.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M09",
+      "module": "M09",
+      "phase": 4,
+      "predecessors": [
+        "M21A"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m09.py",
+        "Dockerfile",
+        "compose*.yaml",
+        ".dockerignore",
+        "config/**",
+        "fixtures/deployment/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M09.M09_build",
+        "acceptance.M09.M09_acceptance",
+        "acceptance.M09.M09_measure",
+        "acceptance.M09.M09_evidence",
+        "acceptance.M09.manual_page_08",
+        "acceptance.M09.manual_page_15",
+        "acceptance.M09.manual_page_19"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m09.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M10",
+      "module": "M10",
+      "phase": 4,
+      "predecessors": [
+        "M09"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m10.py",
+        "crates/providers/**",
+        "fixtures/providers/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M10.M10_build",
+        "acceptance.M10.M10_acceptance",
+        "acceptance.M10.M10_measure",
+        "acceptance.M10.M10_evidence",
+        "acceptance.M10.manual_page_18"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m10.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M12A",
+      "module": "M12",
+      "phase": 4,
+      "predecessors": [
+        "M10"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m12a.py",
+        "crates/routing/**",
+        "web/src/settings/**",
+        "fixtures/routing/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M12A.M12_build",
+        "acceptance.M12A.M12_acceptance",
+        "acceptance.M12A.M12_measure",
+        "acceptance.M12A.M12_evidence",
+        "acceptance.M12A.manual_page_18"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m12a.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "Local, BYOK and managed routing with real endpoint requests, mid-turn changes, isolation, quotas and no billing surprises.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M13B",
+      "module": "M13",
+      "phase": 4,
+      "predecessors": [
+        "M12A"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m13b.py",
+        "crates/modeling/**",
+        "fixtures/models/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M13B.M13_build",
+        "acceptance.M13B.M13_acceptance",
+        "acceptance.M13B.M13_measure",
+        "acceptance.M13B.M13_evidence"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m13b.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "Explicit cloud configuration and consent, cloud loss/error behavior and local/cloud parity; rerun original M13 assertions without weakening local scores.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M21B",
+      "module": "M21",
+      "phase": 4,
+      "predecessors": [
+        "M13B"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m21b.py",
+        "crates/recovery/**",
+        "fixtures/recovery/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M21B.M21_build",
+        "acceptance.M21B.M21_acceptance",
+        "acceptance.M21B.M21_measure",
+        "acceptance.M21B.M21_evidence",
+        "acceptance.M21B.manual_page_13"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m21b.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "Hosted tenant isolation, cloud consent, billing/quota/provider and hosted recovery failures; complete original cross-mode M21 requirements.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M11",
+      "module": "M11",
+      "phase": 4,
+      "predecessors": [
+        "M21B"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m11.py",
+        "crates/providers/subscriptions/**",
+        "fixtures/subscriptions/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M11.M11_build",
+        "acceptance.M11.M11_acceptance",
+        "acceptance.M11.M11_measure",
+        "acceptance.M11.M11_evidence",
+        "acceptance.M11.manual_page_17"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m11.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M12B",
+      "module": "M12",
+      "phase": 4,
+      "predecessors": [
+        "M11"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m12b.py",
+        "crates/routing/**",
+        "web/src/settings/**",
+        "fixtures/routing/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M12B.M12_build",
+        "acceptance.M12B.M12_acceptance",
+        "acceptance.M12B.M12_measure",
+        "acceptance.M12B.M12_evidence",
+        "acceptance.M12B.manual_page_18"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m12b.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "Full routing matrix with verified subscription, live ASR and optional TTS route coverage; all original M12 checks.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M23",
+      "module": "M23",
+      "phase": 4,
+      "predecessors": [
+        "M12B"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m23.py",
+        "fixtures/devices/**",
+        "fixtures/speech/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M23.M14_acceptance",
+        "acceptance.M23.M15_acceptance",
+        "acceptance.M23.M16_acceptance",
+        "acceptance.M23.M17_acceptance",
+        "acceptance.M23.M23_build",
+        "acceptance.M23.M23_acceptance",
+        "acceptance.M23.M23_measure",
+        "acceptance.M23.M23_evidence",
+        "acceptance.M23.manual_page_16"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m23.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M24",
+      "module": "M24",
+      "phase": 5,
+      "predecessors": [
+        "M23"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m24.py",
+        "benchmarks/**",
+        "crates/**",
+        "web/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M24.M24_build",
+        "acceptance.M24.M24_acceptance",
+        "acceptance.M24.M24_measure",
+        "acceptance.M24.M24_evidence",
+        "acceptance.M24.manual_page_14"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m24.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M25",
+      "module": "M25",
+      "phase": 5,
+      "predecessors": [
+        "M24"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m25.py",
+        "gates/upstreams.lock.json",
+        "Cargo.lock",
+        "web/package-lock.json",
+        "licenses/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M25.M25_build",
+        "acceptance.M25.M25_acceptance",
+        "acceptance.M25.M25_measure",
+        "acceptance.M25.M25_evidence",
+        "acceptance.M25.manual_page_09",
+        "acceptance.M25.manual_page_38"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m25.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M26",
+      "module": "M26",
+      "phase": 5,
+      "predecessors": [
+        "M25"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m26.py",
+        "fixtures/**",
+        "benchmarks/**",
+        "crates/**",
+        "web/**"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M26.M26_build",
+        "acceptance.M26.M26_acceptance",
+        "acceptance.M26.M26_measure",
+        "acceptance.M26.M26_evidence",
+        "acceptance.M26.manual_page_35",
+        "acceptance.M26.manual_page_36"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m26.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    },
+    {
+      "id": "M27",
+      "module": "M27",
+      "phase": 5,
+      "predecessors": [
+        "M26"
+      ],
+      "input_paths": [
+        "gates/**",
+        "tools/**",
+        "tests/acceptance/test_m27.py",
+        "release/**",
+        "scripts/package*",
+        "docs/runbook.md"
+      ],
+      "implemented": false,
+      "expected_tests": [
+        "acceptance.M27.M27_build",
+        "acceptance.M27.M27_acceptance",
+        "acceptance.M27.M27_measure",
+        "acceptance.M27.M27_evidence",
+        "acceptance.M27.manual_page_01",
+        "acceptance.M27.manual_page_39"
+      ],
+      "test_files": [
+        "tests/acceptance/test_m27.py"
+      ],
+      "required_checks": [
+        "build",
+        "lint",
+        "tests",
+        "smoke",
+        "benchmark",
+        "provenance"
+      ],
+      "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
+      "executor": "unimplemented",
+      "commands": {}
+    }
+  ],
+  "active_checkpoint": "PLAN",
+  "strategy_sha256": "04fb6ffe2af953a5566f105d09a9181c78bf08d6d88e20d0a1f5f48ccb807ddc"
+}

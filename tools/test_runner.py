@@ -28,18 +28,26 @@ def flatten(suite):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", required=True)
+    parser.add_argument("--through", default="PLAN")
     args = parser.parse_args()
-    expected = read_json(ROOT / "gates/manifest.json")["modules"][0]["expected_tests"]
+    from tools import plan
+    execution = plan.load_plan(ROOT)
+    expected = plan.expected_tests(execution, args.through)
     suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), top_level_dir=str(ROOT))
-    discovered = [test.id() for test in flatten(suite)]
-    result = unittest.TextTestRunner(verbosity=2, resultclass=Result).run(suite)
+    available = list(flatten(suite))
+    all_discovered = [test.id() for test in available]
+    registered = [test for step in execution["checkpoints"] if step["implemented"] for test in step["expected_tests"]]
+    registry_valid = len(all_discovered) == len(registered) and set(all_discovered) == set(registered)
+    selected = [test for test in available if test.id() in expected]
+    discovered = [test.id() for test in selected]
+    result = unittest.TextTestRunner(verbosity=2, resultclass=Result).run(unittest.TestSuite(selected))
     data = {"expected": expected, "discovered": discovered, "executed": result.executed_ids,
             "failed": [test.id() for test, _ in result.failures + result.errors] + [test.id() for test in result.unexpectedSuccesses],
             "skipped": [test.id() for test, _ in result.skipped],
             "xfail": [test.id() for test, _ in result.expectedFailures]}
     from pathlib import Path
     atomic_json(Path(args.output), data)
-    valid = bool(discovered) and len(discovered) == len(expected) and set(discovered) == set(expected)
+    valid = registry_valid and bool(discovered) and len(discovered) == len(expected) and set(discovered) == set(expected)
     return 0 if valid and result.wasSuccessful() and not any(data[k] for k in ("failed", "skipped", "xfail")) else 1
 
 

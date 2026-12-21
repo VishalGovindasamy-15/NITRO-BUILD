@@ -1,0 +1,15 @@
+# PLAN local verification summary
+
+The scheduling amendment preserves the original PDF digest, all 28 module sections, the original 37 M00 regressions and every performance/accuracy target. It adds the approved 33-checkpoint order, 137 coverage entries with named owners/tests, explicit input paths, split closure rules and a generated tracker. Historical M00 evidence and its original MERGED_VERIFIED receipt are retained.
+
+The first PLAN test failed because tools.plan did not exist. The implemented cumulative gate now executes 60/60 registered tests with zero failures, skips or xfails. The original real-CLI failure and early M02 rejection tests still run. Additional regressions prove missing/altered coverage blocks, future tests cannot be labeled passed, dependency jumps/cycles fail, A alone cannot close a split module, missing parts block final verification, input changes invalidate evidence, unrelated files leave scoped inputs unchanged, and the tracker cannot authorize progression.
+
+Commands: `make gate MODULE=PLAN`, `make status`, `make tracker`, `make report MODULE=PLAN`. `make verify` deliberately returns nonzero while PLAN and the product modules lack verified merges. All build, lint, fixture smoke, provenance, coverage, bootstrap and sealed-evidence checks run under the gate.
+
+Representative amendment run: clean bootstraps 90.75 / 87.19 ms, cached 82.18 / 77.05 ms, each environment 24,077,336 logical bytes, runner peak 23,264 KiB. All four resolved Python 3.12.3 and zero third-party distributions. Timings increased relative to the smaller M00 tooling baseline; these shared-host measurements are not product latency claims or relaxed budgets. Final candidate evidence is regenerated after this report is added.
+
+CI retains the required M00 cumulative gate status, restores real predecessor CI archives and verifies their published digests, executes the declared checkpoint and uploads complete reports. A main push automatically retrieves the successful PR artifact and reruns integrated verification before publishing the MERGED_VERIFIED receipt and tracker. Local PASS cannot substitute for this remote proof. Product executors and tests remain unimplemented future obligations; no geometry, speech, provider or hardware certification is claimed.
+
+No third-party application source, credentials, recordings or model weights were added. Research reuse is limited to the existing owned engineering runner and standard-library/official GitHub interfaces. Final product licensing remains undecided. All original upstream integration and source-rights checks remain mandatory.
+
+Publication review rejected inclusion of the raw master prompt. The corrected candidate keeps the complete prompt and extracted manual private and publishes requirement metadata plus source digests. Two additional regressions protect that boundary. This changes documentation packaging, not the required features, numerical order, original module clauses or targets. The final corrected suite contains 62 tests and must pass again before upload.
