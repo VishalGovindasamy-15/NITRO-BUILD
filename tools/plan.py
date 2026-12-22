@@ -318,7 +318,7 @@ def run(checkpoint, development=False):
     steps = prefix(execution, checkpoint)
     if any(not step["implemented"] for step in steps):
         raise gate.GateError(f"{checkpoint}: scheduled acceptance is not implemented; no fixture substitution")
-    if any(step.get("executor") not in {"engineering", "geometry", "domain", "protocol", "editor"} for step in steps):
+    if any(step.get("executor") not in {"engineering", "geometry", "domain", "protocol", "editor", "model"} for step in steps):
         raise gate.GateError("Product checkpoint requires its registered build/lint/smoke/benchmark executor; engineering checks cannot substitute")
     with gate.writer_lock(root / "reports"):
         index = gate.read_json(index_path) if index_path.exists() else {}
@@ -366,6 +366,10 @@ def run(checkpoint, development=False):
                 from tools import m05a
                 for name in ("build", "lint", "smoke"):
                     gate.atomic_json(raw / ("editor-" + name + ".json"), getattr(m05a, name)())
+            if any(step.get("executor") == "model" for step in steps):
+                from tools import m13a
+                for name in ("build", "smoke"):
+                    gate.atomic_json(raw / ("model-" + name + ".json"), getattr(m13a, name)())
             result = gate.run_command([sys.executable, "-m", "tools.test_runner", "--through", checkpoint,
                                        "--output", str(raw / "tests.json"), "--artifacts", str(raw / "acceptance")], root, timeout=1200)
             gate.atomic_json(raw / "test-command.json", result)
@@ -393,6 +397,10 @@ def run(checkpoint, development=False):
                 editor_metrics = m05a.benchmark(raw / "acceptance")
                 gate.atomic_json(raw / "editor-benchmark.json", editor_metrics)
                 attempt["metrics"] += editor_metrics["metrics"]
+            if any(step.get("executor") == "model" for step in steps):
+                model_metrics = m13a.benchmark(raw / "acceptance" / "model")
+                gate.atomic_json(raw / "model-benchmark.json", model_metrics)
+                attempt["metrics"] += model_metrics["metrics"]
             validate_current_inputs(attempt, current_inputs(root, execution, checkpoint))
             if source != gate.source_fingerprint(root):
                 raise gate.GateError("Source changed during acceptance")

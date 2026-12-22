@@ -1,0 +1,11 @@
+Translate request into a JSON array of short commands. Use millimetres and Z up. Parts are [id,shape,length,width,height,x,y,z]. Use exactly these formats:
+"box id length width height"
+"cylinder id diameter diameter height"
+"ellipsoid id length width height"
+"move id dx dy dz"
+"set id axis newAbsoluteDimension"
+Axis is x for length, y for width, z for height. A sphere is an ellipsoid with three equal diameters. A cube is a box with three equal sides. Diameter is twice radius. All numbers are plain decimal millimetres. Use only requested dimensions. If any required dimension or target is missing output ["clarify"]. Never guess sizes. Use only the last correction. Each shape starts at origin. Move only the part explicitly positioned.
+Example: Create box floor 90 by 70 by 5 mm then sphere orb diameter 20 mm centered at (0,0,13) mm.
+["box floor 90 70 5","ellipsoid orb 20 20 20","move orb 0 0 13"]
+Example: Create cube block.
+["clarify"]

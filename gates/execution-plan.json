@@ -418,17 +418,22 @@
         "tools/**",
         "tests/acceptance/test_m13a.py",
         "crates/modeling/**",
-        "fixtures/models/**"
+        "fixtures/models/**",
+        "crates/host/**",
+        "web/**",
+        "fixtures/model/**",
+        "docs/licenses/**",
+        "docs/decisions/0008-m13a-model.md"
       ],
-      "implemented": false,
+      "implemented": true,
       "expected_tests": [
-        "acceptance.M13A.M13_build",
-        "acceptance.M13A.M13_acceptance",
-        "acceptance.M13A.M13_measure",
-        "acceptance.M13A.M13_evidence",
-        "acceptance.M13A.manual_page_08",
-        "acceptance.M13A.manual_page_09",
-        "acceptance.M13A.manual_page_35"
+        "tests.acceptance.test_m13a.ModelTests.test_build",
+        "tests.acceptance.test_m13a.ModelTests.test_acceptance",
+        "tests.acceptance.test_m13a.ModelTests.test_measure",
+        "tests.acceptance.test_m13a.ModelTests.test_evidence",
+        "tests.acceptance.test_m13a.ModelTests.test_host",
+        "tests.acceptance.test_m13a.ModelTests.test_reuse",
+        "tests.acceptance.test_m13a.ModelTests.test_protocol"
       ],
       "test_files": [
         "tests/acceptance/test_m13a.py"
@@ -442,7 +447,7 @@
         "provenance"
       ],
       "scope": "Real local Ollama/llama.cpp, typed 30-case evaluation, 27/30 minimum, transport/validation faults, direct commands, cancellation, offline loss behavior and local resource/streaming timings.",
-      "executor": "unimplemented",
+      "executor": "model",
       "commands": {}
     },
     {

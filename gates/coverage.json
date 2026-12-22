@@ -725,8 +725,8 @@
       "assignments": [
         {
           "checkpoint": "M13A",
-          "test_id": "acceptance.M13A.M13_build",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m13a.ModelTests.test_build",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M13B",
@@ -743,8 +743,8 @@
       "assignments": [
         {
           "checkpoint": "M13A",
-          "test_id": "acceptance.M13A.M13_acceptance",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m13a.ModelTests.test_acceptance",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M13B",
@@ -761,8 +761,8 @@
       "assignments": [
         {
           "checkpoint": "M13A",
-          "test_id": "acceptance.M13A.M13_measure",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m13a.ModelTests.test_measure",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M13B",
@@ -779,8 +779,8 @@
       "assignments": [
         {
           "checkpoint": "M13A",
-          "test_id": "acceptance.M13A.M13_evidence",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m13a.ModelTests.test_evidence",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M13B",
@@ -1780,8 +1780,8 @@
         },
         {
           "checkpoint": "M13A",
-          "test_id": "acceptance.M13A.manual_page_08",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m13a.ModelTests.test_host",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M07",
@@ -1820,8 +1820,8 @@
         },
         {
           "checkpoint": "M13A",
-          "test_id": "acceptance.M13A.manual_page_09",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m13a.ModelTests.test_reuse",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M25",
@@ -2161,8 +2161,8 @@
       "assignments": [
         {
           "checkpoint": "M13A",
-          "test_id": "acceptance.M13A.manual_page_35",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m13a.ModelTests.test_protocol",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M14",

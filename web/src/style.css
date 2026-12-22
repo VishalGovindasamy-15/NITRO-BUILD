@@ -10,3 +10,7 @@
 .header-actions select{background:#262c36;color:#ddfa87;border:1px solid #444b58;border-radius:8px;padding:8px;min-height:40px}
 .shapes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 @media(max-width:600px){.header-actions select{padding:2px;min-height:44px;width:76px}.header-actions .example{font-size:10px;padding:0 5px}.brand strong{display:none}.shapes{flex-direction:column;align-items:center}}
+.model-bar{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);width:min(540px,92%);background:#1c202aee;border:1px solid #434957;border-radius:14px;padding:6px;display:flex;gap:8px;align-items:center;box-shadow:0 6px 24px #0004}
+.model-bar input{background:none;color:white;border:none;font:inherit;padding:10px;flex:1;min-width:0}
+.model-bar span{color:#c4f575;font-size:11px}
+@media(max-height:730px){.welcome{top:11%}.welcome h1{font-size:32px}.welcome p{margin:8px 0}.shapes{flex-direction:row}}

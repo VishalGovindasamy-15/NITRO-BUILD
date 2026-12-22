@@ -67,6 +67,68 @@ async fn script(
 ) -> Result<Json<Snapshot>, ApiError> {
     mutate(app, move |e| e.apply_script(body.text.as_bytes())).await
 }
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Prompt {
+    request: String,
+    base_rev: u64,
+}
+async fn model_turn(
+    State(app): State<App>,
+    Json(input): Json<Prompt>,
+) -> Result<axum::response::Response, ApiError> {
+    use axum::{body::Body, response::IntoResponse};
+    use nitro_host::model::{run, Ollama};
+    use serde_json::json;
+    let permit = app.workers.clone().try_acquire_owned().map_err(error)?;
+    let editor = app.editor.lock().map_err(error)?.clone();
+    if editor.snapshot().scene.revision != input.base_rev {
+        return Err(error("stale scene"));
+    }
+    let (tx, rx) = tokio::sync::mpsc::channel::<String>(18);
+    tokio::task::spawn_blocking(move || {
+        let _permit = permit;
+        tokio::runtime::Handle::current().block_on(async{
+ let mut previous=0;
+ let result=tokio::select!{
+ biased;
+ _=tx.closed()=>return,
+ r=run(&Ollama,editor,&input.request,23,|_,turn|{
+ if turn.count()>previous{
+ previous=turn.count();
+ tx.try_send(format!("{}\n",json!({"preview":turn.preview().snapshot()}))).map_err(|_|"cancelled")?;
+ }
+ Ok(())
+ })=>r
+ };
+ if tx.is_closed(){return}
+ let event=match result{
+ Ok(Some(next))=>match app.editor.lock(){
+ Ok(mut current) if current.snapshot().scene.revision==input.base_rev&&!tx.is_closed()=>{
+ *current=next;json!({"final":current.snapshot()})
+ }
+ _=>json!({"error":"Scene changed during modeling"})
+ },
+ Ok(None)=>json!({"error":"Please specify a named part and exact dimensions."}),
+ Err(e)=>json!({"error":e})
+ };
+ let _=tx.send(format!("{event}\n")).await;
+ });
+    });
+    let stream = futures_util::stream::unfold(rx, |mut rx| async {
+        rx.recv()
+            .await
+            .map(|s| (Ok::<_, std::convert::Infallible>(s), rx))
+    });
+    Ok((
+        [
+            ("content-type", "application/x-ndjson"),
+            ("cache-control", "no-store"),
+        ],
+        Body::from_stream(stream),
+    )
+        .into_response())
+}
 #[tokio::main(worker_threads = 2)]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let port = std::env::var("NITRO_PORT")
@@ -84,6 +146,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         )
         .route("/api/scene", get(scene))
         .route("/api/table", post(table))
+        .route("/api/model", post(model_turn))
         .route("/api/edit", post(edit))
         .route("/api/undo", post(undo))
         .route("/api/script", post(script))

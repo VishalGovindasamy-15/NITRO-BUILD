@@ -10,9 +10,9 @@ import uuid
 from tools import gate
 
 
-def run():
+def run(model=False):
     base=Path(os.environ.get('NITRO_EVIDENCE_DIR',str(gate.ROOT/'reports/M05A')))
-    directory=base/('browser-'+uuid.uuid4().hex[:10]);directory.mkdir(parents=True)
+    directory=base.resolve()/('browser-'+uuid.uuid4().hex[:10]);directory.mkdir(parents=True)
     env=dict(os.environ,NITRO_PORT='0',NITRO_WEB_DIR=str(gate.ROOT/'web/dist'))
     with (directory/'host.log').open('w') as log:
         metadata=None
@@ -31,12 +31,12 @@ def run():
             status=Path(f'/proc/{host.pid}/status').read_text()
             rss=int(re.search(r'^VmRSS:\s+(\d+)',status,re.M)[1]);(directory/'host-resource.json').write_text(json.dumps({'idle_rss_kib':rss})+'\n')
             browser_env=dict(os.environ,NITRO_TEST_URL=address,NITRO_REPORT_DIR=str(directory))
-            result=subprocess.run(['npm','test'],cwd=gate.ROOT/'web',env=browser_env,text=True,capture_output=True,timeout=240)
+            result=subprocess.run(['npm','test','--','model.spec.ts' if model else 'editor.spec.ts'],cwd=gate.ROOT/'web',env=browser_env,text=True,capture_output=True,timeout=240)
             (directory/'browser.log').write_text(result.stdout+result.stderr)
             if result.returncode:raise gate.GateError(f'Browser acceptance failed: {directory}')
             report=json.loads((directory/'browser-results.json').read_text())
             stats=report['stats']
-            if stats['unexpected'] or stats['skipped'] or stats['flaky'] or stats['expected']!=4:
+            if stats['unexpected'] or stats['skipped'] or stats['flaky'] or stats['expected']!=(1 if model else 4):
                 raise gate.GateError('Browser registry or pass-only contract failed')
             metadata={'directory':str(directory),'browser_stats':stats,'idle_rss_kib':rss,'health':health}
             return metadata
