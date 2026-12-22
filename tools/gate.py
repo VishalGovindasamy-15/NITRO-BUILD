@@ -22,7 +22,7 @@ import venv
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED = {".git", ".agents", ".aws", ".codex", "reports", ".build", ".cache", "target", "__pycache__"}
+EXCLUDED = {".git", ".agents", ".aws", ".codex", "reports", ".build", ".cache", "target", "node_modules", "dist", "__pycache__"}
 
 
 class GateError(Exception):
@@ -493,6 +493,7 @@ def main():
     parser.add_argument("--module", default="auto")
     parser.add_argument("--destination", type=Path, default=ROOT / ".build/venv")
     args = parser.parse_args()
+    from tools import plan
     try:
         phased = (read_json(ROOT / "gates/manifest.json").get("schema_version") == 2 or (ROOT / "gates/execution-plan.json").is_file())
         if args.module == "auto":
@@ -501,6 +502,9 @@ def main():
             args.module = next((s["id"] for s in plan.load_plan(ROOT)["checkpoints"] if index.get(s["id"], {}).get("state") != "MERGED_VERIFIED"), "M27") if phased else "M00"
         if args.action == "gate":
             gate_run(args.module)
+        elif args.action == "run" and phased and any(s["id"] == "M05A" and s["implemented"] for s in plan.load_plan(ROOT)["checkpoints"]):
+            from tools import m05a
+            m05a.launch()
         elif args.action == "tracker":
             from tools import plan
             print(plan.tracker(ROOT))

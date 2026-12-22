@@ -236,7 +236,7 @@ def render_tracker(execution, index, branch, next_command, error=None, attempt=N
     completed = completed_modules(execution, index)
     active = next((s["id"] for s in execution["checkpoints"] if index.get(s["id"], {}).get("state") != "MERGED_VERIFIED"), "complete")
     lines = ["# NITRO BUILD | Project tracker", "", f"Generated UTC: {gate.utc()} · Plan {execution['id']}", "",
-             f"Verified original modules: **{len(completed)}/28**. Active/pending checkpoint: **{active}**.",
+             f"Verified original modules: **{len(completed)}/28**. Integrated verification pending: **{active}**.",
              f"Branch: `{branch}`. This generated view never authorizes progression.", "",
              f"Blocker: {error or 'none recorded'}", "", "| Phase | Checkpoint | Original module | State | Evidence / PR / CI |",
              "| --- | --- | --- | --- | --- |"]
@@ -318,7 +318,7 @@ def run(checkpoint, development=False):
     steps = prefix(execution, checkpoint)
     if any(not step["implemented"] for step in steps):
         raise gate.GateError(f"{checkpoint}: scheduled acceptance is not implemented; no fixture substitution")
-    if any(step.get("executor") not in {"engineering", "geometry", "domain", "protocol"} for step in steps):
+    if any(step.get("executor") not in {"engineering", "geometry", "domain", "protocol", "editor"} for step in steps):
         raise gate.GateError("Product checkpoint requires its registered build/lint/smoke/benchmark executor; engineering checks cannot substitute")
     with gate.writer_lock(root / "reports"):
         index = gate.read_json(index_path) if index_path.exists() else {}
@@ -362,8 +362,12 @@ def run(checkpoint, development=False):
                 from tools import m03
                 for name in ("build", "lint", "smoke"):
                     gate.atomic_json(raw / ("protocol-" + name + ".json"), getattr(m03, name)())
+            if any(step.get("executor") == "editor" for step in steps):
+                from tools import m05a
+                for name in ("build", "lint", "smoke"):
+                    gate.atomic_json(raw / ("editor-" + name + ".json"), getattr(m05a, name)())
             result = gate.run_command([sys.executable, "-m", "tools.test_runner", "--through", checkpoint,
-                                       "--output", str(raw / "tests.json")], root, timeout=1200)
+                                       "--output", str(raw / "tests.json"), "--artifacts", str(raw / "acceptance")], root, timeout=1200)
             gate.atomic_json(raw / "test-command.json", result)
             (raw / "tests.log").write_text(result["stdout"] + result["stderr"])
             tests = gate.read_json(raw / "tests.json")
@@ -385,6 +389,10 @@ def run(checkpoint, development=False):
                 protocol_metrics = m03.benchmark()
                 gate.atomic_json(raw / "protocol-benchmark.json", protocol_metrics)
                 attempt["metrics"] += protocol_metrics["metrics"]
+            if any(step.get("executor") == "editor" for step in steps):
+                editor_metrics = m05a.benchmark(raw / "acceptance")
+                gate.atomic_json(raw / "editor-benchmark.json", editor_metrics)
+                attempt["metrics"] += editor_metrics["metrics"]
             validate_current_inputs(attempt, current_inputs(root, execution, checkpoint))
             if source != gate.source_fingerprint(root):
                 raise gate.GateError("Source changed during acceptance")

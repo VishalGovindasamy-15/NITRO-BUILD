@@ -1,0 +1,58 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import * as THREE from 'three';
+  import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import type { Snapshot } from './types';
+  let {snapshot=null,selected='top',onselect,onerror}: {snapshot?:Snapshot|null;selected?:string;onselect:(id:string)=>void;onerror:(message:string)=>void}=$props();
+  let host: HTMLDivElement;
+  let renderer=$state.raw<THREE.WebGLRenderer>();
+  let world: THREE.Scene;
+  let camera: THREE.PerspectiveCamera;
+  let controls: OrbitControls;
+  let selection: THREE.BoxHelper | undefined;
+  const meshes=new Map<string,THREE.Mesh>();
+  const geometries=new Map<string,THREE.BufferGeometry>();
+  let renderedRevision=-1;let dirty=true;
+  function sync(data:Snapshot) {
+    if(!renderer || !world)return;
+    const used=new Set<string>();
+    for(const [id,layer] of Object.entries(data.scene.objects)){
+      used.add(layer.mesh_hash);
+      let geometry=geometries.get(layer.mesh_hash);
+      if(!geometry){const asset=data.meshes[layer.mesh_hash];geometry=new THREE.BufferGeometry();geometry.setAttribute('position',new THREE.Float32BufferAttribute(asset.positions.flat(),3));geometry.setIndex(asset.indices);geometry.computeVertexNormals();geometries.set(layer.mesh_hash,geometry);}
+      let mesh=meshes.get(id);
+      if(!mesh){mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({roughness:0.65,metalness:0.05,flatShading:true}));mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.id=id;world.add(mesh);meshes.set(id,mesh);}
+      mesh.geometry=geometry;
+      const material=mesh.material as THREE.MeshStandardMaterial;material.color.setRGB(layer.rgba[0],layer.rgba[1],layer.rgba[2]);
+      const [x,y,z]=layer.transform;mesh.position.set(x/1000,z/1000,-y/1000);
+    }
+    for(const [id,mesh] of meshes){if(!data.scene.objects[id]){world.remove(mesh);(mesh.material as THREE.Material).dispose();meshes.delete(id);}}
+    for(const [hash,geometry]of geometries){if(!used.has(hash)){geometry.dispose();geometries.delete(hash);}}
+    renderedRevision=data.scene.revision;renderer.shadowMap.needsUpdate=true;dirty=true;highlight();
+  }
+  function highlight(){dirty=true;if(!world)return;if(selection){world.remove(selection);selection.geometry.dispose();(selection.material as THREE.Material).dispose();selection=undefined;}const mesh=meshes.get(selected);if(mesh){mesh.updateMatrixWorld();selection=new THREE.BoxHelper(mesh,0xd9f76e);world.add(selection);}}
+  $effect(()=>{if(renderer && snapshot)sync(snapshot);});
+  $effect(()=>{if(renderer && selected)highlight();});
+  onMount(()=>{
+    let frame=0;
+    try{
+      world=new THREE.Scene();world.background=new THREE.Color('#181d27');world.fog=new THREE.Fog('#181d27',7,18);
+      camera=new THREE.PerspectiveCamera(40,1,0.01,100);camera.position.set(2.4,1.9,2.4);
+      renderer=new THREE.WebGLRenderer({antialias:true,alpha:false});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;host.appendChild(renderer.domElement);renderer.domElement.setAttribute('aria-label','Interactive 3D viewport');
+      controls=new OrbitControls(camera,renderer.domElement);controls.target.set(0,.4,0);controls.enableDamping=true;controls.minDistance=.4;controls.maxDistance=10;controls.maxPolarAngle=Math.PI*.49;controls.listenToKeyEvents(window);controls.addEventListener('change',()=>dirty=true);
+      world.add(new THREE.HemisphereLight(0xf5f5ff,0x343541,2));const sun=new THREE.DirectionalLight(0xfff2d4,3);sun.position.set(3,6,2);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-3;sun.shadow.camera.right=3;sun.shadow.camera.top=3;sun.shadow.camera.bottom=-3;sun.shadow.bias=-.0005;world.add(sun);
+      const plane=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.MeshStandardMaterial({color:0x1e2430,roughness:1}));plane.rotation.x=-Math.PI/2;plane.position.y=-.005;plane.receiveShadow=true;world.add(plane);const grid=new THREE.GridHelper(10,40,0x454e60,0x2c3443);grid.position.y=-.003;world.add(grid);
+      let mobileView:boolean|undefined;const resize=()=>{if(!renderer)return;const {width,height}=host.getBoundingClientRect();const mobile=width<600;if(mobile!==mobileView){camera.position.set(mobile?4:2.4,mobile?2.9:1.9,mobile?4:2.4);mobileView=mobile;}renderer.setSize(width,height);camera.aspect=width/Math.max(height,1);camera.updateProjectionMatrix();dirty=true;};const observer=new ResizeObserver(resize);observer.observe(host);resize();
+      const raycaster=new THREE.Raycaster();let pointer=[0,0];
+      const down=(e:PointerEvent)=>{pointer=[e.clientX,e.clientY];};
+      const up=(e:PointerEvent)=>{if(Math.hypot(e.clientX-pointer[0],e.clientY-pointer[1])>5)return;const rect=host.getBoundingClientRect();raycaster.setFromCamera(new THREE.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1),camera);const hit=raycaster.intersectObjects([...meshes.values()])[0];if(hit)onselect(hit.object.userData.id);};
+      renderer.domElement.addEventListener('pointerdown',down);renderer.domElement.addEventListener('pointerup',up);
+      window.nitroTrace={frames:[],edits:[],revision:-1,geometryCount:0,camera:[],target:[]};let last=performance.now();
+      const render=(now:number)=>{if(!renderer)return;controls.update();if(dirty){renderer.render(world,camera);dirty=false;}const trace=window.nitroTrace;trace.frames.push(now-last);if(trace.frames.length>3000)trace.frames.shift();last=now;trace.geometryCount=renderer.info.memory.geometries;trace.camera=camera.position.toArray();trace.target=controls.target.toArray();if(trace.revision!==renderedRevision){trace.revision=renderedRevision;renderer.domElement.dataset.renderedRevision=String(renderedRevision);if(trace.pending!==undefined){const start=trace.pending;delete trace.pending;requestAnimationFrame(()=>trace.edits.push(performance.now()-start));}}frame=requestAnimationFrame(render);};frame=requestAnimationFrame(render);
+      if(snapshot)sync(snapshot);
+      return()=>{cancelAnimationFrame(frame);observer.disconnect();controls.dispose();for(const mesh of meshes.values())(mesh.material as THREE.Material).dispose();for(const g of geometries.values())g.dispose();if(selection){selection.geometry.dispose();(selection.material as THREE.Material).dispose();}plane.geometry.dispose();(plane.material as THREE.Material).dispose();grid.geometry.dispose();(grid.material as THREE.Material).dispose();renderer?.dispose();renderer?.domElement.remove();};
+    }catch(error){onerror(String(error));}
+  });
+</script>
+<div class="viewport" bind:this={host}></div>
+<style>.viewport{position:absolute;inset:0;touch-action:none;overflow:hidden}.viewport :global(canvas){display:block;width:100%;height:100%}</style>

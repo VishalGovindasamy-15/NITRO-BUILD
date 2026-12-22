@@ -1,0 +1,54 @@
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import Viewport from './Viewport.svelte';
+  import type { Snapshot } from './types';
+  let snapshot=$state<Snapshot|null>(null);
+  let selected=$state('top');let tab=$state('properties');let drawer=$state(false);let busy=$state(false);let message=$state('');let length=$state(1600);let width=$state(800);let height=$state(40);let script=$state('');
+  let layer=$derived(snapshot?.scene.objects[selected]);
+  let objects=$derived(Object.values(snapshot?.scene.objects||{}));
+  function select(id:string){selected=id;const l=snapshot?.scene.objects[id];if(l){[length,width,height]=l.geometry.size_mm;script=JSON.stringify({schema:1,op_id:crypto.randomUUID(),base_rev:snapshot!.scene.revision,op:{kind:'set_dimension',target:id,axis:0,value:length,unit:'mm'}},null,2);} }
+  async function request(path:string,body?:unknown){busy=true;message='';try{const response=await fetch(path,{method:body===undefined?'GET':'POST',headers:{'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw new Error(data.error||`Request failed: ${response.status}`);snapshot=data;select(snapshot?.scene.objects[selected]?selected:Object.keys(snapshot?.scene.objects||{})[0]||'top');}catch(error){message=String(error);}finally{busy=false;}}
+  function label(id:string){
+    if(snapshot?.scene.objects[id]?.owner==='table'&&snapshot.scene.project==='table-fixture'){
+      if(id==='top')return 'Tabletop';
+      if(/^leg[0-3]$/.test(id))return 'Support '+(Number(id.slice(3))+1);
+    }
+    return id;
+  }
+  const shapes=['box','cylinder','ellipsoid'];
+  async function add(shape:string){
+    if(!snapshot||busy||!shapes.includes(shape))return;
+    let n=objects.length+1;
+    while(snapshot.scene.objects[shape+n])n++;
+    const target=shape+n;
+    const z=objects.reduce((top,l)=>Math.max(top,l.transform[2]+l.geometry.size_mm[2]/2),0)+300;
+    let rev=snapshot.scene.revision;
+    const ops=[{kind:'create_'+shape,target,size:[600,600,600],unit:'mm',purpose:shape+' primitive'},
+      {kind:'move',target,position:[0,0,z],unit:'mm'}];
+    const text=ops.map(op=>JSON.stringify({schema:1,op_id:crypto.randomUUID(),base_rev:rev++,op})).join('\n')+'\n';
+    await request('/api/script',{text});
+    if(snapshot.scene.objects[target])select(target);
+  }
+  async function create(){if(window.nitroTrace)window.nitroTrace.pending=performance.now();await request('/api/table',{});selected='top';select(selected);}
+  async function undo(){if(window.nitroTrace)window.nitroTrace.pending=performance.now();await request('/api/undo',{});}
+  async function dimensions(){if(!snapshot||!layer)return;const values=[Number(length),Number(width),Number(height)];if(values.some(v=>!Number.isFinite(v)||v<=0)){message='Enter positive dimensions.';return;}let revision=snapshot.scene.revision;const records=values.map((value,axis)=>({schema:1,op_id:crypto.randomUUID(),base_rev:revision++,op:{kind:'set_dimension',target:selected,axis,value,unit:'mm'}}));window.nitroTrace.pending=performance.now();await request('/api/script',{text:records.map(r=>JSON.stringify(r)).join('\n')+'\n'});}
+  async function applyScript(){try{const records=script.trim().startsWith('[')?JSON.parse(script):[JSON.parse(script)];window.nitroTrace.pending=performance.now();await request('/api/script',{text:records.map((r:unknown)=>JSON.stringify(r)).join('\n')+'\n'});}catch(error){message=String(error);}}
+  function panel(name:string){if(drawer&&tab===name){drawer=false;}else{tab=name;drawer=true;}}
+  function keyboard(event:KeyboardEvent){if((event.ctrlKey||event.metaKey)&&event.key==='z'&&!(event.target instanceof HTMLInputElement)&&!(event.target instanceof HTMLTextAreaElement)){event.preventDefault();if(snapshot?.can_undo)void undo();}if(event.key==='Escape')drawer=false;}
+  onMount(()=>{void request('/api/scene');let start=0;let fromFooter=false;
+    const down=(e:PointerEvent)=>{start=e.clientY;fromFooter=!!(e.target as Element).closest('footer');};
+    const up=(e:PointerEvent)=>{if(fromFooter&&start-e.clientY>40){tab='properties';drawer=true;}};
+    window.addEventListener('pointerdown',down);window.addEventListener('pointerup',up);
+    return()=>{window.removeEventListener('pointerdown',down);window.removeEventListener('pointerup',up);};});
+</script>
+<svelte:window onkeydown={keyboard}/>
+<div class="studio">
+  <header><a class="brand" href="/" aria-label="NITRO BUILD home"><span class="brand-mark">N</span><strong>NITRO<span>BUILD</span></strong></a><span class="divider"></span><div class="project">Untitled studio <span>LOCAL SESSION</span></div><div class="header-actions"><span class="connection"><i></i> {snapshot?'Connected':message?'Unavailable':'Connecting'}</span><button class="secondary undo" onclick={undo} disabled={!snapshot?.can_undo||busy} aria-label="Undo">↶ <span>Undo</span></button><select aria-label="Add shape" disabled={!snapshot||busy} onchange={(event)=>{void add(event.currentTarget.value);event.currentTarget.value='';}}><option value="">＋ Shape</option>{#each shapes as shape}<option value={shape}>{shape}</option>{/each}</select><button class="secondary example" onclick={create} disabled={busy} aria-label="Create table">Table demo</button></div></header>
+  <main>
+    <aside class={['layers-panel',{'mobile-open':drawer&&tab==='layers'}]}><button class="close-panel" aria-label="Close layers panel" onclick={()=>drawer=false}>×</button><div class="panel-heading"><span>SCENE</span><span class="count">{objects.length}</span></div><div class="scene-title">◈ &nbsp; Workspace</div>{#each objects as object}<button class={['layer-row',{selected:selected===object.id}]} onclick={()=>select(object.id)}><span class="cube">◇</span><span>{label(object.id)}</span><span class="layer-dot"></span></button>{/each}{#if !objects.length}<p class="muted empty-layers">Your layers will appear here.<br>Add a shape or apply a recipe.</p>{/if}<div class="layers-foot"><span>◇</span> Independent, editable parts</div></aside>
+    <section class="canvas-region" aria-label="Model workspace"><Viewport {snapshot} {selected} onselect={select} onerror={(text)=>message=text}/><div class="viewport-top"><span class="view-pill">◉ &nbsp; Perspective</span><span class="view-unit">mm</span></div>{#if !objects.length}<div class="welcome"><div class="eyebrow">YOUR NEXT IDEA, IN DIMENSIONS</div><h1>Make room<br>for possibility.</h1><p>Create a precise starting point.<br>Shape every layer to make it yours.</p><div class="shapes">{#each shapes as shape}<button class="primary" disabled={!snapshot||busy} onclick={()=>add(shape)}>Add {shape}</button>{/each}</div></div>{/if}<div class="orientation" aria-label="Y-up viewport orientation"><span class="axis-y">Y ↑</span><span class="axis-z">Z ↙</span><span class="axis-x">X →</span></div><div class="viewport-bottom"><span>Drag to orbit · Scroll to zoom</span><span>REV {snapshot?.scene.revision??0}</span></div></section>
+    <aside class={['inspector',{'mobile-open':drawer&&tab!=='layers'}]}><button class="close-panel" aria-label="Close properties panel" onclick={()=>drawer=false}>×</button><div class="inspector-tabs"><button class={{active:tab==='properties'}} onclick={()=>tab='properties'}>Properties</button><button class={{active:tab==='script'}} onclick={()=>tab='script'}>Script</button></div>{#if tab==='script'}<div class="inspector-content"><div class="eyebrow">EDITABLE RECIPE</div><h2>Build with precision.</h2><p class="muted">Review and edit a typed operation.</p><textarea aria-label="Modeling recipe" bind:value={script} spellcheck="false"></textarea><button class="primary full" onclick={applyScript} disabled={busy||!snapshot}>Apply recipe</button></div>{:else if layer}<div class="inspector-content"><div class="eyebrow">SELECTED LAYER</div><h2>{label(selected)}</h2><p class="purpose">{layer.purpose}</p><div class="section-label">DIMENSIONS <span>mm</span></div><label>Length (mm)<div class="number-field"><input type="number" min="1" bind:value={length}/><span>mm</span></div></label><label>Width (mm)<div class="number-field"><input type="number" min="1" bind:value={width}/><span>mm</span></div></label><label>Height (mm)<div class="number-field"><input type="number" min="1" bind:value={height}/><span>mm</span></div></label><button class="primary full" onclick={dimensions} disabled={busy}>Apply dimensions</button><div class="detail-block"><div class="section-label">RELATIONSHIPS</div><p>{layer.prerequisites.length?`Depends on ${layer.prerequisites.join(', ')}`:'No prerequisites'}</p><div class="section-label">VALIDATION</div><p class="valid">✓ &nbsp; {layer.validation.join(', ')}</p></div></div>{:else}<div class="inspector-content"><div class="eyebrow">YOUR WORKSPACE</div><h2>Every part has<br>a purpose.</h2><p class="muted">Select a layer to inspect its dimensions, recipe and relationships.</p></div>{/if}</aside>
+  </main>
+  {#if message}<div role="alert" class="error">{message}<button onclick={()=>message=''} aria-label="Dismiss message">×</button></div>{/if}
+  <footer><div class="voice-slot"><button class="mic" disabled aria-label="Voice input unavailable" title="Microphone not connected"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></button><div><strong>Voice input</strong><span>Not connected</span></div></div><nav class="mobile-tabs"><button onclick={()=>panel('layers')}>Layers</button><button onclick={()=>panel('properties')}>Properties</button><button onclick={()=>panel('script')}>Script</button></nav><div class="footer-note">Precision geometry. Room to explore.</div><span class="local-tag">● &nbsp; On this device</span></footer>
+</div>

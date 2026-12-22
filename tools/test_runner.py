@@ -1,6 +1,7 @@
 """Discover tests independently, execute all, and retain IDs including skips/errors."""
 import argparse
 import json
+import os
 import sys
 import unittest
 
@@ -29,7 +30,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", required=True)
     parser.add_argument("--through", default="PLAN")
+    parser.add_argument("--artifacts")
     args = parser.parse_args()
+    if args.artifacts:
+        os.environ["NITRO_EVIDENCE_DIR"] = args.artifacts
     from tools import plan
     execution = plan.load_plan(ROOT)
     expected = plan.expected_tests(execution, args.through)

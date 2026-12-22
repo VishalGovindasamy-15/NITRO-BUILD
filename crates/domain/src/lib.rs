@@ -134,7 +134,10 @@ impl Scene {
                 || layer.owner.is_empty()
                 || layer.purpose.is_empty()
                 || layer.geometry.version != 1
-                || layer.geometry.recipe != "box"
+                || !matches!(
+                    layer.geometry.recipe.as_str(),
+                    "box" | "cylinder" | "ellipsoid"
+                )
                 || layer.geometry.unit != "mm"
                 || layer.mesh_hash.is_empty()
             {

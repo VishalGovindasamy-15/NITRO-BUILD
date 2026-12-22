@@ -42,6 +42,18 @@ pub enum Operation {
         unit: Unit,
         purpose: String,
     },
+    CreateCylinder {
+        target: String,
+        size: [f64; 3],
+        unit: Unit,
+        purpose: String,
+    },
+    CreateEllipsoid {
+        target: String,
+        size: [f64; 3],
+        unit: Unit,
+        purpose: String,
+    },
     SetDimension {
         target: String,
         axis: usize,
@@ -82,9 +94,20 @@ impl Unit {
     }
 }
 impl Operation {
+    pub fn recipe(&self) -> Option<&'static str> {
+        match self {
+            Self::CreateBox { .. } => Some("box"),
+            Self::CreateCylinder { .. } => Some("cylinder"),
+            Self::CreateEllipsoid { .. } => Some("ellipsoid"),
+            _ => None,
+        }
+    }
+
     pub fn target(&self) -> &str {
         match self {
             Self::CreateBox { target, .. }
+            | Self::CreateCylinder { target, .. }
+            | Self::CreateEllipsoid { target, .. }
             | Self::SetDimension { target, .. }
             | Self::SetColor { target, .. }
             | Self::Move { target, .. }
@@ -105,6 +128,18 @@ impl Record {
         }
         let valid = match &self.op {
             Operation::CreateBox {
+                size,
+                unit,
+                purpose,
+                ..
+            }
+            | Operation::CreateCylinder {
+                size,
+                unit,
+                purpose,
+                ..
+            }
+            | Operation::CreateEllipsoid {
                 size,
                 unit,
                 purpose,
@@ -253,26 +288,49 @@ pub struct Compiled {
     pub recipe: Record,
     pub script: String,
 }
+pub fn primitive(recipe: &str, [x, y, z]: [f64; 3]) -> Result<String, Error> {
+    match recipe {
+        "box" => Ok(format!("box({x},{y},{z})")),
+        "cylinder" => Ok(format!("cyl(0.5,{z},segs=64)|scale({x},{y},1)")),
+        "ellipsoid" => Ok(format!("sphere(0.5,segs=48,rings=24)|scale({x},{y},{z})")),
+        _ => Err(Error::InvalidOperation),
+    }
+}
 pub fn compile(record: &Record, scene: &Scene) -> Result<Compiled, Error> {
     record.validate()?;
     if record.base_rev != scene.revision {
         return Err(Error::RevisionConflict);
     }
     if let Some(layer) = scene.objects.get(record.op.target()) {
-        if matches!(record.op, Operation::CreateBox { .. }) {
+        if matches!(
+            record.op,
+            Operation::CreateBox { .. }
+                | Operation::CreateCylinder { .. }
+                | Operation::CreateEllipsoid { .. }
+        ) {
             return Err(Error::InvalidOperation);
         }
         if layer.locked {
             return Err(Error::LockedTarget);
         }
-    } else if !matches!(record.op, Operation::CreateBox { .. }) {
+    } else if !matches!(
+        record.op,
+        Operation::CreateBox { .. }
+            | Operation::CreateCylinder { .. }
+            | Operation::CreateEllipsoid { .. }
+    ) {
         return Err(Error::UnknownTarget);
     }
     let name = symbol(record.op.target());
     let script = match &record.op {
-        Operation::CreateBox { size, unit, .. } => {
+        Operation::CreateBox { size, unit, .. }
+        | Operation::CreateCylinder { size, unit, .. }
+        | Operation::CreateEllipsoid { size, unit, .. } => {
             let d = size.map(|x| x * unit.millimetres());
-            format!("{name}=box({},{},{})", d[0], d[1], d[2])
+            format!(
+                "{name}={}",
+                primitive(record.op.recipe().ok_or(Error::InvalidOperation)?, d)?
+            )
         }
         Operation::SetDimension {
             target,
@@ -287,7 +345,10 @@ pub fn compile(record: &Record, scene: &Scene) -> Result<Compiled, Error> {
                 .geometry
                 .size_mm;
             d[*axis] = *value * unit.millimetres();
-            format!("{name}=box({},{},{})", d[0], d[1], d[2])
+            format!(
+                "{name}={}",
+                primitive(&scene.objects[target].geometry.recipe, d)?
+            )
         }
         Operation::SetColor { rgba, .. } => format!(
             "{name}={name}|color({},{},{},{})",

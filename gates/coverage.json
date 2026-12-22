@@ -269,8 +269,8 @@
       "assignments": [
         {
           "checkpoint": "M05A",
-          "test_id": "acceptance.M05A.M05_build",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m05a.EditorTests.test_host_transactions",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M05B",
@@ -287,8 +287,8 @@
       "assignments": [
         {
           "checkpoint": "M05A",
-          "test_id": "acceptance.M05A.M05_acceptance",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m05a.EditorTests.test_browser_interaction",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M05B",
@@ -305,8 +305,8 @@
       "assignments": [
         {
           "checkpoint": "M05A",
-          "test_id": "acceptance.M05A.M05_measure",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m05a.EditorTests.test_distribution",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M05B",
@@ -323,8 +323,8 @@
       "assignments": [
         {
           "checkpoint": "M05A",
-          "test_id": "acceptance.M05A.M05_evidence",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m05a.EditorTests.test_viewport_sizes",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M05B",
@@ -1642,8 +1642,8 @@
       "assignments": [
         {
           "checkpoint": "M05A",
-          "test_id": "acceptance.M05A.manual_page_04",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m05a.EditorTests.test_pwa_local_assets",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M14",
@@ -1736,8 +1736,8 @@
       "assignments": [
         {
           "checkpoint": "M05A",
-          "test_id": "acceptance.M05A.manual_page_07",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m05a.EditorTests.test_axis_mapping",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M15",
@@ -1770,8 +1770,8 @@
         },
         {
           "checkpoint": "M05A",
-          "test_id": "acceptance.M05A.manual_page_08",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m05a.EditorTests.test_geometry_disposal",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M14",
@@ -1960,8 +1960,8 @@
       "assignments": [
         {
           "checkpoint": "M05A",
-          "test_id": "acceptance.M05A.manual_page_14",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m05a.EditorTests.test_idle_memory",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M14",
@@ -2029,8 +2029,8 @@
       "assignments": [
         {
           "checkpoint": "M05A",
-          "test_id": "acceptance.M05A.manual_page_16",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m05a.EditorTests.test_health_and_teardown",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M16",

@@ -371,19 +371,25 @@
         "tests/acceptance/test_m05a.py",
         "crates/host/**",
         "web/**",
-        "fixtures/editor/**"
+        "fixtures/editor/**",
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/domain/**",
+        "crates/geometry/**",
+        "crates/protocol/**",
+        "patches/sculta/**"
       ],
-      "implemented": false,
+      "implemented": true,
       "expected_tests": [
-        "acceptance.M05A.M05_build",
-        "acceptance.M05A.M05_acceptance",
-        "acceptance.M05A.M05_measure",
-        "acceptance.M05A.M05_evidence",
-        "acceptance.M05A.manual_page_04",
-        "acceptance.M05A.manual_page_07",
-        "acceptance.M05A.manual_page_08",
-        "acceptance.M05A.manual_page_14",
-        "acceptance.M05A.manual_page_16"
+        "tests.acceptance.test_m05a.EditorTests.test_browser_interaction",
+        "tests.acceptance.test_m05a.EditorTests.test_viewport_sizes",
+        "tests.acceptance.test_m05a.EditorTests.test_health_and_teardown",
+        "tests.acceptance.test_m05a.EditorTests.test_idle_memory",
+        "tests.acceptance.test_m05a.EditorTests.test_distribution",
+        "tests.acceptance.test_m05a.EditorTests.test_axis_mapping",
+        "tests.acceptance.test_m05a.EditorTests.test_geometry_disposal",
+        "tests.acceptance.test_m05a.EditorTests.test_host_transactions",
+        "tests.acceptance.test_m05a.EditorTests.test_pwa_local_assets"
       ],
       "test_files": [
         "tests/acceptance/test_m05a.py"
@@ -397,7 +403,7 @@
         "provenance"
       ],
       "scope": "In-memory responsive viewport, selection, dimension editing, script panel, grouped undo, health, keyboard/touch, browser smoke and initial page-14 build/latency budgets. No persistence substitution.",
-      "executor": "unimplemented",
+      "executor": "editor",
       "commands": {}
     },
     {
