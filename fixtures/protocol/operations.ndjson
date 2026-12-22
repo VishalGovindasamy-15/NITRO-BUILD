@@ -1,0 +1,3 @@
+{"schema":1,"op_id":"a","base_rev":0,"op":{"kind":"create_box","target":"table.top","size":[100,50,20],"unit":"mm","purpose":"Café \"top\"\neditable"}}
+{"schema":1,"op_id":"b","base_rev":1,"op":{"kind":"set_color","target":"table.top","rgba":[0.2,0.4,0.6,1]}}
+{"schema":1,"op_id":"c","base_rev":2,"op":{"kind":"move","target":"table.top","position":[1,2,3],"unit":"cm"}}

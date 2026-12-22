@@ -165,8 +165,8 @@
       "assignments": [
         {
           "checkpoint": "M03",
-          "test_id": "acceptance.M03.M03_build",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m03.ProtocolTests.test_real_compiler_and_recipes",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "ece39cfb595fc1939553d78454ae7e5538611e5a3532fecc6e660562ead3976c"
@@ -178,8 +178,8 @@
       "assignments": [
         {
           "checkpoint": "M03",
-          "test_id": "acceptance.M03.M03_acceptance",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m03.ProtocolTests.test_all_byte_splits",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "1f99b3cd34a6e2a5670f59fc5b6aa474e8ad53cbb5898d60437450fcc2ee26a1"
@@ -191,8 +191,8 @@
       "assignments": [
         {
           "checkpoint": "M03",
-          "test_id": "acceptance.M03.M03_measure",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m03.ProtocolTests.test_record_and_depth_limits",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "711bc368e9a8225890f560afb46c2d8d698588e6ce342fa9764d6ea54f1adfc8"
@@ -204,8 +204,8 @@
       "assignments": [
         {
           "checkpoint": "M03",
-          "test_id": "acceptance.M03.M03_evidence",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m03.ProtocolTests.test_10000_seeded_malformed_records",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "804c398e8d1c1e53c51c40904cc61219f6dc304a37cbe7f7c052dd5581e269ba"
@@ -1870,8 +1870,8 @@
       "assignments": [
         {
           "checkpoint": "M03",
-          "test_id": "acceptance.M03.manual_page_11",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m03.ProtocolTests.test_rejections_and_deduplication",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M04",

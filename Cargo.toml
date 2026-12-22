@@ -1,7 +1,7 @@
 [workspace]
 resolver = "2"
 exclude = [".cache/sculta"]
-members = ["crates/geometry", "crates/domain"]
+members = ["crates/geometry", "crates/domain", "crates/protocol"]
 
 [profile.release]
 lto = "thin"
