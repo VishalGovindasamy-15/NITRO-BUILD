@@ -1,0 +1,45 @@
+{
+ "schema":1,
+ "fields":["prompt","initial","expected"],
+ "part":["id","shape","x_mm","y_mm","z_mm","optional_center_x_mm","optional_center_y_mm","optional_center_z_mm"],
+ "creates":[
+ ["Create a box named facade sized 800 by 60 by 900 mm.",[],[["facade","box",800,60,900]]],
+ ["Make a cylindrical piston named piston, diameter 80 mm and height 100 mm.",[],[["piston","cylinder",80,80,100]]],
+ ["Model an ellipsoid called seed with dimensions 6 by 4 by 3 mm.",[],[["seed","ellipsoid",6,4,3]]],
+ ["Build a cube called voxel with 25 mm edges.",[],[["voxel","box",25,25,25]]],
+ ["Add a sphere called planet with diameter 320 mm.",[],[["planet","ellipsoid",320,320,320]]],
+ ["Create a cylinder named silo, radius 600 mm, height 3000 mm.",[],[["silo","cylinder",1200,1200,3000]]]
+ ],
+ "relative":[
+ ["Move rotor 5 mm along positive X.",[["rotor","cylinder",80,80,5,12,0,0]],[["rotor","cylinder",80,80,5,17,0,0]]],
+ ["Double the height of tower.",[["tower","box",100,100,300]],[["tower","box",100,100,600]]],
+ ["Raise canopy by 20 mm.",[["canopy","ellipsoid",70,80,45]],[["canopy","ellipsoid",70,80,45,0,0,20]]],
+ ["Reduce the width of tray by 8 mm.",[["tray","box",200,80,30]],[["tray","box",200,72,30]]],
+ ["Halve the length of beam.",[["beam","box",900,80,50]],[["beam","box",450,80,50]]],
+ ["Lower pod by 12 mm.",[["pod","ellipsoid",80,60,40,0,0,50]],[["pod","ellipsoid",80,60,40,0,0,38]]]
+ ],
+ "units":[
+ ["Create box chip measuring 1.2 by 2.5 by 0.3 cm.",[],[["chip","box",12,25,3]]],
+ ["Make cylinder pin 0.5 inches in diameter and 1 inch tall.",[],[["pin","cylinder",12.7,12.7,25.4]]],
+ ["Set panel length to 1.25 metres.",[["panel","box",500,20,200]],[["panel","box",1250,20,200]]],
+ ["Make lens height 0.75 mm.",[["lens","ellipsoid",25,25,2]],[["lens","ellipsoid",25,25,0.75]]],
+ ["Set duct width to 12.5 cm.",[["duct","box",180,100,100]],[["duct","box",180,125,100]]],
+ ["Create a sphere called bead, radius 0.35 cm.",[],[["bead","ellipsoid",7,7,7]]]
+ ],
+ "assemblies":[
+ ["Create box base 100 by 100 by 10 mm then cylinder pole diameter 10 height 80 mm centered at (0,0,45) mm.",[],[["base","box",100,100,10],["pole","cylinder",10,10,80,0,0,45]]],
+ ["Add cylinder trunk diameter 20 height 100 mm then sphere crown diameter 80 mm centered at (0,0,90) mm.",[],[["trunk","cylinder",20,20,100],["crown","ellipsoid",80,80,80,0,0,90]]],
+ ["Model a box board 90 by 70 by 2 mm and a box chip 10 by 10 by 4 mm centered at (5,5,3) mm.",[],[["board","box",90,70,2],["chip","box",10,10,4,5,5,3]]],
+ ["Create sphere atom diameter 20 mm and sphere ion diameter 12 mm centered at (30,0,0) mm.",[],[["atom","ellipsoid",20,20,20],["ion","ellipsoid",12,12,12,30,0,0]]],
+ ["Create cylinder hub diameter 80 height 20 mm and cylinder shaft diameter 25 height 100 mm centered at (0,0,60) mm.",[],[["hub","cylinder",80,80,20],["shaft","cylinder",25,25,100,0,0,60]]],
+ ["Add a box wall 400 by 20 by 200 mm then a box roof 420 by 60 by 10 mm centered at (0,0,105) mm.",[],[["wall","box",400,20,200],["roof","box",420,60,10,0,0,105]]]
+ ],
+ "corrections":[
+ ["Set fin height to 30 mm, actually 35 mm.",[["fin","box",50,5,20]],[["fin","box",50,5,35]]],
+ ["Make it wider.",[["left","box",20,20,20],["right","box",20,20,20]],"clarify"],
+ ["Move missing along X by 5 mm.",[["gear","cylinder",80,80,20]],"clarify"],
+ ["Create a cube named die.",[],"clarify"],
+ ["Set rail length to 2 m, sorry use 1.8 m.",[["rail","box",900,40,20]],[["rail","box",1800,40,20]]],
+ ["Set dome height to 80 mm, no, make that 60 mm.",[["dome","ellipsoid",100,100,40]],[["dome","ellipsoid",100,100,60]]]
+ ]
+}
