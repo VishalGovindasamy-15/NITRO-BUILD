@@ -69,7 +69,9 @@ def benchmark():
             start=time.perf_counter()
             p=subprocess.run([str(binary),'1'],input=script,text=True,capture_output=True,check=True,timeout=30)
             cold.append((time.perf_counter()-start)*1000); samples.append(json.loads(p.stdout))
-        p=subprocess.run([str(binary),'100'],input=script,text=True,capture_output=True,check=True,timeout=30)
+        rss_path = gate.ROOT / '.build' / ('probe-rss-' + name + '.txt')
+        p=subprocess.run(['/usr/bin/time','-f','%M','-o',str(rss_path),str(binary),'100'],input=script,text=True,capture_output=True,check=True,timeout=30)
+        isolated_rss = int(rss_path.read_text().strip())
         warm=json.loads(p.stdout); samples.append(warm)
         for sample in samples:
             inv=sample['result']['inspection']
@@ -81,11 +83,12 @@ def benchmark():
             return {'p50_ms':statistics.median(values),'p95_ms':sorted(values)[math.ceil(.95*len(values))-1]}
         results[name]={'cold_process':summary(cold),'warm_library':summary(warm['evaluation_ms']),
                        'cold_samples_ms':cold,'warm_samples_ms':warm['evaluation_ms'],
-                       'output_bytes':len(p.stdout.encode()),'inspection':warm['result']['inspection']}
+                       'peak_rss_kib':isolated_rss,'output_bytes':len(p.stdout.encode()),'inspection':warm['result']['inspection']}
         value = results[name]['warm_library']['p95_ms']
-        if value >= 100:
+        if max(warm['evaluation_ms']) >= 100:
             raise gate.GateError('Simple geometry must be below 100 ms')
-        metrics.append(gate.metric(name+'_warm_geometry_p95',value,'ms',100,'<='))
+        metrics.append(dict(gate.metric(name+'_warm_geometry_p95',value,'ms',100,'<='),quantile='p95'))
+        metrics.append(gate.metric(name+'_isolated_peak_rss',isolated_rss,'KiB'))
     metrics.append(gate.metric('geometry_probe_peak_child_rss',resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'KiB'))
     scaling = json.loads(command([str(gate.ROOT / 'target/release/transaction_probe')])['stdout'])
     return {'fixtures':results,'metrics':metrics,'device':platform.platform(),

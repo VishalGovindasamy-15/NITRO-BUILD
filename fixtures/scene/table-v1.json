@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "project": "table-fixture",
+  "revision": 0,
+  "objects": {
+    "leg0": {
+      "id": "leg0",
+      "parent": null,
+      "purpose": "support top",
+      "owner": "table",
+      "owned_properties": [
+        "dimensions",
+        "material",
+        "transform"
+      ],
+      "prerequisites": [
+        "top"
+      ],
+      "locked": false,
+      "geometry": {
+        "version": 1,
+        "recipe": "box",
+        "size_mm": [
+          60.0,
+          60.0,
+          700.0
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit": "mm"
+      },
+      "transform": [
+        -720.0,
+        -320.0,
+        350.0
+      ],
+      "rgba": [
+        0.6,
+        0.4,
+        0.2,
+        1.0
+      ],
+      "mesh_hash": "a86c37707682afd8d5c6aad84c819951",
+      "validation": [
+        "valid solid"
+      ],
+      "spatial_binding": null
+    },
+    "leg1": {
+      "id": "leg1",
+      "parent": null,
+      "purpose": "support top",
+      "owner": "table",
+      "owned_properties": [
+        "dimensions",
+        "material",
+        "transform"
+      ],
+      "prerequisites": [
+        "top"
+      ],
+      "locked": false,
+      "geometry": {
+        "version": 1,
+        "recipe": "box",
+        "size_mm": [
+          60.0,
+          60.0,
+          700.0
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit": "mm"
+      },
+      "transform": [
+        720.0,
+        -320.0,
+        350.0
+      ],
+      "rgba": [
+        0.6,
+        0.4,
+        0.2,
+        1.0
+      ],
+      "mesh_hash": "a86c37707682afd8d5c6aad84c819951",
+      "validation": [
+        "valid solid"
+      ],
+      "spatial_binding": null
+    },
+    "leg2": {
+      "id": "leg2",
+      "parent": null,
+      "purpose": "support top",
+      "owner": "table",
+      "owned_properties": [
+        "dimensions",
+        "material",
+        "transform"
+      ],
+      "prerequisites": [
+        "top"
+      ],
+      "locked": false,
+      "geometry": {
+        "version": 1,
+        "recipe": "box",
+        "size_mm": [
+          60.0,
+          60.0,
+          700.0
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit": "mm"
+      },
+      "transform": [
+        -720.0,
+        320.0,
+        350.0
+      ],
+      "rgba": [
+        0.6,
+        0.4,
+        0.2,
+        1.0
+      ],
+      "mesh_hash": "a86c37707682afd8d5c6aad84c819951",
+      "validation": [
+        "valid solid"
+      ],
+      "spatial_binding": null
+    },
+    "leg3": {
+      "id": "leg3",
+      "parent": null,
+      "purpose": "support top",
+      "owner": "table",
+      "owned_properties": [
+        "dimensions",
+        "material",
+        "transform"
+      ],
+      "prerequisites": [
+        "top"
+      ],
+      "locked": false,
+      "geometry": {
+        "version": 1,
+        "recipe": "box",
+        "size_mm": [
+          60.0,
+          60.0,
+          700.0
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit": "mm"
+      },
+      "transform": [
+        720.0,
+        320.0,
+        350.0
+      ],
+      "rgba": [
+        0.6,
+        0.4,
+        0.2,
+        1.0
+      ],
+      "mesh_hash": "a86c37707682afd8d5c6aad84c819951",
+      "validation": [
+        "valid solid"
+      ],
+      "spatial_binding": null
+    },
+    "top": {
+      "id": "top",
+      "parent": null,
+      "purpose": "table surface",
+      "owner": "table",
+      "owned_properties": [
+        "dimensions",
+        "material",
+        "transform"
+      ],
+      "prerequisites": [],
+      "locked": false,
+      "geometry": {
+        "version": 1,
+        "recipe": "box",
+        "size_mm": [
+          1600.0,
+          800.0,
+          40.0
+        ],
+        "origin_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "unit": "mm"
+      },
+      "transform": [
+        0.0,
+        0.0,
+        720.0
+      ],
+      "rgba": [
+        0.6,
+        0.4,
+        0.2,
+        1.0
+      ],
+      "mesh_hash": "4c987d4031fff1264676ebaa1a3b1c7d",
+      "validation": [
+        "valid solid"
+      ],
+      "spatial_binding": null
+    }
+  },
+  "rules": [
+    {
+      "driver": "top",
+      "target": "leg0",
+      "axis": 0,
+      "side": -1,
+      "inset_mm": 50.0,
+      "support_width_mm": 60.0
+    },
+    {
+      "driver": "top",
+      "target": "leg1",
+      "axis": 0,
+      "side": 1,
+      "inset_mm": 50.0,
+      "support_width_mm": 60.0
+    },
+    {
+      "driver": "top",
+      "target": "leg2",
+      "axis": 0,
+      "side": -1,
+      "inset_mm": 50.0,
+      "support_width_mm": 60.0
+    },
+    {
+      "driver": "top",
+      "target": "leg3",
+      "axis": 0,
+      "side": 1,
+      "inset_mm": 50.0,
+      "support_width_mm": 60.0
+    }
+  ],
+  "commands": []
+}

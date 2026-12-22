@@ -318,7 +318,7 @@ def run(checkpoint, development=False):
     steps = prefix(execution, checkpoint)
     if any(not step["implemented"] for step in steps):
         raise gate.GateError(f"{checkpoint}: scheduled acceptance is not implemented; no fixture substitution")
-    if any(step.get("executor") not in {"engineering", "geometry"} for step in steps):
+    if any(step.get("executor") not in {"engineering", "geometry", "domain"} for step in steps):
         raise gate.GateError("Product checkpoint requires its registered build/lint/smoke/benchmark executor; engineering checks cannot substitute")
     with gate.writer_lock(root / "reports"):
         index = gate.read_json(index_path) if index_path.exists() else {}
@@ -354,6 +354,10 @@ def run(checkpoint, development=False):
                 from tools import m01
                 for name in ("build", "lint", "provenance", "smoke"):
                     gate.atomic_json(raw / ("geometry-" + name + ".json"), getattr(m01, name)())
+            if any(step.get("executor") == "domain" for step in steps):
+                from tools import m02
+                for name in ("build", "lint", "smoke"):
+                    gate.atomic_json(raw / ("domain-" + name + ".json"), getattr(m02, name)())
             result = gate.run_command([sys.executable, "-m", "tools.test_runner", "--through", checkpoint,
                                        "--output", str(raw / "tests.json")], root, timeout=1200)
             gate.atomic_json(raw / "test-command.json", result)
@@ -369,6 +373,10 @@ def run(checkpoint, development=False):
                 geometry_metrics = m01.benchmark()
                 gate.atomic_json(raw / "geometry-benchmark.json", geometry_metrics)
                 attempt["metrics"] += geometry_metrics["metrics"]
+            if any(step.get("executor") == "domain" for step in steps):
+                domain_metrics = m02.benchmark()
+                gate.atomic_json(raw / "domain-benchmark.json", domain_metrics)
+                attempt["metrics"] += domain_metrics["metrics"]
             validate_current_inputs(attempt, current_inputs(root, execution, checkpoint))
             if source != gate.source_fingerprint(root):
                 raise gate.GateError("Source changed during acceptance")

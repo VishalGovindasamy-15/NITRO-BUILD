@@ -57,7 +57,7 @@ On an interrupted run keep its ACTIVE directory as non-passing and rerun the sam
 In the Codex workspace only, Git metadata is outside the reserved .git directory:
 
 ```sh
-export GIT_DIR=/tmp/nitro-resume/.git
+export GIT_DIR=/home/vishal/Projects/nitro-build/.build/repository.git
 export GIT_WORK_TREE=/home/vishal/Projects/nitro-build
 ```
 

@@ -113,8 +113,8 @@
       "assignments": [
         {
           "checkpoint": "M02",
-          "test_id": "acceptance.M02.M02_build",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m02.SceneTests.test_scene_schema",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "971b7def749338bf38b6a2e1b35c6fa9a0a977114ddb43759732d487faa86450"
@@ -126,8 +126,8 @@
       "assignments": [
         {
           "checkpoint": "M02",
-          "test_id": "acceptance.M02.M02_acceptance",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m02.SceneTests.test_rust_scene_acceptance",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "f6aa34d2ff6201ee594e7115195ca484dd3164ed4803c21b12e0a0281801116c"
@@ -139,8 +139,8 @@
       "assignments": [
         {
           "checkpoint": "M02",
-          "test_id": "acceptance.M02.M02_measure",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m02.SceneTests.test_exact_replay",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "fb55ad5c94f267b92bd8da7593ec240d59e3b8cb89f2f41de0c23ba3536548a6"
@@ -152,8 +152,8 @@
       "assignments": [
         {
           "checkpoint": "M02",
-          "test_id": "acceptance.M02.M02_evidence",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m02.SceneTests.test_golden_object_tree",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "98ecde34191e5ddf8e5d253fe7c68d8a99aefb803d3c7fa297c6ceda04b0411a"
@@ -1845,8 +1845,8 @@
       "assignments": [
         {
           "checkpoint": "M02",
-          "test_id": "acceptance.M02.manual_page_10",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m02.SceneTests.test_schema_rejects_unrecognized_fields",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M04",

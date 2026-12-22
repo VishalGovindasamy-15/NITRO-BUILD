@@ -287,15 +287,19 @@
         "tools/**",
         "tests/acceptance/test_m02.py",
         "crates/domain/**",
-        "fixtures/scene/**"
+        "fixtures/scene/**",
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates/geometry/**",
+        "patches/sculta/**"
       ],
-      "implemented": false,
+      "implemented": true,
       "expected_tests": [
-        "acceptance.M02.M02_build",
-        "acceptance.M02.M02_acceptance",
-        "acceptance.M02.M02_measure",
-        "acceptance.M02.M02_evidence",
-        "acceptance.M02.manual_page_10"
+        "tests.acceptance.test_m02.SceneTests.test_rust_scene_acceptance",
+        "tests.acceptance.test_m02.SceneTests.test_golden_object_tree",
+        "tests.acceptance.test_m02.SceneTests.test_scene_schema",
+        "tests.acceptance.test_m02.SceneTests.test_exact_replay",
+        "tests.acceptance.test_m02.SceneTests.test_schema_rejects_unrecognized_fields"
       ],
       "test_files": [
         "tests/acceptance/test_m02.py"
@@ -309,7 +313,7 @@
         "provenance"
       ],
       "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
-      "executor": "unimplemented",
+      "executor": "domain",
       "commands": {}
     },
     {
