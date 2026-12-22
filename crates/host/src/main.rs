@@ -1,3 +1,4 @@
+mod speech;
 use axum::{
     extract::{DefaultBodyLimit, State},
     http::StatusCode,
@@ -12,6 +13,7 @@ use tokio::sync::Semaphore;
 use tower_http::services::ServeDir;
 #[derive(Clone)]
 struct App {
+    speech: Arc<tokio::sync::Mutex<Option<speech::Worker>>>,
     editor: Arc<Mutex<Editor>>,
     workers: Arc<Semaphore>,
 }
@@ -136,6 +138,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .parse::<u16>()?;
     let web = std::env::var("NITRO_WEB_DIR").unwrap_or_else(|_| "web/dist".into());
     let state = App {
+        speech: Arc::new(tokio::sync::Mutex::new(None)),
         editor: Arc::new(Mutex::new(Editor::new())),
         workers: Arc::new(Semaphore::new(2)),
     };
@@ -147,6 +150,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/api/scene", get(scene))
         .route("/api/table", post(table))
         .route("/api/model", post(model_turn))
+        .route("/api/audio/{id}/{n}", post(speech::audio))
         .route("/api/edit", post(edit))
         .route("/api/undo", post(undo))
         .route("/api/script", post(script))

@@ -1,0 +1,784 @@
+[
+  {
+    "schema": 1,
+    "op_id": "example-Chassis-create_cylinder",
+    "base_rev": 0,
+    "op": {
+      "target": "Chassis",
+      "kind": "create_cylinder",
+      "size": [
+        660,
+        660,
+        195
+      ],
+      "purpose": "Chassis",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Chassis-move",
+    "base_rev": 1,
+    "op": {
+      "target": "Chassis",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        162
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Chassis-set_color",
+    "base_rev": 2,
+    "op": {
+      "target": "Chassis",
+      "kind": "set_color",
+      "rgba": [
+        0.018,
+        0.028,
+        0.049,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bumper-create_cylinder",
+    "base_rev": 3,
+    "op": {
+      "target": "Bumper",
+      "kind": "create_cylinder",
+      "size": [
+        695,
+        695,
+        68
+      ],
+      "purpose": "Bumper",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bumper-move",
+    "base_rev": 4,
+    "op": {
+      "target": "Bumper",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        184
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bumper-set_color",
+    "base_rev": 5,
+    "op": {
+      "target": "Bumper",
+      "kind": "set_color",
+      "rgba": [
+        0.025,
+        0.56,
+        0.61,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Hull-create_ellipsoid",
+    "base_rev": 6,
+    "op": {
+      "target": "Hull",
+      "kind": "create_ellipsoid",
+      "size": [
+        740,
+        730,
+        530
+      ],
+      "purpose": "Hull",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Hull-move",
+    "base_rev": 7,
+    "op": {
+      "target": "Hull",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        437
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Hull-set_color",
+    "base_rev": 8,
+    "op": {
+      "target": "Hull",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Neck-create_cylinder",
+    "base_rev": 9,
+    "op": {
+      "target": "Neck",
+      "kind": "create_cylinder",
+      "size": [
+        330,
+        330,
+        170
+      ],
+      "purpose": "Neck",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Neck-move",
+    "base_rev": 10,
+    "op": {
+      "target": "Neck",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        705
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Neck-set_color",
+    "base_rev": 11,
+    "op": {
+      "target": "Neck",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Head-create_ellipsoid",
+    "base_rev": 12,
+    "op": {
+      "target": "Head",
+      "kind": "create_ellipsoid",
+      "size": [
+        900,
+        730,
+        584
+      ],
+      "purpose": "Head",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Head-move",
+    "base_rev": 13,
+    "op": {
+      "target": "Head",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        984
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Head-set_color",
+    "base_rev": 14,
+    "op": {
+      "target": "Head",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Visor-create_ellipsoid",
+    "base_rev": 15,
+    "op": {
+      "target": "Visor",
+      "kind": "create_ellipsoid",
+      "size": [
+        760,
+        405,
+        408
+      ],
+      "purpose": "Visor",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Visor-move",
+    "base_rev": 16,
+    "op": {
+      "target": "Visor",
+      "kind": "move",
+      "position": [
+        0,
+        -209,
+        999
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Visor-set_color",
+    "base_rev": 17,
+    "op": {
+      "target": "Visor",
+      "kind": "set_color",
+      "rgba": [
+        0.018,
+        0.028,
+        0.049,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Antenna-create_cylinder",
+    "base_rev": 18,
+    "op": {
+      "target": "Antenna",
+      "kind": "create_cylinder",
+      "size": [
+        24,
+        24,
+        214
+      ],
+      "purpose": "Antenna",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Antenna-move",
+    "base_rev": 19,
+    "op": {
+      "target": "Antenna",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        1340
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Antenna-set_color",
+    "base_rev": 20,
+    "op": {
+      "target": "Antenna",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Beacon-create_ellipsoid",
+    "base_rev": 21,
+    "op": {
+      "target": "Beacon",
+      "kind": "create_ellipsoid",
+      "size": [
+        98,
+        98,
+        98
+      ],
+      "purpose": "Beacon",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Beacon-move",
+    "base_rev": 22,
+    "op": {
+      "target": "Beacon",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        1447
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Beacon-set_color",
+    "base_rev": 23,
+    "op": {
+      "target": "Beacon",
+      "kind": "set_color",
+      "rgba": [
+        1,
+        0.42,
+        0.04,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_optic-create_ellipsoid",
+    "base_rev": 24,
+    "op": {
+      "target": "Left_optic",
+      "kind": "create_ellipsoid",
+      "size": [
+        88,
+        106,
+        160
+      ],
+      "purpose": "Left optic",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_optic-move",
+    "base_rev": 25,
+    "op": {
+      "target": "Left_optic",
+      "kind": "move",
+      "position": [
+        -146,
+        -375,
+        1030
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_optic-set_color",
+    "base_rev": 26,
+    "op": {
+      "target": "Left_optic",
+      "kind": "set_color",
+      "rgba": [
+        0.52,
+        1,
+        0.12,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_receiver-create_ellipsoid",
+    "base_rev": 27,
+    "op": {
+      "target": "Left_receiver",
+      "kind": "create_ellipsoid",
+      "size": [
+        148,
+        258,
+        275
+      ],
+      "purpose": "Left receiver",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_receiver-move",
+    "base_rev": 28,
+    "op": {
+      "target": "Left_receiver",
+      "kind": "move",
+      "position": [
+        -410,
+        0,
+        987
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_receiver-set_color",
+    "base_rev": 29,
+    "op": {
+      "target": "Left_receiver",
+      "kind": "set_color",
+      "rgba": [
+        0.025,
+        0.56,
+        0.61,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_arm-create_ellipsoid",
+    "base_rev": 30,
+    "op": {
+      "target": "Left_arm",
+      "kind": "create_ellipsoid",
+      "size": [
+        193,
+        270,
+        390
+      ],
+      "purpose": "Left arm",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_arm-move",
+    "base_rev": 31,
+    "op": {
+      "target": "Left_arm",
+      "kind": "move",
+      "position": [
+        -390,
+        0,
+        455
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_arm-set_color",
+    "base_rev": 32,
+    "op": {
+      "target": "Left_arm",
+      "kind": "set_color",
+      "rgba": [
+        1,
+        0.42,
+        0.04,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_drive-create_ellipsoid",
+    "base_rev": 33,
+    "op": {
+      "target": "Left_drive",
+      "kind": "create_ellipsoid",
+      "size": [
+        190,
+        438,
+        302
+      ],
+      "purpose": "Left drive",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_drive-move",
+    "base_rev": 34,
+    "op": {
+      "target": "Left_drive",
+      "kind": "move",
+      "position": [
+        -289,
+        0,
+        151
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Left_drive-set_color",
+    "base_rev": 35,
+    "op": {
+      "target": "Left_drive",
+      "kind": "set_color",
+      "rgba": [
+        0.018,
+        0.028,
+        0.049,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_optic-create_ellipsoid",
+    "base_rev": 36,
+    "op": {
+      "target": "Right_optic",
+      "kind": "create_ellipsoid",
+      "size": [
+        88,
+        106,
+        160
+      ],
+      "purpose": "Right optic",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_optic-move",
+    "base_rev": 37,
+    "op": {
+      "target": "Right_optic",
+      "kind": "move",
+      "position": [
+        146,
+        -375,
+        1030
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_optic-set_color",
+    "base_rev": 38,
+    "op": {
+      "target": "Right_optic",
+      "kind": "set_color",
+      "rgba": [
+        0.52,
+        1,
+        0.12,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_receiver-create_ellipsoid",
+    "base_rev": 39,
+    "op": {
+      "target": "Right_receiver",
+      "kind": "create_ellipsoid",
+      "size": [
+        148,
+        258,
+        275
+      ],
+      "purpose": "Right receiver",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_receiver-move",
+    "base_rev": 40,
+    "op": {
+      "target": "Right_receiver",
+      "kind": "move",
+      "position": [
+        410,
+        0,
+        987
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_receiver-set_color",
+    "base_rev": 41,
+    "op": {
+      "target": "Right_receiver",
+      "kind": "set_color",
+      "rgba": [
+        0.025,
+        0.56,
+        0.61,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_arm-create_ellipsoid",
+    "base_rev": 42,
+    "op": {
+      "target": "Right_arm",
+      "kind": "create_ellipsoid",
+      "size": [
+        193,
+        270,
+        390
+      ],
+      "purpose": "Right arm",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_arm-move",
+    "base_rev": 43,
+    "op": {
+      "target": "Right_arm",
+      "kind": "move",
+      "position": [
+        390,
+        0,
+        455
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_arm-set_color",
+    "base_rev": 44,
+    "op": {
+      "target": "Right_arm",
+      "kind": "set_color",
+      "rgba": [
+        1,
+        0.42,
+        0.04,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_drive-create_ellipsoid",
+    "base_rev": 45,
+    "op": {
+      "target": "Right_drive",
+      "kind": "create_ellipsoid",
+      "size": [
+        190,
+        438,
+        302
+      ],
+      "purpose": "Right drive",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_drive-move",
+    "base_rev": 46,
+    "op": {
+      "target": "Right_drive",
+      "kind": "move",
+      "position": [
+        289,
+        0,
+        151
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Right_drive-set_color",
+    "base_rev": 47,
+    "op": {
+      "target": "Right_drive",
+      "kind": "set_color",
+      "rgba": [
+        0.018,
+        0.028,
+        0.049,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Sensor-create_ellipsoid",
+    "base_rev": 48,
+    "op": {
+      "target": "Sensor",
+      "kind": "create_ellipsoid",
+      "size": [
+        143,
+        73,
+        143
+      ],
+      "purpose": "Sensor",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Sensor-move",
+    "base_rev": 49,
+    "op": {
+      "target": "Sensor",
+      "kind": "move",
+      "position": [
+        0,
+        -355,
+        468
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Sensor-set_color",
+    "base_rev": 50,
+    "op": {
+      "target": "Sensor",
+      "kind": "set_color",
+      "rgba": [
+        0.025,
+        0.56,
+        0.61,
+        1
+      ]
+    }
+  }
+]

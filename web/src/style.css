@@ -14,3 +14,18 @@
 .model-bar input{background:none;color:white;border:none;font:inherit;padding:10px;flex:1;min-width:0}
 .model-bar span{color:#c4f575;font-size:11px}
 @media(max-height:730px){.welcome{top:11%}.welcome h1{font-size:32px}.welcome p{margin:8px 0}.shapes{flex-direction:row}}
+.mic.recording{background:#982735;border-color:#ff8080;color:white;box-shadow:0 0 0 4px #ff4d5e33}
+
+.layers-panel{overflow-y:auto;scrollbar-width:thin;overscroll-behavior:contain}
+.layers-foot{position:static;margin:18px 10px}
+.layer-row span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+.welcome{right:8%}
+.welcome .shapes{justify-content:flex-start}
+.welcome .examples{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px}
+.examples span{font-size:10px;color:#8e98a9;letter-spacing:1px}
+.welcome .examples button{background:transparent;color:#d4dceb;text-transform:capitalize;padding:6px 0;margin:0;border-bottom:1px solid #667283;border-radius:0}
+.welcome .examples button:hover{color:var(--accent)}
+@media(max-width:850px){.welcome{top:12%;right:14px;left:14px}.welcome .shapes{flex-direction:row;flex-wrap:wrap;gap:5px}.welcome .shapes button{padding:0 8px;font-size:11px;min-height:44px;margin-top:4px}.welcome .examples{gap:12px;margin-top:10px}.welcome .examples button{min-height:44px;font-size:12px}}
+@media(max-height:590px){.welcome{top:14%;left:5%}.welcome h1,.welcome p,.welcome .eyebrow{display:none}}
+.orientation{bottom:124px}
+@media(max-width:600px){.header-actions select{width:94px}.model-bar input{font-size:12px}}

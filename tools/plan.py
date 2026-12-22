@@ -277,13 +277,19 @@ def tracker(root, error=None, attempt=None):
                 attempt = gate.read_json(safe_report(root, latest["run"]) / "gate.json")
             except (OSError, ValueError):
                 pass
-    text = render_tracker(execution, index, branch, f"make gate MODULE={active}", error, attempt)
     from tools.develop import next_checkpoint
     development_next = next_checkpoint(execution, index)
+    display = dict(index)
+    if development_next in blockers and development_next not in index:
+        display[development_next] = {"state": "BLOCKED", "run": blockers[development_next].get("evidence", "—")}
+        error = error or blockers[development_next]["reason"]
+    text = render_tracker(execution, display, branch, f"make gate MODULE={active}", error, attempt)
     text += ("\n## Phase 1 development (merges deferred by user)\n\n"
              + (f"Next local checkpoint: **{development_next}**. Run `make develop MODULE={development_next}`.\n"
                 if development_next else "Local Phase 1 sequence passed; merge reconciliation remains mandatory.\n")
              + "Local/CI PASS is not MERGED_VERIFIED. Every run rechecks cumulative acceptance.\n")
+    if development_next and development_next in blockers:
+        text += "\nCurrent local blocker for " + development_next + " — " + blockers[development_next]["reason"] + "\n"
     (root / "PROJECT_TRACKER.md").write_text(text)
     (root / "reports").mkdir(exist_ok=True)
     (root / "reports/PROJECT_TRACKER.md").write_text(text)

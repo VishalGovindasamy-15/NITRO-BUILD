@@ -1,0 +1,1106 @@
+[
+  {
+    "schema": 1,
+    "op_id": "example-Housing-create_cylinder",
+    "base_rev": 0,
+    "op": {
+      "target": "Housing",
+      "kind": "create_cylinder",
+      "size": [
+        740,
+        740,
+        530
+      ],
+      "purpose": "Housing",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Housing-move",
+    "base_rev": 1,
+    "op": {
+      "target": "Housing",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        450
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Housing-set_color",
+    "base_rev": 2,
+    "op": {
+      "target": "Housing",
+      "kind": "set_color",
+      "rgba": [
+        0.025,
+        0.56,
+        0.61,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Foot-create_box",
+    "base_rev": 3,
+    "op": {
+      "target": "Foot",
+      "kind": "create_box",
+      "size": [
+        1100,
+        910,
+        112
+      ],
+      "purpose": "Foot",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Foot-move",
+    "base_rev": 4,
+    "op": {
+      "target": "Foot",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        56
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Foot-set_color",
+    "base_rev": 5,
+    "op": {
+      "target": "Foot",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Flange_162-create_cylinder",
+    "base_rev": 6,
+    "op": {
+      "target": "Flange_162",
+      "kind": "create_cylinder",
+      "size": [
+        964,
+        964,
+        100
+      ],
+      "purpose": "Flange 162",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Flange_162-move",
+    "base_rev": 7,
+    "op": {
+      "target": "Flange_162",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        162
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Flange_162-set_color",
+    "base_rev": 8,
+    "op": {
+      "target": "Flange_162",
+      "kind": "set_color",
+      "rgba": [
+        0.018,
+        0.028,
+        0.049,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Flange_738-create_cylinder",
+    "base_rev": 9,
+    "op": {
+      "target": "Flange_738",
+      "kind": "create_cylinder",
+      "size": [
+        964,
+        964,
+        100
+      ],
+      "purpose": "Flange 738",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Flange_738-move",
+    "base_rev": 10,
+    "op": {
+      "target": "Flange_738",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        738
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Flange_738-set_color",
+    "base_rev": 11,
+    "op": {
+      "target": "Flange_738",
+      "kind": "set_color",
+      "rgba": [
+        0.018,
+        0.028,
+        0.049,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_1-create_cylinder",
+    "base_rev": 12,
+    "op": {
+      "target": "Bolt_1",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        46
+      ],
+      "purpose": "Bolt 1",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_1-move",
+    "base_rev": 13,
+    "op": {
+      "target": "Bolt_1",
+      "kind": "move",
+      "position": [
+        425.0,
+        0.0,
+        811
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_1-set_color",
+    "base_rev": 14,
+    "op": {
+      "target": "Bolt_1",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_1-create_cylinder",
+    "base_rev": 15,
+    "op": {
+      "target": "Rib_1",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        476
+      ],
+      "purpose": "Rib 1",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_1-move",
+    "base_rev": 16,
+    "op": {
+      "target": "Rib_1",
+      "kind": "move",
+      "position": [
+        369.75,
+        0.0,
+        450
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_1-set_color",
+    "base_rev": 17,
+    "op": {
+      "target": "Rib_1",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_2-create_cylinder",
+    "base_rev": 18,
+    "op": {
+      "target": "Bolt_2",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        46
+      ],
+      "purpose": "Bolt 2",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_2-move",
+    "base_rev": 19,
+    "op": {
+      "target": "Bolt_2",
+      "kind": "move",
+      "position": [
+        300.52,
+        300.52,
+        811
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_2-set_color",
+    "base_rev": 20,
+    "op": {
+      "target": "Bolt_2",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_2-create_cylinder",
+    "base_rev": 21,
+    "op": {
+      "target": "Rib_2",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        476
+      ],
+      "purpose": "Rib 2",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_2-move",
+    "base_rev": 22,
+    "op": {
+      "target": "Rib_2",
+      "kind": "move",
+      "position": [
+        261.45239999999995,
+        261.45239999999995,
+        450
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_2-set_color",
+    "base_rev": 23,
+    "op": {
+      "target": "Rib_2",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_3-create_cylinder",
+    "base_rev": 24,
+    "op": {
+      "target": "Bolt_3",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        46
+      ],
+      "purpose": "Bolt 3",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_3-move",
+    "base_rev": 25,
+    "op": {
+      "target": "Bolt_3",
+      "kind": "move",
+      "position": [
+        0.0,
+        425.0,
+        811
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_3-set_color",
+    "base_rev": 26,
+    "op": {
+      "target": "Bolt_3",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_3-create_cylinder",
+    "base_rev": 27,
+    "op": {
+      "target": "Rib_3",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        476
+      ],
+      "purpose": "Rib 3",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_3-move",
+    "base_rev": 28,
+    "op": {
+      "target": "Rib_3",
+      "kind": "move",
+      "position": [
+        0.0,
+        369.75,
+        450
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_3-set_color",
+    "base_rev": 29,
+    "op": {
+      "target": "Rib_3",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_4-create_cylinder",
+    "base_rev": 30,
+    "op": {
+      "target": "Bolt_4",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        46
+      ],
+      "purpose": "Bolt 4",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_4-move",
+    "base_rev": 31,
+    "op": {
+      "target": "Bolt_4",
+      "kind": "move",
+      "position": [
+        -300.52,
+        300.52,
+        811
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_4-set_color",
+    "base_rev": 32,
+    "op": {
+      "target": "Bolt_4",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_4-create_cylinder",
+    "base_rev": 33,
+    "op": {
+      "target": "Rib_4",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        476
+      ],
+      "purpose": "Rib 4",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_4-move",
+    "base_rev": 34,
+    "op": {
+      "target": "Rib_4",
+      "kind": "move",
+      "position": [
+        -261.45239999999995,
+        261.45239999999995,
+        450
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_4-set_color",
+    "base_rev": 35,
+    "op": {
+      "target": "Rib_4",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_5-create_cylinder",
+    "base_rev": 36,
+    "op": {
+      "target": "Bolt_5",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        46
+      ],
+      "purpose": "Bolt 5",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_5-move",
+    "base_rev": 37,
+    "op": {
+      "target": "Bolt_5",
+      "kind": "move",
+      "position": [
+        -425.0,
+        0.0,
+        811
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_5-set_color",
+    "base_rev": 38,
+    "op": {
+      "target": "Bolt_5",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_5-create_cylinder",
+    "base_rev": 39,
+    "op": {
+      "target": "Rib_5",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        476
+      ],
+      "purpose": "Rib 5",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_5-move",
+    "base_rev": 40,
+    "op": {
+      "target": "Rib_5",
+      "kind": "move",
+      "position": [
+        -369.75,
+        0.0,
+        450
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_5-set_color",
+    "base_rev": 41,
+    "op": {
+      "target": "Rib_5",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_6-create_cylinder",
+    "base_rev": 42,
+    "op": {
+      "target": "Bolt_6",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        46
+      ],
+      "purpose": "Bolt 6",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_6-move",
+    "base_rev": 43,
+    "op": {
+      "target": "Bolt_6",
+      "kind": "move",
+      "position": [
+        -300.52,
+        -300.52,
+        811
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_6-set_color",
+    "base_rev": 44,
+    "op": {
+      "target": "Bolt_6",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_6-create_cylinder",
+    "base_rev": 45,
+    "op": {
+      "target": "Rib_6",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        476
+      ],
+      "purpose": "Rib 6",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_6-move",
+    "base_rev": 46,
+    "op": {
+      "target": "Rib_6",
+      "kind": "move",
+      "position": [
+        -261.45239999999995,
+        -261.45239999999995,
+        450
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_6-set_color",
+    "base_rev": 47,
+    "op": {
+      "target": "Rib_6",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_7-create_cylinder",
+    "base_rev": 48,
+    "op": {
+      "target": "Bolt_7",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        46
+      ],
+      "purpose": "Bolt 7",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_7-move",
+    "base_rev": 49,
+    "op": {
+      "target": "Bolt_7",
+      "kind": "move",
+      "position": [
+        -0.0,
+        -425.0,
+        811
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_7-set_color",
+    "base_rev": 50,
+    "op": {
+      "target": "Bolt_7",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_7-create_cylinder",
+    "base_rev": 51,
+    "op": {
+      "target": "Rib_7",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        476
+      ],
+      "purpose": "Rib 7",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_7-move",
+    "base_rev": 52,
+    "op": {
+      "target": "Rib_7",
+      "kind": "move",
+      "position": [
+        -0.0,
+        -369.75,
+        450
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_7-set_color",
+    "base_rev": 53,
+    "op": {
+      "target": "Rib_7",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_8-create_cylinder",
+    "base_rev": 54,
+    "op": {
+      "target": "Bolt_8",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        46
+      ],
+      "purpose": "Bolt 8",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_8-move",
+    "base_rev": 55,
+    "op": {
+      "target": "Bolt_8",
+      "kind": "move",
+      "position": [
+        300.52,
+        -300.52,
+        811
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bolt_8-set_color",
+    "base_rev": 56,
+    "op": {
+      "target": "Bolt_8",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_8-create_cylinder",
+    "base_rev": 57,
+    "op": {
+      "target": "Rib_8",
+      "kind": "create_cylinder",
+      "size": [
+        62,
+        62,
+        476
+      ],
+      "purpose": "Rib 8",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_8-move",
+    "base_rev": 58,
+    "op": {
+      "target": "Rib_8",
+      "kind": "move",
+      "position": [
+        261.45239999999995,
+        -261.45239999999995,
+        450
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Rib_8-set_color",
+    "base_rev": 59,
+    "op": {
+      "target": "Rib_8",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Collar-create_cylinder",
+    "base_rev": 60,
+    "op": {
+      "target": "Collar",
+      "kind": "create_cylinder",
+      "size": [
+        430,
+        430,
+        80
+      ],
+      "purpose": "Collar",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Collar-move",
+    "base_rev": 61,
+    "op": {
+      "target": "Collar",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        828
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Collar-set_color",
+    "base_rev": 62,
+    "op": {
+      "target": "Collar",
+      "kind": "set_color",
+      "rgba": [
+        1,
+        0.42,
+        0.04,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bearing-create_cylinder",
+    "base_rev": 63,
+    "op": {
+      "target": "Bearing",
+      "kind": "create_cylinder",
+      "size": [
+        344,
+        344,
+        72
+      ],
+      "purpose": "Bearing",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bearing-move",
+    "base_rev": 64,
+    "op": {
+      "target": "Bearing",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        904
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Bearing-set_color",
+    "base_rev": 65,
+    "op": {
+      "target": "Bearing",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Spindle-create_cylinder",
+    "base_rev": 66,
+    "op": {
+      "target": "Spindle",
+      "kind": "create_cylinder",
+      "size": [
+        182,
+        182,
+        312
+      ],
+      "purpose": "Spindle",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Spindle-move",
+    "base_rev": 67,
+    "op": {
+      "target": "Spindle",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        1096
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Spindle-set_color",
+    "base_rev": 68,
+    "op": {
+      "target": "Spindle",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Key-create_box",
+    "base_rev": 69,
+    "op": {
+      "target": "Key",
+      "kind": "create_box",
+      "size": [
+        52,
+        53,
+        205
+      ],
+      "purpose": "Key",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Key-move",
+    "base_rev": 70,
+    "op": {
+      "target": "Key",
+      "kind": "move",
+      "position": [
+        0,
+        -90,
+        1100
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Key-set_color",
+    "base_rev": 71,
+    "op": {
+      "target": "Key",
+      "kind": "set_color",
+      "rgba": [
+        1,
+        0.42,
+        0.04,
+        1
+      ]
+    }
+  }
+]

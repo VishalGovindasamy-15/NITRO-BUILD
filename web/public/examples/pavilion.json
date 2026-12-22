@@ -1,0 +1,1060 @@
+[
+  {
+    "schema": 1,
+    "op_id": "example-Plinth-create_box",
+    "base_rev": 0,
+    "op": {
+      "target": "Plinth",
+      "kind": "create_box",
+      "size": [
+        1560,
+        1230,
+        90
+      ],
+      "purpose": "Plinth",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Plinth-move",
+    "base_rev": 1,
+    "op": {
+      "target": "Plinth",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        45
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Plinth-set_color",
+    "base_rev": 2,
+    "op": {
+      "target": "Plinth",
+      "kind": "set_color",
+      "rgba": [
+        0.14,
+        0.22,
+        0.32,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Podium-create_cylinder",
+    "base_rev": 3,
+    "op": {
+      "target": "Podium",
+      "kind": "create_cylinder",
+      "size": [
+        1200,
+        1200,
+        96
+      ],
+      "purpose": "Podium",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Podium-move",
+    "base_rev": 4,
+    "op": {
+      "target": "Podium",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        138
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Podium-set_color",
+    "base_rev": 5,
+    "op": {
+      "target": "Podium",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Glazing-create_cylinder",
+    "base_rev": 6,
+    "op": {
+      "target": "Glazing",
+      "kind": "create_cylinder",
+      "size": [
+        1010,
+        1010,
+        540
+      ],
+      "purpose": "Glazing",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Glazing-move",
+    "base_rev": 7,
+    "op": {
+      "target": "Glazing",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Glazing-set_color",
+    "base_rev": 8,
+    "op": {
+      "target": "Glazing",
+      "kind": "set_color",
+      "rgba": [
+        0.018,
+        0.028,
+        0.049,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_1-create_cylinder",
+    "base_rev": 9,
+    "op": {
+      "target": "Column_1",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 1",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_1-move",
+    "base_rev": 10,
+    "op": {
+      "target": "Column_1",
+      "kind": "move",
+      "position": [
+        537,
+        0,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_1-set_color",
+    "base_rev": 11,
+    "op": {
+      "target": "Column_1",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_2-create_cylinder",
+    "base_rev": 12,
+    "op": {
+      "target": "Column_2",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 2",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_2-move",
+    "base_rev": 13,
+    "op": {
+      "target": "Column_2",
+      "kind": "move",
+      "position": [
+        496,
+        206,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_2-set_color",
+    "base_rev": 14,
+    "op": {
+      "target": "Column_2",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_3-create_cylinder",
+    "base_rev": 15,
+    "op": {
+      "target": "Column_3",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 3",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_3-move",
+    "base_rev": 16,
+    "op": {
+      "target": "Column_3",
+      "kind": "move",
+      "position": [
+        380,
+        380,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_3-set_color",
+    "base_rev": 17,
+    "op": {
+      "target": "Column_3",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_4-create_cylinder",
+    "base_rev": 18,
+    "op": {
+      "target": "Column_4",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 4",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_4-move",
+    "base_rev": 19,
+    "op": {
+      "target": "Column_4",
+      "kind": "move",
+      "position": [
+        206,
+        496,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_4-set_color",
+    "base_rev": 20,
+    "op": {
+      "target": "Column_4",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_5-create_cylinder",
+    "base_rev": 21,
+    "op": {
+      "target": "Column_5",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 5",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_5-move",
+    "base_rev": 22,
+    "op": {
+      "target": "Column_5",
+      "kind": "move",
+      "position": [
+        0,
+        537,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_5-set_color",
+    "base_rev": 23,
+    "op": {
+      "target": "Column_5",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_6-create_cylinder",
+    "base_rev": 24,
+    "op": {
+      "target": "Column_6",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 6",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_6-move",
+    "base_rev": 25,
+    "op": {
+      "target": "Column_6",
+      "kind": "move",
+      "position": [
+        -206,
+        496,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_6-set_color",
+    "base_rev": 26,
+    "op": {
+      "target": "Column_6",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_7-create_cylinder",
+    "base_rev": 27,
+    "op": {
+      "target": "Column_7",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 7",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_7-move",
+    "base_rev": 28,
+    "op": {
+      "target": "Column_7",
+      "kind": "move",
+      "position": [
+        -380,
+        380,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_7-set_color",
+    "base_rev": 29,
+    "op": {
+      "target": "Column_7",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_8-create_cylinder",
+    "base_rev": 30,
+    "op": {
+      "target": "Column_8",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 8",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_8-move",
+    "base_rev": 31,
+    "op": {
+      "target": "Column_8",
+      "kind": "move",
+      "position": [
+        -496,
+        206,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_8-set_color",
+    "base_rev": 32,
+    "op": {
+      "target": "Column_8",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_9-create_cylinder",
+    "base_rev": 33,
+    "op": {
+      "target": "Column_9",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 9",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_9-move",
+    "base_rev": 34,
+    "op": {
+      "target": "Column_9",
+      "kind": "move",
+      "position": [
+        -537,
+        0,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_9-set_color",
+    "base_rev": 35,
+    "op": {
+      "target": "Column_9",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_10-create_cylinder",
+    "base_rev": 36,
+    "op": {
+      "target": "Column_10",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 10",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_10-move",
+    "base_rev": 37,
+    "op": {
+      "target": "Column_10",
+      "kind": "move",
+      "position": [
+        -496,
+        -206,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_10-set_color",
+    "base_rev": 38,
+    "op": {
+      "target": "Column_10",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_11-create_cylinder",
+    "base_rev": 39,
+    "op": {
+      "target": "Column_11",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 11",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_11-move",
+    "base_rev": 40,
+    "op": {
+      "target": "Column_11",
+      "kind": "move",
+      "position": [
+        -380,
+        -380,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_11-set_color",
+    "base_rev": 41,
+    "op": {
+      "target": "Column_11",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_12-create_cylinder",
+    "base_rev": 42,
+    "op": {
+      "target": "Column_12",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 12",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_12-move",
+    "base_rev": 43,
+    "op": {
+      "target": "Column_12",
+      "kind": "move",
+      "position": [
+        -206,
+        -496,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_12-set_color",
+    "base_rev": 44,
+    "op": {
+      "target": "Column_12",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_13-create_cylinder",
+    "base_rev": 45,
+    "op": {
+      "target": "Column_13",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 13",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_13-move",
+    "base_rev": 46,
+    "op": {
+      "target": "Column_13",
+      "kind": "move",
+      "position": [
+        0,
+        -537,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_13-set_color",
+    "base_rev": 47,
+    "op": {
+      "target": "Column_13",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_14-create_cylinder",
+    "base_rev": 48,
+    "op": {
+      "target": "Column_14",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 14",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_14-move",
+    "base_rev": 49,
+    "op": {
+      "target": "Column_14",
+      "kind": "move",
+      "position": [
+        206,
+        -496,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_14-set_color",
+    "base_rev": 50,
+    "op": {
+      "target": "Column_14",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_15-create_cylinder",
+    "base_rev": 51,
+    "op": {
+      "target": "Column_15",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 15",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_15-move",
+    "base_rev": 52,
+    "op": {
+      "target": "Column_15",
+      "kind": "move",
+      "position": [
+        380,
+        -380,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_15-set_color",
+    "base_rev": 53,
+    "op": {
+      "target": "Column_15",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_16-create_cylinder",
+    "base_rev": 54,
+    "op": {
+      "target": "Column_16",
+      "kind": "create_cylinder",
+      "size": [
+        44,
+        44,
+        540
+      ],
+      "purpose": "Column 16",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_16-move",
+    "base_rev": 55,
+    "op": {
+      "target": "Column_16",
+      "kind": "move",
+      "position": [
+        496,
+        -206,
+        456
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Column_16-set_color",
+    "base_rev": 56,
+    "op": {
+      "target": "Column_16",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Cornice-create_cylinder",
+    "base_rev": 57,
+    "op": {
+      "target": "Cornice",
+      "kind": "create_cylinder",
+      "size": [
+        1220,
+        1220,
+        78
+      ],
+      "purpose": "Cornice",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Cornice-move",
+    "base_rev": 58,
+    "op": {
+      "target": "Cornice",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        765
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Cornice-set_color",
+    "base_rev": 59,
+    "op": {
+      "target": "Cornice",
+      "kind": "set_color",
+      "rgba": [
+        1,
+        0.42,
+        0.04,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Dome-create_ellipsoid",
+    "base_rev": 60,
+    "op": {
+      "target": "Dome",
+      "kind": "create_ellipsoid",
+      "size": [
+        1120,
+        1120,
+        965
+      ],
+      "purpose": "Dome",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Dome-move",
+    "base_rev": 61,
+    "op": {
+      "target": "Dome",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        804
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Dome-set_color",
+    "base_rev": 62,
+    "op": {
+      "target": "Dome",
+      "kind": "set_color",
+      "rgba": [
+        0.025,
+        0.56,
+        0.61,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Lantern-create_cylinder",
+    "base_rev": 63,
+    "op": {
+      "target": "Lantern",
+      "kind": "create_cylinder",
+      "size": [
+        215,
+        215,
+        134
+      ],
+      "purpose": "Lantern",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Lantern-move",
+    "base_rev": 64,
+    "op": {
+      "target": "Lantern",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        1316
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Lantern-set_color",
+    "base_rev": 65,
+    "op": {
+      "target": "Lantern",
+      "kind": "set_color",
+      "rgba": [
+        0.72,
+        0.8,
+        0.9,
+        1
+      ]
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Crown-create_ellipsoid",
+    "base_rev": 66,
+    "op": {
+      "target": "Crown",
+      "kind": "create_ellipsoid",
+      "size": [
+        286,
+        286,
+        115
+      ],
+      "purpose": "Crown",
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Crown-move",
+    "base_rev": 67,
+    "op": {
+      "target": "Crown",
+      "kind": "move",
+      "position": [
+        0,
+        0,
+        1383
+      ],
+      "unit": "mm"
+    }
+  },
+  {
+    "schema": 1,
+    "op_id": "example-Crown-set_color",
+    "base_rev": 68,
+    "op": {
+      "target": "Crown",
+      "kind": "set_color",
+      "rgba": [
+        1,
+        0.42,
+        0.04,
+        1
+      ]
+    }
+  }
+]
