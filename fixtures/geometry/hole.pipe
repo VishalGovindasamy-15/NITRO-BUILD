@@ -1,0 +1,1 @@
+part = box(100,50,20) | cut(cyl(5,40,segs=64))

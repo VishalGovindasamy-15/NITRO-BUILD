@@ -61,8 +61,8 @@
       "assignments": [
         {
           "checkpoint": "M01",
-          "test_id": "acceptance.M01.M01_build",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m01.GeometryTests.test_pinned_source",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "a036a4a821f9c79eaf9f3f28d9f0fcd2f78cf0d2144a7cafdbd173dc28661229"
@@ -74,8 +74,8 @@
       "assignments": [
         {
           "checkpoint": "M01",
-          "test_id": "acceptance.M01.M01_acceptance",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m01.GeometryTests.test_block_and_hole",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "c19cfa45f2599f255cbd694f80711302795348e7bc402b49d2396a3acf5f636f"
@@ -87,8 +87,8 @@
       "assignments": [
         {
           "checkpoint": "M01",
-          "test_id": "acceptance.M01.M01_measure",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m01.GeometryTests.test_real_probe",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "af5938113f1c71fab3528f38a728cbc38ab91587ff85b8038e2ce6bab8310af2"
@@ -100,8 +100,8 @@
       "assignments": [
         {
           "checkpoint": "M01",
-          "test_id": "acceptance.M01.M01_evidence",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m01.GeometryTests.test_rollback",
+          "state": "REGISTERED"
         }
       ],
       "source_text_sha256": "ac30e0756cd2c943f8790afc120b9a0c1fe39c70d138094508734eb60dcb90c9"
@@ -1765,8 +1765,8 @@
       "assignments": [
         {
           "checkpoint": "M01",
-          "test_id": "acceptance.M01.manual_page_08",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m01.GeometryTests.test_pinned_source",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M05A",
@@ -1810,8 +1810,8 @@
       "assignments": [
         {
           "checkpoint": "M01",
-          "test_id": "acceptance.M01.manual_page_09",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m01.GeometryTests.test_upstream_suites",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M14",
@@ -1900,8 +1900,8 @@
       "assignments": [
         {
           "checkpoint": "M01",
-          "test_id": "acceptance.M01.manual_page_12",
-          "state": "SCHEDULED"
+          "test_id": "tests.acceptance.test_m01.GeometryTests.test_glb_dimensions",
+          "state": "REGISTERED"
         },
         {
           "checkpoint": "M18",

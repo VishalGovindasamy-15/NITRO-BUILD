@@ -1,0 +1,10 @@
+[package]
+name = "nitro-geometry"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+sculta-core = { path = "../../.cache/sculta/crates/sculta-core" }
+sculta-lang = { path = "../../.cache/sculta/crates/sculta-lang" }
+serde_json = "1.0"

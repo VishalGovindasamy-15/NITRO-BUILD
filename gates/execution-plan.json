@@ -245,17 +245,20 @@
         "vendor/sculta/**",
         "Cargo.toml",
         "Cargo.lock",
-        "rust-toolchain.toml"
+        "rust-toolchain.toml",
+        "patches/sculta/**",
+        "fixtures/geometry/**",
+        "tests/acceptance/__init__.py"
       ],
-      "implemented": false,
+      "implemented": true,
       "expected_tests": [
-        "acceptance.M01.M01_build",
-        "acceptance.M01.M01_acceptance",
-        "acceptance.M01.M01_measure",
-        "acceptance.M01.M01_evidence",
-        "acceptance.M01.manual_page_08",
-        "acceptance.M01.manual_page_09",
-        "acceptance.M01.manual_page_12"
+        "tests.acceptance.test_m01.GeometryTests.test_upstream_suites",
+        "tests.acceptance.test_m01.GeometryTests.test_block_and_hole",
+        "tests.acceptance.test_m01.GeometryTests.test_rollback",
+        "tests.acceptance.test_m01.GeometryTests.test_units_and_orientation",
+        "tests.acceptance.test_m01.GeometryTests.test_glb_dimensions",
+        "tests.acceptance.test_m01.GeometryTests.test_pinned_source",
+        "tests.acceptance.test_m01.GeometryTests.test_real_probe"
       ],
       "test_files": [
         "tests/acceptance/test_m01.py"
@@ -269,7 +272,7 @@
         "provenance"
       ],
       "scope": "See docs/phased-execution.md; original requirements remain mandatory.",
-      "executor": "unimplemented",
+      "executor": "geometry",
       "commands": {}
     },
     {

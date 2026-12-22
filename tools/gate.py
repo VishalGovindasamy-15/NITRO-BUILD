@@ -22,7 +22,7 @@ import venv
 
 
 ROOT = Path(__file__).resolve().parents[1]
-EXCLUDED = {".git", ".agents", ".aws", ".codex", "reports", ".build", ".cache", "__pycache__"}
+EXCLUDED = {".git", ".agents", ".aws", ".codex", "reports", ".build", ".cache", "target", "__pycache__"}
 
 
 class GateError(Exception):

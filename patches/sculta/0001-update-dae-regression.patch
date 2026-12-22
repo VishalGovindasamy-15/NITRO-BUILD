@@ -1,0 +1,18 @@
+diff --git a/crates/sculta-core/tests/units_export.rs b/crates/sculta-core/tests/units_export.rs
+index e206c7c..c4f14a0 100644
+--- a/crates/sculta-core/tests/units_export.rs
++++ b/crates/sculta-core/tests/units_export.rs
+@@ -120,7 +120,12 @@ fn an_fbx_export_names_the_glb_route() {
+         let e = e.unwrap_or_else(|| panic!("export site {site} accepted .fbx"));
+         assert!(e.contains("(supported: .glb") && e.contains("export .glb and convert it in Blender"), "site {site}: {e}");
+     }
+-    let e = export_mesh_bytes(&m, "dae").err().unwrap_or_default();
++    // DAE became supported in the pinned universal-converter revision.
++    // Preserve unsupported-format coverage with a genuinely unknown extension,
++    // and require the newly supported DAE output to be a COLLADA document.
++    let dae = export_mesh_bytes(&m, "dae").expect("DAE export is supported");
++    assert!(String::from_utf8(dae).unwrap().contains("COLLADA"));
++    let e = export_mesh_bytes(&m, "unknown-format").err().unwrap_or_default();
+     assert!(e.contains("(supported: .glb") && !e.contains("Blender"), "other extensions keep the plain list: {e}");
+ }
+ 
