@@ -1,5 +1,9 @@
 # Engineering runbook
 
+## Current Phase 1 development authorization
+
+The 2026-12-22 user amendment defers merges until Phase 1 completes. See docs/decisions/0003-phase1-deferred-merges.md. Use `make develop MODULE=PLAN` and subsequent Phase 1 checkpoints sequentially on separate branches. `make gate`, integrated verification and final release remain strict. The original merge-before-development instructions below remain applicable to reconciliation and later phases.
+
 ## P1 scheduling amendment
 
 M00's original merged revision and receipt are retained. The approved strategy in docs/phased-execution.md changes scheduling only. The versioned execution plan in gates/execution-plan.json defines the exact phased prefix and predecessor edges; the original 28-module requirements remain in gates/manifest.json and the frozen original baseline manifest. See docs/requirement-coverage.md for named scheduled tests and split ownership.
@@ -53,7 +57,7 @@ On an interrupted run keep its ACTIVE directory as non-passing and rerun the sam
 In the Codex workspace only, Git metadata is outside the reserved .git directory:
 
 ```sh
-export GIT_DIR=/tmp/nitro-m00-checkout/.git
+export GIT_DIR=/tmp/nitro-resume/.git
 export GIT_WORK_TREE=/home/vishal/Projects/nitro-build
 ```
 

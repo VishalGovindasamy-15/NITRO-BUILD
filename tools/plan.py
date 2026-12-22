@@ -123,9 +123,12 @@ def validate(execution, manifest, coverage, root):
         raise gate.GateError("Manual performance/accuracy target changed")
 
 
-def precheck(checkpoint, execution, index):
+def precheck(checkpoint, execution, index, development=False):
+    if development and checkpoint not in ORDER[:ORDER.index("M15") + 1]:
+        raise gate.GateError("Deferred merging is authorized only through Phase 1 / M15")
+    allowed = {"MERGED_VERIFIED", "LOCAL_PASS", "CI_PASS"} if development else {"MERGED_VERIFIED"}
     for step in prefix(execution, checkpoint)[:-1]:
-        if index.get(step["id"], {}).get("state") != "MERGED_VERIFIED":
+        if index.get(step["id"], {}).get("state") not in allowed:
             raise gate.GateError(f"Cannot run {checkpoint}: {step['id']} is not MERGED_VERIFIED")
 
 
@@ -173,6 +176,7 @@ def audit_history(root, index):
             raise gate.GateError("Missing or altered evidence: " + checkpoint)
         attempt = gate.read_json(path)
         gate.require_pass(attempt)
+        audit_local_links(root, attempt)
         gate.validate_result(attempt, attempt["expected"], directory)
         if entry.get("state") == "MERGED_VERIFIED":
             receipt_path = root / "reports/merges" / (checkpoint + ".json")
@@ -190,6 +194,12 @@ def audit_history(root, index):
                 raise gate.GateError("Receipt hash changed")
 
 
+def audit_local_links(root, attempt):
+    for relative, expected in attempt.get("previous_local_evidence", {}).items():
+        if gate.file_hash(safe_report(root, relative) / "gate.json") != expected:
+            raise gate.GateError("Predecessor local evidence changed")
+
+
 def audit_current(root, index, execution):
     audit_history(root, index)
     for checkpoint, entry in index.items():
@@ -204,6 +214,7 @@ def audit_current(root, index, execution):
             raise gate.GateError("Current validation digest changed")
         attempt = gate.read_json(path)
         gate.require_pass(attempt)
+        audit_local_links(root, attempt)
         validate_current_inputs(attempt, current_inputs(root, execution, checkpoint))
         target = attempt["module"]
         gate.validate_result(attempt, expected_tests(execution, target), directory)
@@ -267,6 +278,12 @@ def tracker(root, error=None, attempt=None):
             except (OSError, ValueError):
                 pass
     text = render_tracker(execution, index, branch, f"make gate MODULE={active}", error, attempt)
+    from tools.develop import next_checkpoint
+    development_next = next_checkpoint(execution, index)
+    text += ("\n## Phase 1 development (merges deferred by user)\n\n"
+             + (f"Next local checkpoint: **{development_next}**. Run `make develop MODULE={development_next}`.\n"
+                if development_next else "Local Phase 1 sequence passed; merge reconciliation remains mandatory.\n")
+             + "Local/CI PASS is not MERGED_VERIFIED. Every run rechecks cumulative acceptance.\n")
     (root / "PROJECT_TRACKER.md").write_text(text)
     (root / "reports").mkdir(exist_ok=True)
     (root / "reports/PROJECT_TRACKER.md").write_text(text)
@@ -291,13 +308,13 @@ def status(root, complete=False):
         raise gate.GateError(str(exc)) from exc
 
 
-def run(checkpoint):
+def run(checkpoint, development=False):
     root = gate.ROOT
     execution = load_plan(root)
     coverage_check()
     index_path = root / "reports/index.json"
     index = gate.read_json(index_path) if index_path.exists() else {}
-    precheck(checkpoint, execution, index)
+    precheck(checkpoint, execution, index, development=development)
     steps = prefix(execution, checkpoint)
     if any(not step["implemented"] for step in steps):
         raise gate.GateError(f"{checkpoint}: scheduled acceptance is not implemented; no fixture substitution")
@@ -305,7 +322,7 @@ def run(checkpoint):
         raise gate.GateError("Product checkpoint requires its registered build/lint/smoke/benchmark executor; engineering checks cannot substitute")
     with gate.writer_lock(root / "reports"):
         index = gate.read_json(index_path) if index_path.exists() else {}
-        precheck(checkpoint, execution, index)
+        precheck(checkpoint, execution, index, development=development)
         audit_history(root, index)
         inputs = current_inputs(root, execution, checkpoint)
         source = gate.source_fingerprint(root)
@@ -314,11 +331,14 @@ def run(checkpoint):
         raw = directory / "raw"
         raw.mkdir(parents=True)
         prior_receipts = {s["id"]: gate.file_hash(root / "reports/merges" / (s["id"] + ".json"))
-                          for s in steps[:-1]}
+                          for s in steps[:-1] if index[s["id"]]["state"] == "MERGED_VERIFIED"}
         attempt = {"schema_version": 2, "plan": execution["id"], "module": checkpoint, "run_id": run_id,
                    "started_utc": gate.utc(), "status": "ACTIVE", "source_digest": source,
                    "environment_id": gate.digest(gate.environment_identity()), "input_digests": inputs,
                    "previous_evidence_digest": gate.digest(prior_receipts), "previous_receipts": prior_receipts,
+                   "development_only": development,
+                   "previous_local_evidence": {index[s["id"]]["run"]: index[s["id"]]["digest"]
+                                               for s in steps[:-1] if index[s["id"]]["state"] != "MERGED_VERIFIED"},
                    "command": ["make", "gate", "MODULE=" + checkpoint], "expected": expected_tests(execution, checkpoint),
                    "executed": [], "failed": [], "skipped": [], "xfail": [], "exit_code": 1, "artifacts": {}, "metrics": []}
         gate.atomic_json(directory / "gate.json", attempt)

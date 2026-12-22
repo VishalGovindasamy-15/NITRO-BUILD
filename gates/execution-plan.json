@@ -208,7 +208,11 @@
         "tests.test_plan.PlanTests.test_plan_is_maintenance_not_original_module",
         "tests.test_plan.PlanTests.test_missing_split_owner_blocks",
         "tests.test_plan.PlanTests.test_private_source_documents_excluded",
-        "tests.test_plan.PlanTests.test_public_inventory_does_not_embed_source_pages"
+        "tests.test_plan.PlanTests.test_public_inventory_does_not_embed_source_pages",
+        "tests.test_plan.PlanTests.test_development_allows_local_phase1_prefix",
+        "tests.test_plan.PlanTests.test_development_rejects_failed_missing_and_phase2",
+        "tests.test_plan.PlanTests.test_development_never_closes_release",
+        "tests.test_plan.PlanTests.test_development_rejects_changed_predecessor_evidence"
       ],
       "test_files": [
         "tests/test_plan.py"

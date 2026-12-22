@@ -159,3 +159,30 @@ class PlanTests(unittest.TestCase):
         for row in self.coverage["requirements"]:
             self.assertNotIn("text", row)
             self.assertEqual(len(row["source_text_sha256"]), 64)
+
+    def test_development_allows_local_phase1_prefix(self):
+        index = {'M00': {'state': 'MERGED_VERIFIED'}, 'PLAN': {'state': 'LOCAL_PASS'}}
+        plan.precheck('M01', self.execution, index, development=True)
+        with self.assertRaises(gate.GateError):
+            plan.precheck('M01', self.execution, index)
+
+    def test_development_rejects_failed_missing_and_phase2(self):
+        for state in ('FAIL', 'ACTIVE', 'QUEUED'):
+            with self.assertRaises(gate.GateError):
+                plan.precheck('M01', self.execution, {'M00': {'state': 'MERGED_VERIFIED'}, 'PLAN': {'state': state}}, development=True)
+        with self.assertRaises(gate.GateError):
+            plan.precheck('M04', self.execution, {}, development=True)
+
+    def test_development_never_closes_release(self):
+        index = {s['id']: {'state': 'LOCAL_PASS'} for s in self.execution['checkpoints']}
+        self.assertEqual(plan.completed_modules(self.execution, index), [])
+        with self.assertRaises(gate.GateError):
+            plan.require_complete(self.execution, index)
+
+    def test_development_rejects_changed_predecessor_evidence(self):
+        directory = self.root / 'reports/PLAN/example'
+        directory.mkdir(parents=True)
+        (directory / 'gate.json').write_text('changed')
+        attempt = {'previous_local_evidence': {'PLAN/example': 'original'}}
+        with self.assertRaises(gate.GateError):
+            plan.audit_local_links(self.root, attempt)

@@ -7,3 +7,7 @@ doctor bootstrap status gate run smoke bench report verify build lint tracker:
 
 test:
 	$(PYTHON) -m tools.test_runner --through PLAN --output reports/test-results.json
+
+.PHONY: develop
+develop:
+	python3 -m tools.develop --module $(MODULE)
