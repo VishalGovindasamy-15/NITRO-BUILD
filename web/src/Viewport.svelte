@@ -5,7 +5,7 @@
   import {TransformControls} from 'three/addons/controls/TransformControls.js';
   import {detailMesh,saveArtifact} from './artifact';
   import type { Snapshot } from './types';
-  let {moving=false,onmove,viewRequest=undefined,focus=undefined,snapshot=null,selected='top',onselect,onerror}: {moving?:boolean;onmove:(v:number[])=>void;viewRequest?:{name:string};focus?:{ids:string[]};snapshot?:Snapshot|null;selected?:string;onselect:(id:string)=>void;onerror:(message:string)=>void}=$props();
+  let {ondraw,moving=false,onmove,viewRequest=undefined,focus=undefined,snapshot=null,selected='top',onselect,onerror}: {ondraw:(s:Snapshot)=>void;moving?:boolean;onmove:(v:number[])=>void;viewRequest?:{name:string};focus?:{ids:string[]};snapshot?:Snapshot|null;selected?:string;onselect:(id:string)=>void;onerror:(message:string)=>void}=$props();
   let host: HTMLDivElement;
   let renderer=$state.raw<THREE.WebGLRenderer>();
   let world: THREE.Scene;
@@ -48,6 +48,7 @@
     controls.update();dirty=true;
   }
   $effect(()=>{if(viewRequest)setView(viewRequest.name)});
+  let pendingDraw:Snapshot|undefined;
   function sync(data:Snapshot) {
     if(!renderer || !world)return;
     const used=new Set<string>();
@@ -97,7 +98,7 @@
         controls.update();lastFocus=focus;
       }
     }
-    renderedRevision=data.scene.revision;renderer.shadowMap.needsUpdate=true;dirty=true;highlight();
+    pendingDraw=data;renderedRevision=data.scene.revision;renderer.shadowMap.needsUpdate=true;dirty=true;highlight();
   }
   function highlight(){dirty=true;if(!world)return;if(selection){world.remove(selection);selection.geometry.dispose();(selection.material as THREE.Material).dispose();selection=undefined;}const mesh=meshes.get(selected);if(mesh){mesh.updateMatrixWorld();selection=new THREE.BoxHelper(mesh,0xd9f76e);world.add(selection);}}
   $effect(()=>{if(renderer && snapshot)sync(snapshot);});
@@ -147,7 +148,7 @@
           if(m.visible!==visible){m.visible=visible;renderer.shadowMap.needsUpdate=true;}
         }
         if(selection)selection.visible=meshes.get(selected)?.visible??false;
-        renderer.render(world,camera);dirty=false;}const trace=window.nitroTrace;if(now>last)trace.frames.push(now-last);if(trace.frames.length>3000)trace.frames.shift();last=now;trace.geometryCount=renderer.info.memory.geometries;trace.camera=camera.position.toArray();trace.target=controls.target.toArray();if(trace.revision!==renderedRevision){trace.revision=renderedRevision;renderer.domElement.dataset.renderedRevision=String(renderedRevision);if(trace.pending!==undefined){const start=trace.pending;delete trace.pending;requestAnimationFrame(()=>trace.edits.push(performance.now()-start));}}frame=requestAnimationFrame(render);};frame=requestAnimationFrame(render);
+        renderer.render(world,camera);dirty=false;if(pendingDraw){ondraw(pendingDraw);pendingDraw=undefined;}}const trace=window.nitroTrace;if(now>last)trace.frames.push(now-last);if(trace.frames.length>3000)trace.frames.shift();last=now;trace.geometryCount=renderer.info.memory.geometries;trace.camera=camera.position.toArray();trace.target=controls.target.toArray();if(trace.revision!==renderedRevision){trace.revision=renderedRevision;renderer.domElement.dataset.renderedRevision=String(renderedRevision);if(trace.pending!==undefined){const start=trace.pending;delete trace.pending;requestAnimationFrame(()=>trace.edits.push(performance.now()-start));}}frame=requestAnimationFrame(render);};frame=requestAnimationFrame(render);
       if(snapshot)sync(snapshot);
       return()=>{window.removeEventListener('keydown',walk);cancelAnimationFrame(frame);observer.disconnect();drag.dispose();controls.dispose();for(const mesh of meshes.values())(mesh.material as THREE.Material).dispose();for(const g of geometries.values())g.dispose();if(selection){selection.geometry.dispose();(selection.material as THREE.Material).dispose();}plane.geometry.dispose();(plane.material as THREE.Material).dispose();grid.geometry.dispose();(grid.material as THREE.Material).dispose();renderer?.dispose();renderer?.domElement.remove();};
     }catch(error){onerror(String(error));}

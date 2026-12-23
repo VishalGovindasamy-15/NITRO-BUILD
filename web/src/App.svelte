@@ -1,4 +1,27 @@
 <script lang="ts">
+  import Activity from './Activity.svelte';
+  import {events,elapsed,changes,type Run} from './activity';
+  let logOpen=$state(false),runs=$state<Run[]>([]);
+  let sequence=0,voiceText='';
+  let ongoing:Run|undefined;
+  const drawings=new WeakMap<Snapshot,()=>void>();
+  function ondraw(data:Snapshot){drawings.get(data)?.();drawings.delete(data)}
+  function finishRun(run:Run|undefined,status:string){
+    if(!run)return;
+    run.status=status;run.ended??=elapsed(run);
+  }
+  function trackDraw(run:Run,data:Snapshot,label:string,terminal=false){
+    drawings.set(data,()=>{
+      const ms=elapsed(run);
+      if(terminal){
+        run.final=ms;
+        if(run.status==='Rendering')finishRun(run,run.source==='Continuous'?'Draft':'Rendered');
+      }else{
+        run.preview??=ms;
+        run.stages.push({label,ms});
+      }
+    });
+  }
   import Providers from './Providers.svelte';
   let route=$state<{provider:string;model:string;consent:boolean;account?:string}>({provider:'ollama',model:'qwen2.5-coder:7b',consent:false});
   let continuous=$state(false),draftBase=$state<Snapshot|null>(null),job=$state(0);
@@ -7,6 +30,8 @@
     capture?.close();listening=false;
     if(!draftBase){message='Stopped. No geometry yet.';return}
     const frame=displayed;
+    finishRun(ongoing,'Stopped');
+    if(ongoing&&snapshot)ongoing.changes=changes(draftBase,snapshot);
     active?.abort();active=null;
     if(!job&&frame){
       freezing=true;
@@ -17,12 +42,14 @@
         job=value;
       }catch(e){message=String(e);return}finally{freezing=false;}
     }
+    if(job)finishRun(ongoing,'Frozen');
     message=job?'Stopped. Review the frozen draft.':'No completed layer yet. Cancel to revise.';
   }
   let last='',prefix='',finishing=false;
   function stage(text:string){
     if(!snapshot||!text||text===last||freezing)return;
     last=text;
+    if(draftBase)finishRun(ongoing,'Superseded');
     draftBase??=snapshot;
     active?.abort();active=null;busy=true;job=0;displayed=null;
     void model(true);
@@ -35,6 +62,8 @@
     await request('/api/resolve',accept?job:0);
     if(message)await reloadAfterFailure(message);
     else if(accept)prompt='';
+    finishRun(ongoing,message?'Failed':accept?'Accepted':'Cancelled');
+    if(ongoing&&message)ongoing.error=message;
     last='';job=0;
   }
   async function reloadAfterFailure(reason:string){
@@ -155,7 +184,7 @@
           if(event.final&&finishing)listening=false;
           return;
         }
-        if(event.text)prompt=event.text;
+        if(event.text){prompt=event.text;voiceText=prompt;}
         if(event.final){
           listening=false;
           message=event.text?((event.engine==='parakeet-unified-en-0.6b'||event.engine==='edge-local')?'Review the draft, then select Build.':'Review the live transcript. Final recognition unavailable.'):'No speech detected.';
@@ -167,66 +196,79 @@
   onDestroy(()=>{disposed=true;capture?.close();});
   async function model(draft=false){
     if((!draft&&(listening||opening||busy))||!snapshot||!prompt.trim())return;
-    if(prompt.includes('[check coordinates]')){message='Enter three explicit coordinates and the unit before building.';return;}
+    const resolved=instruction(prompt);
+    runs.unshift({id:++sequence,time:new Date().toISOString(),start:performance.now(),input:prompt,
+      request:resolved,source:draft?'Continuous':voiceText===prompt?'Voice':'Typed',
+      provider:route.provider,model:route.model,status:'Submitted',output:'',providerUsed:false,stages:[],changes:[]});
+    voiceText='';
+    if(runs.length>50)runs.pop();
+    const run=runs[0];
+    ongoing=run;
+    if(prompt.includes('[check coordinates]')){
+      message='Enter three explicit coordinates and the unit before building.';
+      run.error=message;finishRun(run,'Failed');return;
+    }
     const controller=new AbortController();
     active=controller;busy=true;message='';previews=0;stageName='';
     const original=draftBase??snapshot;
     try{
       const response=await fetch('/api/model',{method:'POST',headers:{'content-type':'application/json'},
-        body:JSON.stringify({...route,draft,request:instruction(prompt),base_rev:original.scene.revision}),signal:controller.signal});
+        body:JSON.stringify({...route,draft,activity:true,request:resolved,base_rev:original.scene.revision}),signal:controller.signal});
       if(!response.ok||!response.body)throw new Error((await response.json()).error||'Model request failed');
-      const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+      const reader=response.body.pipeThrough(new TextDecoderStream()).pipeThrough(events(run,controller.signal)).getReader();
       const meshes={...original.meshes};
       const visible=snapshot.scene.objects;
       const previousCount=Object.keys(visible).length;
-      let buffer='';
       for(;;){
         const {value,done}=await reader.read();
         if(active!==controller)return;
         if(done)throw new Error('Incomplete model stream');
-        buffer+=value;
-        const lines=buffer.split('\n');buffer=lines.pop()!;
-        for(const line of lines){
-          if(active!==controller)return;
-          controller.signal.throwIfAborted();
-          const event=JSON.parse(line);
-          if(event.error)throw new Error(event.error);
-          if(event.draft){
-            snapshot=event.draft;job=event.job;
-            focus={ids:Object.keys(event.draft.scene.objects).filter(id=>!original.scene.objects[id])};
-            return;
-          }
-          if(event.final){
-            snapshot=event.final;
-            const ids=Object.keys(event.final.scene.objects);
-            const added=ids.filter(id=>!original.scene.objects[id]);
-            if(added.length)focus={ids:added.some(id=>event.final.scene.objects[id].detail==='plume')?ids:added};
-            select(added.find(id=>id.startsWith('table_top')||id.startsWith('base'))??added[0]??(event.final.scene.objects[selected]?selected:ids[0]??''));
-            prompt='';return;
-          }
-          if(event.preview){
-            Object.assign(meshes,event.preview.meshes);
-            const incoming=event.preview.scene.objects;
-            if(draft&&Object.keys(incoming).length<previousCount&&(event.provisional||Object.keys(incoming).every(id=>visible[id]?.mesh_hash===incoming[id].mesh_hash&&String(visible[id].transform)===String(incoming[id].transform))))continue;
-            if(draft)displayed=[event.job,event.frame];
-            snapshot={...event.preview,meshes};
-            const ids=Object.keys(event.preview.scene.objects).filter(id=>!original.scene.objects[id]);
-            previews++;stageName=event.layer||ids.at(-1)||'Update';
-            if(ids.length&&previews===1)focus={ids};
-            await nextFrame(controller.signal);
-          }
+        controller.signal.throwIfAborted();
+        const event=value;
+        if(event.draft||event.final){
+          run.status='Rendering';
+          run.changes=changes(original,event.draft??event.final);
+        }
+        if(event.error)throw new Error(event.error);
+        if(event.draft){
+          snapshot=event.draft;job=event.job;
+          trackDraw(run,snapshot!,'Draft',true);
+          focus={ids:Object.keys(event.draft.scene.objects).filter(id=>!original.scene.objects[id])};
+          return;
+        }
+        if(event.final){
+          snapshot=event.final;trackDraw(run,snapshot!,'Final',true);
+          const ids=Object.keys(event.final.scene.objects);
+          const added=ids.filter(id=>!original.scene.objects[id]);
+          if(added.length)focus={ids:added.some(id=>event.final.scene.objects[id].detail==='plume')?ids:added};
+          select(added.find(id=>id.startsWith('table_top')||id.startsWith('base'))??added[0]??(event.final.scene.objects[selected]?selected:ids[0]??''));
+          prompt='';return;
+        }
+        if(event.preview){
+          Object.assign(meshes,event.preview.meshes);
+          const incoming=event.preview.scene.objects;
+          if(draft&&Object.keys(incoming).length<previousCount&&(event.provisional||Object.keys(incoming).every(id=>visible[id]?.mesh_hash===incoming[id].mesh_hash&&String(visible[id].transform)===String(incoming[id].transform))))continue;
+          if(draft)displayed=[event.job,event.frame];
+          snapshot={...event.preview,meshes};
+          const ids=Object.keys(event.preview.scene.objects).filter(id=>!original.scene.objects[id]);
+          previews++;stageName=event.layer||ids.at(-1)||'Update';
+          trackDraw(run,snapshot!,stageName);
+          if(ids.length&&previews===1)focus={ids};
+          await nextFrame(controller.signal);
         }
       }
     }catch(error){
       if(active!==controller)return;
       snapshot=original;
+      finishRun(run,controller.signal.aborted?'Stopped':'Failed');
+      if(!controller.signal.aborted)run.error=String(error);
       if(draft){displayed=null;message=String(error);return;}
       await request('/api/scene');
       message=controller.signal.aborted?'Stopped. Current scene reloaded.':String(error);
     }finally{if(active===controller){active=null;busy=draft;}}
   }
-  function panel(name:string){if(drawer&&tab===name){drawer=false;}else{tab=name;drawer=true;}}
-  function keyboard(event:KeyboardEvent){if((event.ctrlKey||event.metaKey)&&event.key==='z'&&!(event.target instanceof HTMLInputElement)&&!(event.target instanceof HTMLTextAreaElement)){event.preventDefault();if(snapshot?.can_undo)void undo();}if(event.key==='Escape')drawer=false;}
+  function panel(name:string){logOpen=false;if(drawer&&tab===name){drawer=false;}else{tab=name;drawer=true;}}
+  function keyboard(event:KeyboardEvent){if((event.ctrlKey||event.metaKey)&&event.key==='z'&&!(event.target instanceof HTMLInputElement)&&!(event.target instanceof HTMLTextAreaElement)){event.preventDefault();if(snapshot?.can_undo)void undo();}if(event.key==='Escape'){drawer=false;logOpen=false;}}
   onMount(()=>{void request('/api/scene');let start=0;let fromFooter=false;
     const down=(e:PointerEvent)=>{start=e.clientY;fromFooter=!!(e.target as Element).closest('footer');};
     const up=(e:PointerEvent)=>{if(fromFooter&&start-e.clientY>40){tab='properties';drawer=true;}};
@@ -235,10 +277,11 @@
 </script>
 <svelte:window onkeydown={keyboard}/>
 <div class="studio">
-  <header><a class="brand" href="/" aria-label="NITRO BUILD home"><span class="brand-mark">N</span><strong>NITRO<span>BUILD</span></strong></a><span class="divider"></span><div class="project">Untitled studio <span>{route.provider==='ollama'?'LOCAL SESSION':'CLOUD MODEL'}</span></div><div class="header-actions"><span class="connection"><i></i> {snapshot?'Connected':message?'Unavailable':'Connecting'}</span><button class="secondary undo" onclick={undo} disabled={!snapshot?.can_undo||busy} aria-label="Undo">↶ <span>Undo</span></button><select aria-label="Add shape" disabled={!snapshot||busy} onchange={(event)=>{void add(event.currentTarget.value);event.currentTarget.value='';}}><option value="">＋ Shape</option>{#each shapes as shape}<option value={shape}>{shape}</option>{/each}</select><button class="secondary example" onclick={create} disabled={busy} aria-label="Create table">Table demo</button></div></header>
-  <main>
+  <header><a class="brand" href="/" aria-label="NITRO BUILD home"><span class="brand-mark">N</span><strong>NITRO<span>BUILD</span></strong></a><span class="divider"></span><div class="project">Untitled studio <span>{route.provider==='ollama'?'LOCAL SESSION':'CLOUD MODEL'}</span></div><div class="header-actions"><span class="connection"><i></i> {snapshot?'Connected':message?'Unavailable':'Connecting'}</span><button class="secondary activity-toggle" aria-label="Generation log" aria-expanded={logOpen} onclick={()=>{drawer=false;logOpen=!logOpen}}>Log</button><button class="secondary undo" onclick={undo} disabled={!snapshot?.can_undo||busy} aria-label="Undo">↶ <span>Undo</span></button><select aria-label="Add shape" disabled={!snapshot||busy} onchange={(event)=>{void add(event.currentTarget.value);event.currentTarget.value='';}}><option value="">＋ Shape</option>{#each shapes as shape}<option value={shape}>{shape}</option>{/each}</select><button class="secondary example" onclick={create} disabled={busy} aria-label="Create table">Table demo</button></div></header>
+  <main class={{logging:logOpen}}>
+    {#if logOpen}<Activity {runs} close={()=>logOpen=false} clear={()=>runs=[]}/>{/if}
     <aside class={['layers-panel',{'mobile-open':drawer&&tab==='layers'}]}><button class="close-panel" aria-label="Close layers panel" onclick={()=>drawer=false}>×</button><div class="panel-heading"><span>SCENE</span><span class="count">{objects.length}</span></div><div class="scene-title">◈ &nbsp; Workspace</div>{#each objects as object}<button class={['layer-row',{selected:selected===object.id}]} onclick={()=>select(object.id)}><span class="cube">◇</span><span>{label(object.id)}</span><span class="layer-dot" style:background={hex(object.rgba)}></span></button>{/each}{#if !objects.length}<p class="muted empty-layers">Your layers will appear here.<br>Add a shape or apply a recipe.</p>{/if}<div class="layers-foot"><span>◇</span> Independent, editable parts</div></aside>
-    <section class="canvas-region" aria-label="Model workspace"><Viewport bind:this={viewport} moving={moving&&!busy&&!listening} onmove={v=>{location=v;patch(false)}} {viewRequest} {focus} {snapshot} {selected} onselect={select} onerror={(text)=>message=text}/><div class="viewport-top"><select class="engine" aria-label="Camera view" value={cameraView} onchange={e=>view(e.currentTarget.value)}>
+    <section class="canvas-region" aria-label="Model workspace"><Viewport {ondraw} bind:this={viewport} moving={moving&&!busy&&!listening} onmove={v=>{location=v;patch(false)}} {viewRequest} {focus} {snapshot} {selected} onselect={select} onerror={(text)=>message=text}/><div class="viewport-top"><select class="engine" aria-label="Camera view" value={cameraView} onchange={e=>view(e.currentTarget.value)}>
         <option value="fit">Orbit · Fit all</option><option value="selected">Focus layer</option>
         <option value="inside">Inside · Walk</option><option value="cutaway">Cutaway</option><option value="top">Top</option><option value="bottom">Bottom</option>
         <option value="front">Front</option><option value="back">Back</option><option value="left">Left</option><option value="right">Right</option>

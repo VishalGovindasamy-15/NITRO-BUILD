@@ -49,3 +49,7 @@
 .artifact-tools button{background:#252c39;font-size:12px;padding:6px 11px;height:32px}
 .artifact-tools button[aria-pressed=true]{background:#dcfa73;color:#182020}
 @media(max-width:640px){.artifact-tools{left:10px;top:58px}}
+.activity-toggle[aria-expanded=true]{color:#dcfa73;border-color:#889d50}
+@media(max-width:680px){.header-actions .activity-toggle{padding:0 8px}.header-actions .example{max-width:52px;white-space:normal}}
+@media(min-width:901px){main.logging .inspector{display:none}}
+@media(min-width:901px) and (max-width:1090px){main.logging .layers-panel{min-width:155px;width:155px}}

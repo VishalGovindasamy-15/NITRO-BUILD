@@ -1,3 +1,4 @@
+mod activity;
 mod catalogue;
 mod chatgpt_sign_in;
 mod drafts;
@@ -96,6 +97,8 @@ struct Prompt {
     consent: bool,
     #[serde(default)]
     draft: bool,
+    #[serde(default)]
+    activity: bool,
 }
 async fn model_turn(
     State(app): State<App>,
@@ -120,10 +123,12 @@ async fn model_turn(
         return Err(error("Gemini profile changed. Select the model again."));
     }
     let job = app.drafts.lock().map_err(error)?.begin();
-    let (tx, rx) = tokio::sync::mpsc::channel::<String>(50);
+    let (tx, rx) = tokio::sync::mpsc::channel::<String>(128);
     tokio::task::spawn_blocking(move || {
         let _permit = permit;
         tokio::runtime::Handle::current().block_on(async{
+ let started=std::time::Instant::now();
+ let observed=activity::Observed{route:&route,events:input.activity.then_some(&tx)};
  let mut previous=0;
  let mut known=std::collections::BTreeSet::new();
  if input.draft{
@@ -137,7 +142,7 @@ async fn model_turn(
  let result=tokio::select!{
  biased;
  _=tx.closed()=>return,
- r=interactive(&route,editor,&input.request,23,|_,turn|{
+ r=interactive(&observed,editor,&input.request,23,|_,turn|{
  if !app.drafts.lock().map_err(|_|"Draft lock")?.current(job){return Err("Superseded".into())}
  if turn.count()>previous{
  previous=turn.count();
@@ -151,7 +156,7 @@ async fn model_turn(
  })=>r
  };
  if tx.is_closed(){return}
- let event={
+ let mut event={
  let Ok(mut pending)=app.drafts.lock()else{return};
  if !pending.current(job){return}
  match result{
@@ -169,6 +174,7 @@ async fn model_turn(
  Ok(None)=>json!({"error":"Which object should I change? You can also describe a new object without measurements."}),
  Err(e)=>json!({"error":e})
  }};
+ if input.activity {event["hostMs"]=json!(started.elapsed().as_secs_f64()*1000.);}
  let _=tx.send(format!("{event}\n")).await;
  });
     });

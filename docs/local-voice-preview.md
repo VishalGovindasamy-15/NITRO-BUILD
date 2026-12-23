@@ -100,3 +100,11 @@ The Rust host embeds the skill at compile time. Rebuild and restart the host aft
 For open-ended assemblies the selected model receives up to 32 existing part summaries, prioritizing named parts and the resolved placement reference. Each summary includes ID, owner, primitive, size, centre and material. Choosing a cloud route sends those fields to the provider. Requests that reuse a support assembly's part IDs can be rejected before commit. Different IDs can still describe the same physical object. Inspect the draft before accepting it.
 
 The skill guides geometry choices within the active tool's capabilities. It cannot create unsupported operations, guarantee model accuracy or establish engineering tolerances.
+
+## Generation log
+
+Click Log in the header to open the slide-out panel. Live follows the latest submitted modeling instruction. History shows the last 50 requests, including intermediate continuous speech drafts. Click a request to inspect its original text, resolved layer references, generated records, per-layer timeline, status and resulting changes. Commands handled entirely by the local geometry engine have no model response.
+
+The panel stores text and timing in the current tab's memory. Reload or Clear removes the history. Save JSON downloads a copy that can contain sensitive user input, response text, layer names and dimensions. Review before sharing. No audio, provider credentials or internal system instructions are added to the exported log.
+
+Provider time starts at the model call. The stream duration includes waiting for the first text and time spent processing returned fragments. The host measurement covers request execution after dispatch. Browser measurements run from submission through the first preview and the final WebGL render call. They exclude prior speech transcription and do not measure physical screen presentation. Streaming and geometry processing overlap, so these numbers should not be added together. Providers that buffer output may deliver a single chunk.
