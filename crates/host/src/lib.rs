@@ -132,6 +132,20 @@ impl Editor {
             .collect();
         self.assets.retain(|hash, _| used.contains(hash));
     }
+    pub fn freeze_preview(&self, scene: Scene) -> Result<Self, String> {
+        let mut next = self.clone();
+        let mut assets = next.assets.clone();
+        for layer in scene.objects.values() {
+            if !assets.contains_key(&layer.mesh_hash)
+                && build(&layer.geometry.recipe, layer.geometry.size_mm, &mut assets)?
+                    != layer.mesh_hash
+            {
+                return Err("Preview asset mismatch".into());
+            }
+        }
+        next.commit(scene, assets)?;
+        Ok(next)
+    }
     pub fn create_table(&mut self) -> Result<(), String> {
         let mut assets = self.assets.clone();
         let next = Scene::table(|size| build("box", size, &mut assets))?;
@@ -239,6 +253,7 @@ impl Editor {
                 scene.objects.insert(
                     target.clone(),
                     Layer {
+                        material: String::new(),
                         id: target.clone(),
                         parent: None,
                         purpose: purpose.clone(),
@@ -293,3 +308,5 @@ impl Editor {
     }
 }
 pub mod model;
+
+pub mod finish;

@@ -13,7 +13,26 @@ from urllib.parse import urlsplit
 ROOT=Path(__file__).resolve().parents[1]
 CLI=ROOT/'.cache/agy/antigravity'
 DIGEST='d44ab3fb5911bb0d5cf11ec64b53c6bb5f53d2958b01431c99ab3c3750052fab'
-ACCOUNT=ROOT/'.build/gemini-plan'
+def account_path(profile,root=ROOT/'.build'):
+    if profile=='default':
+        folder=root/'gemini-plan'
+    elif isinstance(profile,str) and len(profile)==32 and all(c in '0123456789abcdef' for c in profile):
+        folder=root/('gemini-plan-'+profile)
+    else:
+        raise ValueError('Invalid profile')
+    if folder.is_symlink():
+        raise ValueError('Unexpected link')
+    return folder
+
+def logout(account):
+    target=account/'google'/'antigravity-acp'
+    if target.is_symlink() or target.parent.is_symlink():
+        raise ValueError('Unexpected link')
+    for name in ('antigravity-oauth-token','antigravity-oauth-token-unified','antigravity-oauth-token-unified-session','acp_token.json'):
+        (target/name).unlink(missing_ok=True)
+    (account/'link').unlink(missing_ok=True)
+
+ACCOUNT=account_path('default')
 def command():
     return ['/usr/bin/bwrap','--die-with-parent','--new-session','--unshare-pid','--unshare-ipc',
             '--unshare-uts','--clearenv','--ro-bind','/usr','/usr','--symlink','usr/bin','/bin',
@@ -64,7 +83,13 @@ def watch():
         time.sleep(.1)
 
 def run(req):
+    global ACCOUNT
+    ACCOUNT=account_path(req.get('account','default'))
     os.umask(0o077)
+    if req['action']=='logout':
+        logout(ACCOUNT)
+        output(done=True)
+        return
     ACCOUNT.mkdir(mode=0o700,exist_ok=True)
     with CLI.open('rb') as f:
         if hashlib.file_digest(f,'sha256').hexdigest()!=DIGEST:

@@ -27,3 +27,27 @@ class GeminiTests(unittest.TestCase):
         self.assertIn('--sandbox',args)
         self.assertNotIn('--dangerously-skip-permissions',args)
         self.assertNotIn('/home/vishal/.config/OpenBot',' '.join(args))
+
+class ProfileTests(unittest.TestCase):
+    def test_isolated_profiles(self):
+        from tools.gemini_plan import account_path
+        from pathlib import Path
+        root=Path('/tmp/example')
+        self.assertEqual(account_path('default',root),root/'gemini-plan')
+        self.assertNotEqual(account_path('a'*32,root),account_path('b'*32,root))
+        with self.assertRaises(ValueError):account_path('../account',root)
+    def test_logout_only_removes_selected_login(self):
+        from tools.gemini_plan import account_path,logout
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as d:
+            first,second=[account_path(x*32,Path(d)) for x in 'ab']
+            rel='google/antigravity-acp/antigravity-oauth-token'
+            for p in [first,second]:
+                (p/rel).parent.mkdir(parents=True)
+                (p/rel).write_text('fixture')
+            (first/'history').write_text('retain')
+            logout(first)
+            self.assertFalse((first/rel).exists())
+            self.assertTrue((second/rel).exists())
+            self.assertTrue((first/'history').exists())

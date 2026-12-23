@@ -1,5 +1,8 @@
 //! Interactive design mode chooses missing sizes, keeping strict record decoding for edits.
 use super::*;
+#[path = "layout.rs"]
+mod layout;
+use crate::finish::{paint, surface};
 
 fn measures(text: &str) -> [Option<f64>; 3] {
     let normalized = text
@@ -71,6 +74,9 @@ struct Assembly<'a, F> {
     turn: Turn,
     notify: &'a mut F,
     offset: f64,
+    origin: [f64; 3],
+    anchor: Option<String>,
+    furnishing: bool,
 }
 impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
     fn part(
@@ -87,7 +93,7 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
             || !id
                 .chars()
                 .all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-')
-            || self.turn.steps.len() >= 16
+            || self.turn.steps.len() >= 48
             || !size
                 .iter()
                 .all(|v| v.is_finite() && *v > 0. && *v <= 100000.)
@@ -103,6 +109,11 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
             n += 1
         }
         let unit = Unit::Mm;
+        let tag = purpose.to_lowercase();
+        let (material, mut rgba) = surface(&tag).unwrap_or(("matte", rgba));
+        if let Some(color) = paint(&tag) {
+            rgba[..3].copy_from_slice(&color)
+        }
         let purpose = purpose.to_string();
         let op = match kind {
             "box" => Operation::CreateBox {
@@ -126,6 +137,15 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
             _ => return Err("Unsupported shape".into()),
         };
         pos[0] += self.offset;
+        if self.turn.steps.is_empty() && !self.furnishing {
+            if let Some((id, p)) = edits::relative(&self.turn.original, &self.turn.prompt, size) {
+                self.origin = [0, 1, 2].map(|i| p[i] - pos[i]);
+                self.anchor = Some(id);
+            } else if let Some((_, p)) = placement(&self.turn.prompt) {
+                self.origin = [0, 1, 2].map(|i| p[i] - pos[i]);
+            }
+        }
+        pos = [0, 1, 2].map(|i| pos[i] + self.origin[i]);
         for action in [
             op,
             Operation::Move {
@@ -140,6 +160,15 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
         ] {
             editor.apply(record(editor, action))?;
         }
+        let part = editor.scene.objects.get_mut(&target).unwrap();
+        if let Some(anchor) = &self.anchor {
+            part.prerequisites.push(anchor.clone());
+            part.spatial_binding = Some(format!("Placed relative to {anchor}"));
+        }
+        part.material = material.to_string();
+        if let Some(first) = self.turn.steps.first() {
+            part.owner = first.clone();
+        }
         self.turn.steps.push(target.clone());
         (self.notify)(&target, &self.turn)?;
         Ok(target)
@@ -148,14 +177,27 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
         let t = (h * 0.05).min(45.);
         let leg = (x.min(y) * 0.075).min(70.);
         let inset = leg * 0.75;
+        let desc = self.turn.prompt.split(" with ").next().unwrap_or_default();
+        let top_surface = surface(if self.turn.prompt.contains("glass") {
+            "glass"
+        } else {
+            desc
+        })
+        .map_or("Wood", |s| s.0);
+        let mut purpose = format!("{top_surface} surface");
+        if let Some(color) = desc.split_whitespace().find(|w| paint(w).is_some()) {
+            purpose.push(' ');
+            purpose.push_str(color);
+        }
         let top = self.part(
             "table_top",
             "box",
             [x, y, t],
             [0., 0., h - t / 2.],
-            "Wood surface",
+            &purpose,
             [0.46, 0.205, 0.072, 1.],
         )?;
+        self.turn.staged.scene.objects.get_mut(&top).unwrap().owner = top.clone();
         for i in 0..4 {
             let a = if i % 2 == 0 { -1 } else { 1 };
             let b = if i < 2 { -1 } else { 1 };
@@ -175,8 +217,9 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
                     [0.32, 0.14, 0.05, 1.]
                 },
             )?;
-            if self.offset == 0. {
+            {
                 let scene = &mut self.turn.staged.scene;
+                scene.objects.get_mut(&id).unwrap().owner = top.clone();
                 scene
                     .objects
                     .get_mut(&id)
@@ -272,6 +315,32 @@ pub async fn interactive(
         .split(|c: char| !c.is_alphanumeric())
         .filter(|s| !s.is_empty())
         .collect();
+    if let Some(edited) = edits::edit(&editor, &lower, measures(&lower))? {
+        return Ok(Some(edited));
+    }
+    let shell = words.contains(&"room")
+        && !lower.starts_with("move ")
+        && (!editor.scene.objects.contains_key("floor") || lower.starts_with("create "));
+    if shell
+        || editor.scene.objects.contains_key("floor")
+            && ["add ", "place ", "put ", "build ", "create "]
+                .iter()
+                .any(|s| lower.starts_with(s))
+            && ["sofa", "couch", "vase", "flowerwash", "table"]
+                .iter()
+                .any(|s| lower.contains(s))
+    {
+        let mut assembly = Assembly {
+            turn: Turn::new(editor, prompt),
+            notify: &mut preview,
+            offset: 0.,
+            origin: [0.; 3],
+            anchor: None,
+            furnishing: false,
+        };
+        assembly.furnish(&lower, shell)?;
+        return Ok(Some(assembly.finish()?));
+    }
     let create = words.iter().take(5).any(|w| {
         matches!(
             *w,
@@ -284,9 +353,28 @@ pub async fn interactive(
                 | "generate"
                 | "add"
                 | "construct"
+                | "place"
+                | "put"
         )
     });
-    let table = words.contains(&"table") && !words.contains(&"stand");
+    let end = [
+        " on ",
+        " next to ",
+        " near ",
+        " above ",
+        " beside ",
+        " under ",
+        " behind ",
+        " in front of ",
+    ]
+    .iter()
+    .filter_map(|phrase| lower.find(phrase))
+    .min()
+    .unwrap_or(lower.len());
+    let table = lower[..end]
+        .split_whitespace()
+        .any(|s| s.trim_end_matches([',', '.']) == "table")
+        && !words.contains(&"stand");
     let stand = words.contains(&"stand")
         && words
             .iter()
@@ -310,7 +398,7 @@ pub async fn interactive(
         ""
     };
     let instructions = if kind.is_empty() {
-        "Design the requested object as an assembly of 1-10 solid parts. Infer practical real-world dimensions and short unique names for any unspecified values. Honor explicit measurements and last corrections. Return a JSON array of strings. Each string is exactly: shape id length width height centerX centerY centerZ. Use box, cylinder or ellipsoid as shape. All numbers are decimal millimeters. Z up, ground at z=0. Use underscores for names. A sphere uses ellipsoid. Example: [\"cylinder stem 20 20 200 0 0 100\",\"ellipsoid bulb 80 80 80 0 0 240\"]."
+        "Design the requested object as an assembly of 1-10 solid parts. Infer practical real-world dimensions and short unique names for any unspecified values. Honor explicit measurements and last corrections. Return a JSON array of strings. Each string is: shape id length width height centerX centerY centerZ material color. Choose wood, glass, brass, metal, fabric, stone, ceramic or plastic and an appropriate color word. Use box, cylinder or ellipsoid as shape. All numbers are decimal millimeters. Z up, ground at z=0. Use underscores for names. A sphere uses ellipsoid. Example: [\"cylinder stem 20 20 200 0 0 100 metal grey\",\"ellipsoid bulb 80 80 80 0 0 240 glass white\"]."
     } else {
         "Choose practical overall dimensions in millimeters. Keep user measurements, using the last correction. Infer any missing dimensions. Output exactly one JSON string inside an array. For a table output [\"table length width height\"], for a mobile phone stand output [\"stand width depth height\"]. Replace each dimension with a plain number. Example: [\"stand 90 100 140\"]."
     };
@@ -318,23 +406,6 @@ pub async fn interactive(
     request["messages"][0]["content"] = json!(instructions);
     request["messages"][1]["content"] = json!(prompt);
     request["options"]["num_predict"] = json!(500);
-    let mut reply = String::new();
-    let result = tokio::time::timeout(
-        Duration::from_secs(60),
-        provider.stream(request, |s| {
-            if reply.len() + s.len() > 8192 {
-                return Err("Reply too large".into());
-            }
-            reply.push_str(s);
-            Ok(())
-        }),
-    )
-    .await;
-    let lines = match result {
-        Ok(Ok(())) => serde_json::from_str::<Vec<String>>(&reply).unwrap_or_default(),
-        Ok(Err(e)) => return Err(e),
-        _ => return Err("Model timed out".into()),
-    };
     let offset = if editor.scene.objects.is_empty() {
         0.
     } else {
@@ -350,53 +421,182 @@ pub async fn interactive(
         turn: Turn::new(editor, prompt),
         notify: &mut preview,
         offset,
+        origin: [0.; 3],
+        anchor: None,
+        furnishing: false,
     };
-    if !kind.is_empty() {
-        let mut size = if table {
-            [1600., 800., 750.]
-        } else {
-            [92., 105., 145.]
-        };
-        if let Some(line) = lines.first() {
-            let w: Vec<_> = line.split_whitespace().collect();
-            if w.len() == 4 && w[0] == kind {
-                if let Ok(s) = dimensions(&w[1..]) {
-                    if s.iter().all(|v| *v >= 10. && *v <= 10000.) {
-                        size = s
+    let mut reply = String::new();
+    let mut emitted = 0;
+    tokio::time::timeout(
+        Duration::from_secs(60),
+        provider.stream(request, |fragment| {
+            reply.push_str(fragment);
+            if reply.len() > 8192 {
+                return Err("Reply too large".into());
+            }
+            let input = reply.trim_start();
+            if input.is_empty() {
+                return Ok(());
+            }
+            let mut tail = input
+                .strip_prefix('[')
+                .ok_or("Expected a JSON array")?
+                .trim_start();
+            let mut index = 0;
+            while !tail.is_empty() && !tail.starts_with(']') {
+                let mut strings = serde_json::Deserializer::from_str(tail).into_iter::<String>();
+                let line = match strings.next() {
+                    Some(Ok(line)) => line,
+                    Some(Err(e)) if e.is_eof() => break,
+                    _ => return Err("Invalid part record".into()),
+                };
+                if index == emitted {
+                    let w: Vec<_> = line.split_whitespace().collect();
+                    if kind.is_empty() {
+                        if !(8..=10).contains(&w.len()) || index >= 10 {
+                            return Err(
+                                "Expected a shape, name, size, center and optional finish".into()
+                            );
+                        }
+                        let mut description = format!("{} {}", w[1], w[8..].join(" "));
+                        if surface(&description).is_none() {
+                            if let Some((m, _)) = surface(&lower) {
+                                description.push_str(&format!(" {m}"))
+                            }
+                        }
+                        if paint(&description).is_none() {
+                            if let Some(color) =
+                                lower.split_whitespace().find(|w| paint(w).is_some())
+                            {
+                                description.push_str(&format!(" {color}"))
+                            }
+                        }
+                        assembly.part(
+                            w[1],
+                            w[0],
+                            dimensions(&w[2..5])?,
+                            dimensions(&w[5..8])?,
+                            &description,
+                            [0.38, 0.55, 0.63, 1.],
+                        )?;
+                    } else {
+                        if index != 0 || w.len() != 4 || w[0] != kind {
+                            return Err("Invalid assembly dimensions".into());
+                        }
+                        let mut size = dimensions(&w[1..])?;
+                        if !size
+                            .iter()
+                            .all(|v| v.is_finite() && *v >= 10. && *v <= 10000.)
+                        {
+                            return Err("Invalid assembly dimensions".into());
+                        }
+                        for (axis, v) in measures(&lower).into_iter().enumerate() {
+                            if let Some(v) = v {
+                                size[axis] = v
+                            }
+                        }
+                        if table {
+                            assembly
+                                .table(size, lower.contains("metal") || lower.contains("steel"))?
+                        } else {
+                            assembly.stand(size)?
+                        }
                     }
+                    emitted += 1;
                 }
+                index += 1;
+                tail = tail[strings.byte_offset()..].trim_start();
+                if tail.is_empty() || tail.starts_with(']') {
+                    break;
+                }
+                tail = tail
+                    .strip_prefix(',')
+                    .ok_or("Missing part separator")?
+                    .trim_start();
             }
-        }
-        for (axis, v) in measures(&lower).into_iter().enumerate() {
-            if let Some(v) = v {
-                size[axis] = v
-            }
-        }
-        if table {
-            assembly.table(size, lower.contains("metal") || lower.contains("steel"))?
-        } else {
-            assembly.stand(size)?
-        }
-    } else {
-        if lines.is_empty() {
-            return Err("No complete design received".into());
-        }
-        for line in lines {
-            let w: Vec<_> = line.split_whitespace().collect();
-            if w.len() != 8 {
-                return Err(
-                    "Could not interpret the design. Describe the desired shape or parts.".into(),
-                );
-            }
-            assembly.part(
-                w[1],
-                w[0],
-                dimensions(&w[2..5])?,
-                dimensions(&w[5..])?,
-                w[1],
-                [0.38, 0.55, 0.63, 1.],
-            )?;
-        }
+            Ok(())
+        }),
+    )
+    .await
+    .map_err(|_| "Model timed out")??;
+    let all: Vec<String> = serde_json::from_str(&reply).map_err(|_| "Incomplete design")?;
+    if emitted == 0 || all.len() != emitted {
+        return Err("No complete design received".into());
     }
     Ok(Some(assembly.finish()?))
+}
+
+// An explicitly provisional local solid while the first provider record is in flight.
+// Never returned as a terminal design. Final measurements still go through the full interpreter.
+pub fn quick_preview(editor: &Editor, text: &str) -> Option<Editor> {
+    let lower = text.to_lowercase();
+    let w: Vec<_> = lower.split_whitespace().take(24).collect();
+    if !matches!(
+        w.first(),
+        Some(&("create" | "add" | "model" | "make" | "build" | "design" | "draw"))
+    ) {
+        return None;
+    }
+    let index = w.iter().take(6).position(|s| {
+        matches!(
+            *s,
+            "box" | "cube" | "sphere" | "ellipsoid" | "cylinder" | "table" | "stand"
+        )
+    })?;
+    let shape = w[index];
+    let mut a = Assembly {
+        turn: Turn::new(editor.clone(), text),
+        notify: &mut |_: &str, _: &Turn| Ok(()),
+        offset: 0.,
+        origin: [0.; 3],
+        anchor: None,
+        furnishing: false,
+    };
+    let (kind, default, size) = match shape {
+        "table" => (
+            "box",
+            "table_top",
+            [measures(&lower)[0].unwrap_or(1600.), 800., 38.],
+        ),
+        "stand" => ("box", "base", [92., 105., 8.]),
+        "sphere" | "ellipsoid" => ("ellipsoid", "sphere", [100.; 3]),
+        "cylinder" => ("cylinder", "cylinder", [80., 80., 160.]),
+        _ => ("box", "box", [100.; 3]),
+    };
+    let mut size = size;
+    if shape == "box" {
+        for dims in w.windows(6) {
+            if dims[1] == "by" && dims[3] == "by" {
+                let scale = match dims[5].trim_end_matches([',', '.']) {
+                    "mm" => 1.,
+                    "cm" => 10.,
+                    "m" => 1000.,
+                    "in" => 25.4,
+                    _ => continue,
+                };
+                size = [dims[0], dims[2], dims[4]]
+                    .map(|x| x.parse::<f64>().unwrap_or(f64::NAN) * scale);
+                break;
+            }
+        }
+    }
+    let id = w
+        .windows(2)
+        .find(|a| a[0] == "named" || a[0] == "called")
+        .map_or(default, |v| v[1]);
+    let z = if shape == "table" {
+        750. - size[2] / 2.
+    } else {
+        size[2] / 2.
+    };
+    a.part(
+        id,
+        kind,
+        size,
+        [0., 0., z],
+        &format!("Provisional {}", surface(&lower).map_or("solid", |s| s.0)),
+        [0.34, 0.48, 0.52, 1.],
+    )
+    .ok()?;
+    a.finish().ok()
 }

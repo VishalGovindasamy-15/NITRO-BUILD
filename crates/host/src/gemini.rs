@@ -50,40 +50,140 @@ impl Session {
         Ok(value)
     }
 }
-pub async fn configure(app: App, action: &str) -> Result<Json<Value>, ApiError> {
-    if action == "disconnect" {
+use std::{collections::BTreeMap, fs, path::Path};
+#[derive(Clone, serde::Serialize, serde::Deserialize)]
+pub struct Profiles {
+    pub current: String,
+    names: BTreeMap<String, String>,
+}
+impl Default for Profiles {
+    fn default() -> Self {
+        let mut value: Self = fs::read(".build/google-profiles.json")
+            .ok()
+            .and_then(|bytes| serde_json::from_slice(&bytes).ok())
+            .unwrap_or_else(|| Self {
+                current: "default".into(),
+                names: BTreeMap::new(),
+            });
+        value
+            .names
+            .entry("default".into())
+            .or_insert_with(|| "Personal".into());
+        if !value.names.contains_key(&value.current) {
+            value.current = "default".into()
+        }
+        value
+    }
+}
+impl Profiles {
+    fn change(
+        &mut self,
+        action: &str,
+        id: Option<&str>,
+        label: Option<&str>,
+    ) -> Result<(), String> {
+        if action == "switch" {
+            let id = id.ok_or("Choose an account")?;
+            if !self.names.contains_key(id) {
+                return Err("Unknown account".into());
+            }
+            self.current = id.to_owned();
+        } else {
+            let label = label.unwrap_or("").trim();
+            if label.is_empty()
+                || label.len() > 80
+                || label.chars().any(char::is_control)
+                || self.names.values().any(|s| s.eq_ignore_ascii_case(label))
+            {
+                return Err("Choose a unique profile name (1–80 characters)".into());
+            }
+            if action == "add" {
+                self.current = uuid::Uuid::new_v4().simple().to_string();
+            }
+            self.names.insert(self.current.clone(), label.to_string());
+        }
+        Ok(())
+    }
+    fn save(&self) -> Result<(), String> {
+        fs::create_dir_all(".build").map_err(|e| e.to_string())?;
+        let path = Path::new(".build/google-profiles.json");
+        let tmp = path.with_extension(uuid::Uuid::new_v4().simple().to_string());
+        fs::write(&tmp, serde_json::to_vec(self).map_err(|e| e.to_string())?)
+            .and_then(|_| fs::rename(tmp, path))
+            .map_err(|e| e.to_string())
+    }
+}
+pub async fn configure(
+    app: App,
+    action: &str,
+    account: Option<&str>,
+    label: Option<&str>,
+) -> Result<Json<Value>, ApiError> {
+    let (id, epoch) = {
         let mut a = app.accounts.lock().map_err(error)?;
-        a.gemini = false;
+        if action != "switch" && account.unwrap_or("default") != a.profiles.current {
+            return Err(error("Profile changed in another tab. Reopen providers."));
+        }
+        if matches!(action, "switch" | "logout" | "add" | "disconnect")
+            && app.workers.available_permits() < 2
+        {
+            return Err(error(
+                "Wait for the current job to finish before changing profiles",
+            ));
+        }
+        if matches!(action, "switch" | "add" | "rename") {
+            let mut next = a.profiles.clone();
+            next.change(action, account, label).map_err(error)?;
+            next.save().map_err(error)?;
+            a.profiles = next;
+            if action == "rename" {
+                return Ok(Json(json!({"profiles":a.profiles})));
+            }
+        }
+        a.epoch += 1;
         if let Some(task) = a.connecting.take() {
             task.abort()
         }
         a.gemini_error = false;
-        return Ok(Json(json!({"disconnected":true})));
-    }
-    let mut process = Session::start(json!({"action":action}))
+        if action != "models" {
+            a.gemini = false
+        }
+        if matches!(action, "switch" | "add" | "disconnect") {
+            return Ok(Json(json!({"profiles":a.profiles,"disconnected":true})));
+        }
+        (a.profiles.current.clone(), a.epoch)
+    };
+    let mut process = Session::start(json!({"action":action,"account":id}))
         .await
         .map_err(error)?;
     let first = timeout(Duration::from_secs(30), process.read())
         .await
         .map_err(error)?
         .map_err(error)?;
+    let mut a = app.accounts.lock().map_err(error)?;
+    if a.epoch != epoch {
+        return Err(error("Superseded account operation"));
+    }
+    if action == "logout" && first["done"] == true {
+        return Ok(Json(first));
+    }
     if action == "models" && first["models"].is_array() {
-        app.accounts.lock().map_err(error)?.gemini = true;
+        a.gemini = true;
         return Ok(Json(first));
     }
     if !first["url"].is_string() {
-        return Err(error("Unable to open Google sign-in"));
+        return Err(error(
+            "Unable to open Google sign-in. Try Use saved sign-in.",
+        ));
     }
-    let mut a = app.accounts.lock().map_err(error)?;
-    if let Some(task) = a.connecting.take() {
-        task.abort()
-    }
-    a.gemini_error = false;
     let weak = std::sync::Arc::downgrade(&app.accounts);
     a.connecting = Some(tokio::spawn(async move {
         let result = process.read().await;
         if let Some(shared) = weak.upgrade() {
             if let Ok(mut accounts) = shared.lock() {
+                if accounts.epoch != epoch {
+                    return;
+                }
                 accounts.gemini = result.is_ok_and(|v| v["done"] == true);
                 accounts.gemini_error = !accounts.gemini;
                 accounts.connecting = None;
@@ -91,4 +191,22 @@ pub async fn configure(app: App, action: &str) -> Result<Json<Value>, ApiError> 
         }
     }));
     Ok(Json(first))
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn profiles_are_distinct() {
+        let mut p = Profiles {
+            current: "default".into(),
+            names: BTreeMap::from([("default".into(), "Personal".into())]),
+        };
+        p.change("add", None, Some("Work")).unwrap();
+        let work = p.current.clone();
+        assert_eq!(work.len(), 32);
+        assert!(p.change("switch", Some("../x"), None).is_err());
+        assert!(p.change("add", None, Some("personal")).is_err());
+        p.change("switch", Some("default"), None).unwrap();
+        assert_eq!(p.names[&work], "Work");
+    }
 }

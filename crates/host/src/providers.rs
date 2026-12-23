@@ -12,6 +12,8 @@ const LOCAL: &str = "http://127.0.0.1:11434";
 #[derive(Default)]
 pub struct Accounts {
     pub gemini: bool,
+    pub profiles: super::gemini::Profiles,
+    pub epoch: u64,
     pub connecting: Option<tokio::task::JoinHandle<()>>,
     pub gemini_error: bool,
     google: Option<String>,
@@ -25,12 +27,15 @@ pub struct Command {
     action: String,
     provider: String,
     key: Option<String>,
+    account: Option<String>,
+    label: Option<String>,
 }
 #[derive(Clone)]
 pub struct Route {
     provider: String,
     model: String,
     token: String,
+    pub account: String,
 }
 fn client() -> Result<reqwest::Client, String> {
     reqwest::Client::builder()
@@ -75,6 +80,7 @@ impl Accounts {
         }
         Ok(Route {
             provider: provider.into(),
+            account: self.profiles.current.clone(),
             model: model.into(),
             token: self
                 .token(provider)
@@ -88,15 +94,21 @@ pub async fn configure(
     Json(c): Json<Command>,
 ) -> Result<Json<Value>, ApiError> {
     let name = c.provider.as_str();
-    if name == "antigravity" && matches!(c.action.as_str(), "login" | "disconnect" | "models") {
-        return super::gemini::configure(app, &c.action).await;
+    if name == "antigravity"
+        && matches!(
+            c.action.as_str(),
+            "login" | "disconnect" | "models" | "add" | "switch" | "logout" | "rename"
+        )
+    {
+        return super::gemini::configure(app, &c.action, c.account.as_deref(), c.label.as_deref())
+            .await;
     }
     let token = {
         let mut a = app.accounts.lock().map_err(error)?;
         match c.action.as_str() {
             "status" => {
                 return Ok(Json(
-                    json!({"providers":catalogue::catalogue(),"google":a.google.is_some(),"openai":a.token("openai").is_some(),"antigravity":a.gemini,"waiting":if name=="antigravity"{a.connecting.is_some()}else{a.signing.is_some()},"error":if name=="antigravity"{a.gemini_error.then_some("Google sign-in did not finish.")}else{a.failure.as_deref()}}),
+                    json!({"profiles":a.profiles,"providers":catalogue::catalogue(),"google":a.google.is_some(),"openai":a.token("openai").is_some(),"antigravity":a.gemini,"waiting":if name=="antigravity"{a.connecting.is_some()}else{a.signing.is_some()},"error":if name=="antigravity"{a.gemini_error.then_some("Google sign-in did not finish.")}else{a.failure.as_deref()}}),
                 ))
             }
             "disconnect" => {
@@ -224,7 +236,7 @@ impl Provider for Route {
         }
         if self.provider == "antigravity" {
             let mut p = super::gemini::Session::start(
-                json!({"action":"prompt","model":self.model,"messages":request["messages"]}),
+                json!({"action":"prompt","account":self.account,"model":self.model,"messages":request["messages"]}),
             )
             .await?;
             loop {

@@ -46,3 +46,206 @@ async fn generic_parts_and_existing_objects() {
     assert_eq!(s.objects.len(), 7);
     assert!(s.objects.contains_key("top"));
 }
+
+#[tokio::test]
+async fn shows_first_solid_while_provider_is_still_streaming() {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    struct Stream<'a>(&'a AtomicUsize);
+    impl Provider for Stream<'_> {
+        async fn stream(
+            &self,
+            _: Value,
+            mut emit: impl FnMut(&str) -> Result<(), String> + Send,
+        ) -> Result<(), String> {
+            emit(r#"["box base 20 20 "#)?;
+            assert_eq!(self.0.load(Ordering::SeqCst), 0);
+            emit(r#"10 0 0 5 wood","#)?;
+            assert_eq!(self.0.load(Ordering::SeqCst), 1);
+            emit(r#""ellipsoid ball 10 10 10 0 0 15 glass"]"#)?;
+            assert_eq!(self.0.load(Ordering::SeqCst), 2);
+            Ok(())
+        }
+    }
+    let count = AtomicUsize::new(0);
+    let mut editor = interactive(
+        &Stream(&count),
+        Editor::new(),
+        "design a sculpture",
+        23,
+        |_, t| {
+            count.store(t.preview().snapshot().scene.objects.len(), Ordering::SeqCst);
+            Ok(())
+        },
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    assert!(editor.snapshot().scene.objects["ball"].rgba[3] < 1.);
+    editor.undo().unwrap();
+    assert!(editor.snapshot().scene.objects.is_empty());
+}
+#[tokio::test]
+async fn incomplete_tail_never_commits() {
+    let e = Editor::new();
+    let mut seen = 0;
+    assert!(interactive(
+        &Draft(r#"["box stem 10 10 40 0 0 20","box"#),
+        e.clone(),
+        "create a lantern",
+        23,
+        |_, _| {
+            seen += 1;
+            Ok(())
+        }
+    )
+    .await
+    .is_err());
+    assert_eq!(seen, 1);
+    assert!(e.snapshot().scene.objects.is_empty());
+}
+#[tokio::test]
+async fn room_and_material_edits() {
+    let mut frames = 0;
+    let mut e=interactive(&Draft(""),Editor::new(),"create a 5 x 6 room with windows on two sides and a sofa in the corner and a flower vase and glass table near the window",23,|_,t|{frames+=1;assert_eq!(t.count(),frames);Ok(())}).await.unwrap().unwrap();
+    let scene = e.snapshot().scene;
+    assert_eq!(
+        scene.objects["floor"].geometry.size_mm,
+        [5000., 6000., 100.]
+    );
+    assert_eq!(scene.objects["table_top"].material, "glass");
+    assert_eq!(scene.objects["window_north"].material, "glass");
+    assert_eq!(scene.objects["window_east"].material, "glass");
+    assert!(scene.objects["sofa_seat"].transform[0] < 0.);
+    assert_eq!(scene.objects["vase"].prerequisites, ["table_top"]);
+    let old = scene.objects["sofa_seat"].mesh_hash.clone();
+    let mut next = interactive(
+        &Draft(""),
+        e.clone(),
+        "make sofa_seat red leather",
+        23,
+        |_, _| Ok(()),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    assert_eq!(next.snapshot().scene.objects["sofa_seat"].mesh_hash, old);
+    assert_eq!(
+        next.snapshot().scene.objects["sofa_seat"].material,
+        "leather"
+    );
+    next.undo().unwrap();
+    assert_eq!(
+        next.snapshot().scene.objects["sofa_seat"].material,
+        "fabric"
+    );
+    e.undo().unwrap();
+    assert!(e.snapshot().scene.objects.is_empty());
+}
+#[tokio::test]
+async fn place_on_named_surface() {
+    let e = interactive(
+        &Draft(r#"["table 1600 900 740"]"#),
+        Editor::new(),
+        "build a glass table",
+        23,
+        |_, _| Ok(()),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    assert!(e.snapshot().scene.objects["table_top"].rgba[3] < 1.);
+    let e = interactive(
+        &Draft(r#"["box lamp 100 80 200 0 0 100 metal"]"#),
+        e,
+        "add a lamp on the table top",
+        23,
+        |_, _| Ok(()),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    assert_eq!(e.snapshot().scene.objects["lamp"].transform, [0., 0., 840.]);
+    let e = interactive(
+        &Draft(""),
+        e,
+        "make table_top 1.4 m long",
+        23,
+        |_, _| Ok(()),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    assert_eq!(
+        e.snapshot().scene.objects["table_top"].geometry.size_mm[0],
+        1400.
+    );
+}
+#[test]
+fn early_intent_is_a_real_editable_solid() {
+    let e = Editor::new();
+    let intent = quick_preview(&e, "create a box called base 200 by 120 by 20 mm").unwrap();
+    assert_eq!(
+        intent.snapshot().scene.objects["base"].geometry.size_mm,
+        [200., 120., 20.]
+    );
+    assert!(e.snapshot().scene.objects.is_empty());
+    assert!(quick_preview(&e, "move a box").is_none());
+}
+#[tokio::test]
+async fn isolated_groups_and_sequential_furnishing() {
+    let room = interactive(
+        &Draft(""),
+        Editor::new(),
+        "create a 5x6 room with two windows",
+        1,
+        |_, _| Ok(()),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    let table = interactive(
+        &Draft(""),
+        room,
+        "add a glass table near the window",
+        1,
+        |_, _| Ok(()),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    let mut e = interactive(
+        &Draft(""),
+        table,
+        "place a flower vase on the table",
+        1,
+        |_, _| Ok(()),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    let before = e.snapshot().scene;
+    assert!(!before.objects.contains_key("table_top_2"));
+    assert_eq!(before.objects["vase"].transform, [0., 2520., 857.5]);
+    let pos = before.objects["table_top"].transform;
+    e.patch(LayerPatch {
+        target: "table_top".into(),
+        base_rev: before.revision,
+        position: Some([120., pos[1], pos[2]]),
+        size: None,
+        material: None,
+        color: None,
+        group: Some(true),
+    })
+    .unwrap();
+    let after = e.snapshot().scene;
+    for id in ["leg_1", "leg_2", "leg_3", "leg_4", "table_top"] {
+        assert_eq!(
+            after.objects[id].transform[0],
+            before.objects[id].transform[0] + 120.
+        );
+    }
+    assert_eq!(
+        after.objects["floor"].transform,
+        before.objects["floor"].transform
+    );
+}

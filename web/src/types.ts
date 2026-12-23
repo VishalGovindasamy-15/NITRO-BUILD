@@ -1,3 +1,3 @@
-export interface Layer { id: string; purpose: string; prerequisites: string[]; owner: string; locked: boolean; geometry: {size_mm: number[]; recipe: string; unit: string}; transform: number[]; rgba: number[]; mesh_hash: string; validation: string[] }
+export interface Layer { material:string; spatial_binding?:string; parent?:string; owned_properties:string[]; id: string; purpose: string; prerequisites: string[]; owner: string; locked: boolean; geometry: {size_mm: number[]; recipe: string; unit: string}; transform: number[]; rgba: number[]; mesh_hash: string; validation: string[] }
 export interface Snapshot { scene: {revision: number; project: string; objects: Record<string,Layer>}; meshes: Record<string,{positions:number[][];indices:number[]}>; can_undo: boolean }
 declare global { interface Window { nitroTrace: { frames: number[]; edits: number[]; revision: number; pending?: number; geometryCount: number; camera: number[]; target: number[] } } }

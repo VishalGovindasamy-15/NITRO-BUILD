@@ -33,7 +33,7 @@ The host keeps API keys and ChatGPT credentials in process memory. A nonsecret i
 
 ## Voice and corrections
 
-Click the mic and pause to review an English transcript before Build. Choose Continuous before starting the mic to see provisional changes as you speak. Say “stop” to stop capture and let the last requested draft finish. Cancel discards the draft. Accept closes capture and commits the displayed result. Undo reverses the last accepted group. Verify units and geometry before accepting. The workflow remains experimental, especially for coordinates, names and decimal corrections.
+Click the mic and pause to review an English transcript before Build. Choose Continuous before starting the mic to see provisional changes as you speak. Say “stop” or click Stop during a draft to freeze the visible layers for review. Cancel discards the draft. Accept closes capture and commits the displayed result. Undo reverses the last accepted group. Verify units and geometry before accepting. The workflow remains experimental, especially for coordinates, names and decimal corrections.
 
 ## Source reuse
 
@@ -65,3 +65,17 @@ The local Linux test machine already has a verified Edge Dev download and separa
 ```sh
 .cache/edge-dev/opt/microsoft/msedge-dev/msedge --user-data-dir="$PWD/.build/edge-profile" --no-first-run --disable-sync --new-window http://127.0.0.1:3212
 ```
+
+## Live layers and scene navigation
+
+Continuous mode can show an approximate shape from partial speech. Check the revised draft after the sentence ends. Generated parts appear as complete records arrive. Rapid batches, including local room recipes, are paced for visibility. A preview does not establish the final dimensions.
+
+Try “Create a 5 x 6 room with windows on two sides, a medium sofa in the corner and a glass table with a flower vase near the window.” The room recipe assumes metres. Supported relative placements and finishes are rule-based. Inspect the result for unsupported relationships.
+
+Select a layer in the scene list. Properties shows its purpose, geometry, material, dimensions and related layers. Apply dimensions, finish or placement separately. Coordinates describe the centre in millimetres. Check the group option before moving an assembly. Try “make the selected layer red leather”.
+
+Use Bottom to look up, Focus to frame a selection and Inside to enter the room. Drag to look around and use WASD and Q/E to move. Cutaway hides obstructing walls. Fit restores an overview.
+
+## Google profiles
+
+In Gemini plan, label a separate profile for each Google account. Sign in with Google for each new profile and confirm the chosen identity in the browser. Labels are local aliases. Switch profiles and reconnect using the selected saved sign-in. Only one profile is active at a time. Disconnect retains the saved sign-in. Log out locally clears the selected NITRO sign-in and leaves other profiles and the browser session intact. Keep .build private.

@@ -27,6 +27,8 @@ pub struct Layer {
     pub id: String,
     pub parent: Option<String>,
     pub purpose: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub material: String,
     pub owner: String,
     pub owned_properties: BTreeSet<String>,
     pub prerequisites: Vec<String>,
@@ -256,8 +258,9 @@ impl Scene {
                     if extent < 0. {
                         return Err("support does not fit".into());
                     }
+                    let center = next.objects[&rule.driver].transform[rule.axis];
                     let dependent = next.objects.get_mut(&id).ok_or("orphan dependent")?;
-                    let position = f64::from(rule.side) * extent;
+                    let position = center + f64::from(rule.side) * extent;
                     if dependent.transform[rule.axis] != position {
                         if dependent.locked {
                             return Err(format!("locked dependent: {id}"));
@@ -313,6 +316,7 @@ impl Scene {
             scene.objects.insert(
                 id.clone(),
                 Layer {
+                    material: String::new(),
                     id: id.clone(),
                     parent: None,
                     purpose: if i == 0 {

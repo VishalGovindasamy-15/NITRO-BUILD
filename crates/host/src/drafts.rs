@@ -2,13 +2,44 @@ use nitro_host::Editor;
 #[derive(Default)]
 pub struct Drafts {
     latest: u64,
+    frames: Vec<(u64, nitro_domain::Scene)>,
     pending: Option<(u64, Editor)>,
 }
 impl Drafts {
     pub fn begin(&mut self) -> u64 {
         self.latest += 1;
         self.pending = None;
+        self.frames.clear();
         self.latest
+    }
+    pub fn frame(
+        &mut self,
+        job: u64,
+        base: u64,
+        scene: &nitro_domain::Scene,
+    ) -> Result<usize, String> {
+        if !self.current(job) || self.frames.len() >= 50 {
+            return Err("Superseded or oversized draft".into());
+        }
+        self.frames.push((base, scene.clone()));
+        Ok(self.frames.len())
+    }
+    pub fn freeze(&mut self, job: u64, frame: usize, editor: &Editor) -> Result<u64, String> {
+        if !self.current(job) {
+            return Err("Superseded draft".into());
+        }
+        let (base, scene) = self
+            .frames
+            .get(frame.checked_sub(1).ok_or("No frame")?)
+            .ok_or("Unknown frame")?
+            .clone();
+        if editor.snapshot().scene.revision != base {
+            return Err("Scene changed".into());
+        }
+        let next = editor.freeze_preview(scene)?;
+        let id = self.begin();
+        self.publish(id, base, next);
+        Ok(id)
     }
     pub fn current(&self, id: u64) -> bool {
         self.latest == id
@@ -52,6 +83,24 @@ mod tests {
         })
         .unwrap();
         next
+    }
+    #[test]
+    fn freeze_keeps_only_the_displayed_frame() {
+        let mut e = Editor::new();
+        e.create_table().unwrap();
+        let mut d = Drafts::default();
+        let job = d.begin();
+        d.frame(job, 1, &resize(&e, 1400.).snapshot().scene)
+            .unwrap();
+        d.frame(job, 1, &resize(&e, 1700.).snapshot().scene)
+            .unwrap();
+        let frozen = d.freeze(job, 1, &e).unwrap();
+        assert!(!d.publish(job, 1, resize(&e, 1700.)));
+        assert_eq!(e.snapshot().scene.objects["top"].geometry.size_mm[0], 1600.);
+        d.accept(frozen, &mut e).unwrap();
+        assert_eq!(e.snapshot().scene.objects["top"].geometry.size_mm[0], 1400.);
+        e.undo().unwrap();
+        assert_eq!(e.snapshot().scene.objects["top"].geometry.size_mm[0], 1600.);
     }
     #[test]
     fn reordered_corrections() {

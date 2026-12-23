@@ -61,6 +61,12 @@ async fn table(State(app): State<App>) -> Result<Json<Snapshot>, ApiError> {
 async fn undo(State(app): State<App>) -> Result<Json<Snapshot>, ApiError> {
     mutate(app, Editor::undo).await
 }
+async fn patch_layer(
+    State(app): State<App>,
+    Json(patch): Json<nitro_host::model::LayerPatch>,
+) -> Result<Json<Snapshot>, ApiError> {
+    mutate(app, move |e| e.patch(patch)).await
+}
 async fn edit(
     State(app): State<App>,
     Json(record): Json<Record>,
@@ -84,6 +90,7 @@ struct Prompt {
     request: String,
     base_rev: u64,
     provider: Option<String>,
+    account: Option<String>,
     model: Option<String>,
     #[serde(default)]
     consent: bool,
@@ -107,12 +114,26 @@ async fn model_turn(
         input.model.as_deref().unwrap_or("qwen2.5-coder:7b"),
         input.consent,
     )?;
+    if input.provider.as_deref() == Some("antigravity")
+        && input.account.as_deref().unwrap_or("default") != route.account
+    {
+        return Err(error("Gemini profile changed. Select the model again."));
+    }
     let job = app.drafts.lock().map_err(error)?.begin();
-    let (tx, rx) = tokio::sync::mpsc::channel::<String>(18);
+    let (tx, rx) = tokio::sync::mpsc::channel::<String>(50);
     tokio::task::spawn_blocking(move || {
         let _permit = permit;
         tokio::runtime::Handle::current().block_on(async{
  let mut previous=0;
+ let mut known=std::collections::BTreeSet::new();
+ if input.draft{
+    if let Some(early)=nitro_host::model::quick_preview(&editor,&input.request){
+        let snap=early.snapshot();
+        let Ok(mut d)=app.drafts.lock() else{return};
+        let Ok(frame)=d.frame(job,input.base_rev,&snap.scene) else{return};
+        if tx.try_send(format!("{}\n",json!({"job":job,"frame":frame,"layer":"Provisional shape","provisional":true,"preview":snap}))).is_err(){return}
+    }
+ }
  let result=tokio::select!{
  biased;
  _=tx.closed()=>return,
@@ -120,7 +141,11 @@ async fn model_turn(
  if !app.drafts.lock().map_err(|_|"Draft lock")?.current(job){return Err("Superseded".into())}
  if turn.count()>previous{
  previous=turn.count();
- tx.try_send(format!("{}\n",json!({"job":job,"preview":turn.preview().snapshot()}))).map_err(|_|"cancelled")?;
+ let mut snap=turn.preview().snapshot();
+ let frame=if input.draft{app.drafts.lock().map_err(|_|"Draft lock")?.frame(job,input.base_rev,&snap.scene)?}else{previous};
+ let layer=turn.last_layer();
+ snap.meshes.retain(|hash,_|known.insert(hash.clone()));
+ tx.try_send(format!("{}\n",json!({"job":job,"frame":frame,"layer":layer,"preview":snap}))).map_err(|_|"cancelled")?;
  }
  Ok(())
  })=>r
@@ -160,6 +185,14 @@ async fn model_turn(
         Body::from_stream(stream),
     )
         .into_response())
+}
+async fn freeze(
+    State(app): State<App>,
+    Json((job, frame)): Json<(u64, usize)>,
+) -> Result<Json<u64>, ApiError> {
+    let mut d = app.drafts.lock().map_err(error)?;
+    let e = app.editor.lock().map_err(error)?;
+    Ok(Json(d.freeze(job, frame, &e).map_err(error)?))
 }
 async fn resolve(State(app): State<App>, Json(id): Json<u64>) -> Result<Json<Snapshot>, ApiError> {
     let mut pending = app.drafts.lock().map_err(error)?;
@@ -213,9 +246,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/api/scene", get(scene))
         .route("/api/table", post(table))
         .route("/api/model", post(model_turn))
+        .route("/api/freeze", post(freeze))
         .route("/api/resolve", post(resolve))
         .route("/api/providers", post(providers::configure))
         .route("/api/audio/{id}/{n}", post(speech::audio))
+        .route("/api/layer", post(patch_layer))
         .route("/api/edit", post(edit))
         .route("/api/undo", post(undo))
         .route("/api/script", post(script))

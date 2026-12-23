@@ -62,3 +62,21 @@ test('Google preset must be listed, keys clear on error, narrow screens fit',asy
   await dialog.getByRole('button',{name:'Disconnect',exact:true}).click();
   await expect(key).toHaveValue('');
 });
+test('profile switch clears selection and local logout needs confirmation',async({page})=>{
+  const calls:string[]=[];
+  const profiles={current:'default',names:{default:'Personal',abc:'Studio'}};
+  await page.route('**/api/providers',async route=>{
+    const r=route.request().postDataJSON();
+    calls.push(r.action);
+    if(r.action==='switch')profiles.current=r.account;
+    return route.fulfill({json:{providers:[{id:'antigravity',name:'Gemini plan'}],profiles,antigravity:false}});
+  });
+  await page.goto('/');
+  await page.getByLabel('Manage providers').click();
+  await page.getByLabel('Google profile').selectOption('abc');
+  await expect(page.getByLabel('Google profile')).toHaveValue('abc');
+  await page.getByRole('button',{name:'Log out locally'}).click();
+  expect(calls).not.toContain('logout');
+  await page.getByRole('button',{name:'Confirm logout'}).click();
+  await expect.poll(()=>calls.includes('logout')).toBeTruthy();
+});

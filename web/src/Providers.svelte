@@ -1,20 +1,35 @@
 <script lang="ts">
   import {endpointReady,endpointIdentity,ENDPOINT_PRESETS} from './openbot';
-  type Route={provider:string,model:string,consent:boolean};
+  type Route={provider:string,model:string,consent:boolean,account?:string};
   let {route=$bindable(),disabled}:{route:Route,disabled:boolean}=$props();
   const local={provider:'ollama',model:'qwen2.5-coder:7b',consent:false};
   const endpoints:Record<string,string>={antigravity:'https://accounts.google.com',google:ENDPOINT_PRESETS.google.baseUrl,ollama:'http://127.0.0.1:11434',openai:'https://api.openai.com/v1'};
   let dialog:HTMLDialogElement;
+  let profiles=$state<{current:string;names:Record<string,string>}>({current:'default',names:{default:'Personal'}});
+  let label=$state(''),confirmLogout=$state(false);
+  async function manage(action:string,id=profiles.current){
+    busy=true;error='';
+    try{
+      const result=await api(action,id);
+      if(result.profiles)profiles=result.profiles;
+      if(action!=='rename'){
+        if(route.provider==='antigravity')route={...local};
+        connected.antigravity=false;
+        choose('antigravity');
+      }
+      label='';confirmLogout=false;
+    }catch(e){error=String(e)}finally{busy=false}
+  }
   let providers=$state<{id:string,name:string,summary:string}[]>([]);
   let provider=$state('antigravity'),key=$state(''),model=$state(''),error=$state('');
   let models=$state<string[]>([]),consent=$state(false),busy=$state(false);
   let connected=$state<Record<string,boolean>>({});
   let ready=$derived(endpointReady(endpointIdentity(endpoints[provider]),model,provider!=='ollama','',!!connected[provider]));
   function choose(id:string){
-    provider=id;models=[];model='';error='';key='';consent=false;
+    provider=id;confirmLogout=false;label='';models=[];model='';error='';key='';consent=false;
   }
-  async function api(action:string){
-    const res=await fetch('/api/providers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,provider,key:provider==='google'&&key.trim()&&action==='models'?key.trim():undefined})});
+  async function api(action:string,account=profiles.current){
+    const res=await fetch('/api/providers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,provider,...(provider==='antigravity'?{account,label}:{}),key:provider==='google'&&key.trim()&&action==='models'?key.trim():undefined})});
     const data=await res.json();
     if(!res.ok)throw new Error(data.error);
     return data;
@@ -33,6 +48,7 @@
       if(action==='status'){
         for(;;){
           const s=await api('status');
+          if(s.profiles)profiles=s.profiles;
           providers=s.providers;connected={antigravity:s.antigravity,google:s.google,openai:s.openai};
           if(!popup||!s.waiting||!dialog.open){if(popup&&s.error)error=s.error;break;}
           await new Promise(resolve=>setTimeout(resolve,1200));
@@ -60,6 +76,27 @@
     <button class={{chosen:provider===p.id}} disabled={busy} onclick={()=>choose(p.id)}>{p.name}</button>
   {/each}
   <p>{providers.find(p=>p.id===provider)?.summary??'Loading providers…'}</p>
+  {#if provider==='antigravity'}
+    <div class="profiles">
+      <label>Google profile
+        <select aria-label="Google profile" value={profiles.current} disabled={busy} onchange={e=>manage('switch',e.currentTarget.value)}>
+          {#each Object.entries(profiles.names) as [id,name]}<option value={id}>{name}</option>{/each}
+        </select>
+      </label>
+      <div class="accounts">
+        <input type="text" placeholder="Profile name" aria-label="Profile name" maxlength="80" bind:value={label}/>
+        <button disabled={busy||!label.trim()} onclick={()=>manage('add')}>Add</button>
+        <button disabled={busy||!label.trim()} onclick={()=>manage('rename')}>Rename</button>
+      </div>
+      {#if confirmLogout}
+        <p>Clear the saved NITRO sign-in for {profiles.names[profiles.current]} on this device? Your other profiles and Google browser session stay signed in.</p>
+        <button disabled={busy} onclick={()=>manage('logout')}>Confirm logout</button>
+        <button onclick={()=>confirmLogout=false}>Keep account</button>
+      {:else}
+        <button disabled={busy} onclick={()=>confirmLogout=true}>Log out locally</button>
+      {/if}
+    </div>
+  {/if}
   {#if provider==='google'}
     <p>Gemini subscriptions do not supply API access here. <a href={ENDPOINT_PRESETS.google.keyUrl} rel="noreferrer" target="_blank">{ENDPOINT_PRESETS.google.keyLink}</a></p>
     {#if !connected.google}<input aria-label="Gemini API key" placeholder="Gemini API key" type="password" autocomplete="off" bind:value={key}/>{/if}
@@ -84,9 +121,14 @@
   {/if}
   {#if busy}<p>Connecting…</p>{/if}
   {#if error}<p role="alert">{error}</p>{/if}
-  <button class="primary" disabled={!ready||busy||(provider!=='ollama'&&!consent)} onclick={()=>{route={provider,model,consent};dialog.close()}}>Use model</button>
+  <button class="primary" disabled={!ready||busy||(provider!=='ollama'&&!consent)} onclick={()=>{route={provider,model,consent,...(provider==='antigravity'?{account:profiles.current}:{})};dialog.close()}}>Use model</button>
 </dialog>
 <style>
+.profiles{padding:12px;border:1px solid #3c4653;border-radius:10px;margin-bottom:12px}
+.accounts{display:flex;gap:5px;margin-bottom:8px}
+.accounts input{width:100%;min-width:0;background:#141922;border:1px solid #445063;border-radius:8px;color:white;padding:8px}
+dialog{overflow-y:auto;max-height:90dvh}
+
 .picker{pointer-events:auto;max-width:42vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 dialog{pointer-events:auto;margin:auto;background:#1c222d;color:#edf1f9;border:1px solid #454f60;width:min(450px,94vw);padding:22px;border-radius:16px;font-size:14px;line-height:1.5}
 dialog::backdrop{background:#080c14ac}

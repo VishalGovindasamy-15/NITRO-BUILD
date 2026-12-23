@@ -1,8 +1,11 @@
-//! Local constrained chat. Partial geometry stays private until a clean terminal record.
+#[path = "edits.rs"]
+mod edits;
+pub use edits::LayerPatch;
+// Local constrained chat. Partial geometry stays private until a clean terminal record.
 #[path = "design.rs"]
 mod design;
 use super::{Editor, Operation, Record};
-pub use design::interactive;
+pub use design::{interactive, quick_preview};
 use http_body_util::{BodyExt, Full};
 use hyper::{body::Bytes, Request};
 use hyper_util::rt::TokioIo;
@@ -79,10 +82,22 @@ impl Turn {
             self.steps.len()
         }
     }
+    pub fn last_layer(&self) -> Option<&str> {
+        self.steps
+            .last()
+            .map(|s| s.split_whitespace().nth(1).unwrap_or(s))
+    }
     pub fn preview(&self) -> &Editor {
         &self.staged
     }
     pub fn feed(&mut self, fragment: &str) -> Result<(), String> {
+        self.feed_each(fragment, |_| Ok(()))
+    }
+    fn feed_each(
+        &mut self,
+        fragment: &str,
+        mut emit: impl FnMut(&Turn) -> Result<(), String>,
+    ) -> Result<(), String> {
         self.buffer.push_str(fragment);
         if self.buffer.len() > 8192 {
             return Err("reply limit".into());
@@ -114,6 +129,7 @@ impl Turn {
                     self.staged.apply(record(&self.staged, op))?;
                 }
                 self.steps.push(step);
+                emit(self)?;
             }
             i += 1;
             rest = rest[stream.byte_offset()..].trim_start();
@@ -368,10 +384,7 @@ pub async fn run(
     let mut turn = Turn::new(editor, prompt);
     tokio::time::timeout(
         Duration::from_secs(60),
-        provider.stream(request, |s| {
-            turn.feed(s)?;
-            preview(s, &turn)
-        }),
+        provider.stream(request, |s| turn.feed_each(s, |state| preview(s, state))),
     )
     .await
     .map_err(|_| "timeout")??;
