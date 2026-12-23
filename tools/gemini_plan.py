@@ -40,15 +40,27 @@ def approved_url(url):
 def output(**data):
     print(json.dumps(data),flush=True)
 
+def continue_login(url):
+    # The CLI first opens its own onboarding page. A click there launches Google separately.
+    if not approved_url(url) or urlsplit(url).scheme!='https':
+        return
+    edge=ROOT/'.cache/edge-dev/opt/microsoft/msedge-dev/msedge'
+    cmd=[str(edge),'--user-data-dir='+str(ROOT/'.build/edge-profile')] if edge.is_file() else ['/usr/bin/xdg-open']
+    subprocess.Popen([*cmd,url],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,start_new_session=True)
+
 def watch():
     path=ACCOUNT/'link'
-    for _ in range(1200):
+    first=True
+    for _ in range(6000):
         if path.exists():
             link=path.read_text().strip()
             if approved_url(link):
                 path.unlink()
-                output(url=link)
-                return
+                if first:
+                    output(url=link)
+                    first=False
+                else:
+                    continue_login(link)
         time.sleep(.1)
 
 def run(req):
@@ -122,9 +134,10 @@ def run(req):
         p.wait()
 
 if __name__=='__main__':
-    signal.alarm(180)
     try:
-        run(json.loads(sys.stdin.readline()))
+        req=json.loads(sys.stdin.readline())
+        signal.alarm(600 if req['action']=='login' else 180)
+        run(req)
     except Exception:
         output(error='Gemini plan unavailable. Check the isolated Google sign-in and installed CLI.')
         sys.exit(1)
