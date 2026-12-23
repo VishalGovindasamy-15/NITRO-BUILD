@@ -90,3 +90,13 @@ Start the new build on another port with `NITRO_PORT=3213 target/release/nitro-h
 - Use Export GLB for the detailed scene in metres with millimetre layer metadata. Artifact exports a single HTML viewer for offline inspection, selection, orbit, zoom and exploded view. The viewer does not save edits. Both exports include all layers, including those hidden by Cutaway. They omit editor history and credentials.
 - Rebuild with `npm --prefix web run build` to generate the offline template. To package a previously exported scene use `node web/artifact/package.mjs input.glb output.html`. The viewer uses the bundled Three.js GLTFLoader, OrbitControls and RoomEnvironment. The editor uses TransformControls, RoundedBoxGeometry, ExtrudeGeometry and GLTFExporter under the Three.js MIT license.
 - Provider assemblies can specify up to 32 parts using the supported shapes. Detailed display geometry and GLB meshes use the layer detail field. The Rust geometry kernel continues to use primitive proxies for these shapes. Mesh detail does not certify fit or collision clearance. Verify unusual dimensions and placements manually.
+
+## Global modeling guidance
+
+The shared modeling skill lives in [skills/nitro-modeling/SKILL.md](../skills/nitro-modeling/SKILL.md). Use `$nitro-modeling` in a Codex session that has discovered the skill. It covers natural-language interpretation, geometry selection, surface continuity, scene edits and export inspection across domains.
+
+The Rust host embeds the skill at compile time. Rebuild and restart the host after editing it. Keep the section headings used by `guidance` intact. Strict record and sizing requests receive the scene decisions with their existing output schema. Open-ended assemblies also receive shape planning and validation guidance. The longer editor checklist is for the skill user. Existing procedural commands run locally and need no provider prompt.
+
+For open-ended assemblies the selected model receives up to 32 existing part summaries, prioritizing named parts and the resolved placement reference. Each summary includes ID, owner, primitive, size, centre and material. Choosing a cloud route sends those fields to the provider. Requests that reuse a support assembly's part IDs can be rejected before commit. Different IDs can still describe the same physical object. Inspect the draft before accepting it.
+
+The skill guides geometry choices within the active tool's capabilities. It cannot create unsupported operations, guarantee model accuracy or establish engineering tolerances.

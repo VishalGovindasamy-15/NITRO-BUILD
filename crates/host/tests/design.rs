@@ -302,3 +302,63 @@ async fn artifact_edits() {
     );
     assert_eq!(scene.objects["smoke"].prerequisites, ["chimney"]);
 }
+
+struct SceneAware;
+impl Provider for SceneAware {
+    async fn stream(
+        &self,
+        request: Value,
+        mut emit: impl FnMut(&str) -> Result<(), String> + Send,
+    ) -> Result<(), String> {
+        let system = request["messages"][0]["content"].as_str().unwrap();
+        assert!(system.contains("Never regenerate a support"));
+        assert!(system.contains("curvature"));
+        let user: Value =
+            serde_json::from_str(request["messages"][1]["content"].as_str().unwrap()).unwrap();
+        assert_eq!(user["support"], "platform");
+        assert_eq!(
+            user["existing_id_owner_shape_size_center_material"][0][0],
+            "platform"
+        );
+        assert_eq!(
+            user["existing_id_owner_shape_size_center_material"][0][5],
+            "metal"
+        );
+        emit(r#"["rounded housing 80 60 50 0 0 25 plastic","torus seal 40 40 6 0 0 53 metal"]"#)
+    }
+}
+#[tokio::test]
+async fn global_skill_preserves_scene_across_domains() {
+    let base = interactive(
+        &Draft(r#"["box platform 200 200 30 0 0 15 metal"]"#),
+        Editor::new(),
+        "build a platform",
+        23,
+        |_, _| Ok(()),
+    )
+    .await
+    .unwrap()
+    .unwrap();
+    let before = base.snapshot().scene;
+    let request = "add a sensor on the platform";
+    assert!(quick_preview(&base, request).is_none());
+    let mut result = interactive(&SceneAware, base.clone(), request, 23, |_, _| Ok(()))
+        .await
+        .unwrap()
+        .unwrap();
+    let after = result.snapshot().scene;
+    assert_eq!(after.objects.len(), 3);
+    assert_eq!(after.objects["housing"].transform, [0., 0., 55.]);
+    assert_eq!(after.objects["housing"].prerequisites, ["platform"]);
+    assert_eq!(after.objects["seal"].transform[2], 83.);
+    assert_eq!(
+        serde_json::to_value(&after.objects["platform"]).unwrap(),
+        serde_json::to_value(&before.objects["platform"]).unwrap()
+    );
+    result.undo().unwrap();
+    assert_eq!(result.snapshot().scene.objects.len(), 1);
+    let wrong = Draft(r#"["box platform 200 200 30 0 0 15 metal"]"#);
+    assert!(interactive(&wrong, base, request, 23, |_, _| Ok(()))
+        .await
+        .is_err());
+}

@@ -191,7 +191,19 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
         } else {
             desc
         };
-        let top_surface = surface(desc).map_or("Wood", |s| s.0);
+        let top_surface = surface(desc)
+            .or_else(|| {
+                prompt.split_once(" with ").and_then(|(_, suffix)| {
+                    let mut words = suffix.split_whitespace();
+                    let finish = surface(words.next()?);
+                    if words.next().is_none() {
+                        finish
+                    } else {
+                        None
+                    }
+                })
+            })
+            .map_or("Wood", |s| s.0);
         let explicit = prompt
             .split_once(" with ")
             .and_then(|(_, rest)| rest.split_once("leg"))
@@ -466,13 +478,38 @@ pub async fn interactive(
         ""
     };
     let instructions = if kind.is_empty() {
-        "Design the requested object as an coherent assembly of 1-32 parts. Use enough separate components to show meaningful mechanical and structural detail, aligned joints and correct contact points. Infer practical real-world dimensions and short unique names for any unspecified values. Honor explicit measurements and last corrections. Return a JSON array of strings. Each string is: shape id length width height centerX centerY centerZ material color. Choose wood, glass, brass, metal, fabric, stone, ceramic or plastic and an appropriate color word. Shapes: box, rounded, cylinder (vertical), shaft_x, shaft_y, cone, torus (horizontal ring), ellipsoid, wheel (spokes, axis Y), gear24 or gear36 (axis Y, outside diameter along X and Z). All numbers are decimal millimeters. Z up, ground at z=0. Use underscores for names. A sphere uses ellipsoid. Example: [\"cylinder stem 20 20 200 0 0 100 metal grey\",\"ellipsoid bulb 80 80 80 0 0 240 glass white\"]."
+        "Design the requested object as a coherent assembly. Prefer 3-8 essential parts for simple objects. Use up to 32 when the request needs finer detail. Use enough separate components to show meaningful mechanical and structural detail, aligned joints and correct contact points. Infer practical real-world dimensions and short unique names for any unspecified values. Honor explicit measurements and last corrections. Return a JSON array of strings. Each string is: shape id length width height centerX centerY centerZ material color. Choose wood, glass, brass, metal, fabric, stone, ceramic or plastic and an appropriate color word. Shapes: box, rounded, cylinder (vertical), shaft_x, shaft_y, cone, torus (horizontal ring), ellipsoid, wheel (spokes, axis Y), gear24 or gear36 (axis Y, outside diameter along X and Z). All numbers are decimal millimeters. Z up, ground at z=0. Use underscores for names. Use only the listed shape keys. Spheres and domes use ellipsoid, pipes use cylinder or shaft_x or shaft_y. Example: [\"cylinder stem 20 20 200 0 0 100 metal grey\",\"ellipsoid bulb 80 80 80 0 0 240 glass white\"]."
     } else {
         "Choose practical overall dimensions in millimeters. Keep user measurements, using the last correction. Infer any missing dimensions. Output exactly one JSON string inside an array. For a table output [\"table length width height\"], for a mobile phone stand output [\"stand width depth height\"]. Replace each dimension with a plain number. Example: [\"stand 90 100 140\"]."
     };
     let mut request = payload(&editor, prompt, seed);
-    request["messages"][0]["content"] = json!(instructions);
-    request["messages"][1]["content"] = json!(prompt);
+    request["messages"][0]["content"] = json!(guidance(instructions, kind.is_empty()));
+    request["format"]["maxItems"] = json!(if kind.is_empty() { 32 } else { 1 });
+    request["options"]["num_ctx"] = json!(4096);
+    if kind.is_empty() {
+        request["format"]["items"]["pattern"]=json!("^(box|rounded|cylinder|shaft_x|shaft_y|cone|torus|ellipsoid|wheel|gear24|gear36) [a-zA-Z0-9_-]+( -?[0-9]+([.][0-9]+)?){6}( [a-zA-Z]+){0,2}$");
+        let mut parts: Vec<_> = editor.scene.objects.values().collect();
+        let anchor = edits::relative(&editor, &lower, [1.; 3]).map(|p| p.0);
+        parts.sort_by_key(|l| !(anchor.as_ref() == Some(&l.id) || lower.contains(&l.id)));
+        let context: Vec<_> = parts
+            .iter()
+            .take(32)
+            .map(|p| {
+                json!([
+                    p.id,
+                    p.owner,
+                    p.geometry.recipe,
+                    p.geometry.size_mm,
+                    p.transform,
+                    p.material
+                ])
+            })
+            .collect();
+        let scene_request = json!({"request":prompt,"existing_id_owner_shape_size_center_material":context,"support":anchor});
+        request["messages"][1]["content"] = Value::String(scene_request.to_string());
+    } else {
+        request["messages"][1]["content"] = json!(prompt);
+    }
     request["options"]["num_predict"] = json!(if kind.is_empty() { 1800 } else { 500 });
     let offset = if editor.scene.objects.is_empty() {
         0.
@@ -485,6 +522,7 @@ pub async fn interactive(
             .fold(0., f64::max)
             + if table { 1100. } else { 250. }
     };
+    let support = edits::relative(&editor, &lower, [1.; 3]).map(|p| p.0);
     let mut assembly = Assembly {
         turn: Turn::new(editor, prompt),
         notify: &mut preview,
@@ -537,6 +575,23 @@ pub async fn interactive(
                                 lower.split_whitespace().find(|w| paint(w).is_some())
                             {
                                 description.push_str(&format!(" {color}"))
+                            }
+                        }
+                        if let Some(anchor) = &support {
+                            let original = &assembly.turn.original.scene.objects;
+                            let owner = &original[anchor].owner;
+                            let name = w[1].to_ascii_lowercase();
+                            if original.values().any(|p| {
+                                &p.owner == owner
+                                    && (p.id.eq_ignore_ascii_case(&name)
+                                        || p.id
+                                            .strip_prefix(&name)
+                                            .is_some_and(|suffix| suffix.starts_with('_')))
+                            }) {
+                                return Err(
+                                    "The model tried to rebuild the support. No changes applied."
+                                        .into(),
+                                );
                             }
                         }
                         if description.contains('|') {
@@ -614,7 +669,8 @@ pub async fn interactive(
 // Never returned as a terminal design. Final measurements still go through the full interpreter.
 pub fn quick_preview(editor: &Editor, text: &str) -> Option<Editor> {
     let lower = text.to_lowercase();
-    if lower.contains("smoke")
+    if edits::relative(editor, &lower, [1.; 3]).is_some()
+        || lower.contains("smoke")
         || lower.contains("steam engine")
         || lower.contains("legs to ")
         || lower.starts_with("make the ")

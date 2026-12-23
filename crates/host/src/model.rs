@@ -256,6 +256,16 @@ fn placement(text: &str) -> Option<(&str, [f64; 3])> {
     }
     Some((prefix, parts.try_into().ok()?))
 }
+const SKILL: &str = include_str!("../../../skills/nitro-modeling/SKILL.md");
+fn guidance(schema: &str, assembly: bool) -> String {
+    let body = SKILL.split_once("## Scene decisions").unwrap().1;
+    let end = if assembly {
+        "## Editor integration"
+    } else {
+        "## Shape planning"
+    };
+    format!("{}\n{}", body.split_once(end).unwrap().0.trim(), schema)
+}
 pub fn payload(editor: &Editor, prompt: &str, seed: u32) -> Value {
     let prompt = placement(prompt).map_or(prompt, |p| p.0);
     let parts: Vec<_> = editor
@@ -271,7 +281,7 @@ pub fn payload(editor: &Editor, prompt: &str, seed: u32) -> Value {
     json!({"model":"qwen2.5-coder:7b","stream":true,
  "format":{"type":"array","items":{"type":"string"},"minItems":1,"maxItems":16},
  "options":{"num_ctx":2048,"num_predict":256,"temperature":0,"seed":seed},
- "messages":[{"role":"system","content":include_str!("../../../fixtures/model/system.txt")},{"role":"user","content":json!({"parts":parts,"request":prompt}).to_string()}]})
+ "messages":[{"role":"system","content":guidance(include_str!("../../../fixtures/model/system.txt"),false)},{"role":"user","content":json!({"parts":parts,"request":prompt}).to_string()}]})
 }
 pub trait Provider {
     fn stream(

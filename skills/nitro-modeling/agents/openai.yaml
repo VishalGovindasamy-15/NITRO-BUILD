@@ -1,0 +1,4 @@
+interface:
+  display_name: "General 3D Modeling"
+  short_description: "Plan and validate scene-aware 3D assemblies"
+  default_prompt: "Use $nitro-modeling to plan, build and verify a layered 3D model."
