@@ -114,10 +114,11 @@
         delta.multiplyScalar(e.shiftKey ? .3 : .09);camera.position.add(delta);controls.target.add(delta);controls.update();dirty=true;
       }
       window.addEventListener('keydown',walk);
-      const render=(now:number)=>{if(!renderer)return;controls.update();plane.visible=grid.visible=camera.position.y>0;if(dirty){
+      const render=(now:number)=>{if(!renderer)return;controls.update();plane.visible=grid.visible=camera.position.y>0&&!meshes.has("floor");if(dirty){
         for(const [id,m] of meshes){
           const side=/^(?:wall|window|sill|lintel)_(north|south|east|west)(?:_|$)/.exec(id)?.[1];
-          m.visible=!cutaway||!side||!(side==='north'&&camera.position.z<m.position.z||side==='south'&&camera.position.z>m.position.z||side==='west'&&camera.position.x<m.position.x||side==='east'&&camera.position.x>m.position.x);
+          const visible=!cutaway||!side||!(side==='north'&&camera.position.z<m.position.z||side==='south'&&camera.position.z>m.position.z||side==='west'&&camera.position.x<m.position.x||side==='east'&&camera.position.x>m.position.x);
+          if(m.visible!==visible){m.visible=visible;renderer.shadowMap.needsUpdate=true;}
         }
         if(selection)selection.visible=meshes.get(selected)?.visible??false;
         renderer.render(world,camera);dirty=false;}const trace=window.nitroTrace;if(now>last)trace.frames.push(now-last);if(trace.frames.length>3000)trace.frames.shift();last=now;trace.geometryCount=renderer.info.memory.geometries;trace.camera=camera.position.toArray();trace.target=controls.target.toArray();if(trace.revision!==renderedRevision){trace.revision=renderedRevision;renderer.domElement.dataset.renderedRevision=String(renderedRevision);if(trace.pending!==undefined){const start=trace.pending;delete trace.pending;requestAnimationFrame(()=>trace.edits.push(performance.now()-start));}}frame=requestAnimationFrame(render);};frame=requestAnimationFrame(render);
