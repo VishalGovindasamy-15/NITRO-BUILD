@@ -1,5 +1,8 @@
 //! Local constrained chat. Partial geometry stays private until a clean terminal record.
+#[path = "design.rs"]
+mod design;
 use super::{Editor, Operation, Record};
+pub use design::interactive;
 use http_body_util::{BodyExt, Full};
 use hyper::{body::Bytes, Request};
 use hyper_util::rt::TokioIo;

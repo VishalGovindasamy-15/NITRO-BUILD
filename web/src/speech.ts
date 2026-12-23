@@ -1,8 +1,8 @@
-export interface Transcript {text:string;final:boolean;stop:boolean;samples:number}
+export interface Transcript {rms:number;engine?:string;fallback?:boolean;text:string;final:boolean;stop:boolean;samples:number}
 export async function listen(receive:(event:Transcript)=>void,failed:(e:unknown)=>void){
   const id=crypto.randomUUID();
   let n=0,closed=false,pending=0;
-  const microphone=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true}});
+  const microphone=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
   let ctx:AudioContext|undefined;
   const close=()=>{
     closed=true;

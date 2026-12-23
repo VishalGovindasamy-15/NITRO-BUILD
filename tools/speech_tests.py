@@ -33,3 +33,24 @@ class SpeechTests(unittest.TestCase):
         session.finish()
         with self.assertRaises(ValueError):
             session.finish()
+
+class CorrectionTests(unittest.TestCase):
+    def test_correction(self):
+        self.assertEqual(normalize('two metres long. Actually, make it one and a half metres.'),'2 m long. actually, make it 1.5 m.')
+    def test_resumed_speech_invalidates_snapshot(self):
+        from tools.early import EarlyTranscriber
+        from concurrent.futures import Future
+        def start(pcm):
+            f=Future()
+            f.set_result('old')
+            return f
+        tracker=EarlyTranscriber(start,16000)
+        loud=np.full(4800,8000,dtype='<i2').tobytes()
+        silent=bytes(len(loud))
+        tracker.feed(loud+silent,loud+silent)
+        self.assertTrue(tracker._valid)
+        tracker.feed(loud,loud+silent+loud)
+        self.assertIsNone(tracker.take())
+    def test_ambiguous_coordinates(self):
+        self.assertIn('[check coordinates]',normalize('centered at 0045 mm.'))
+        self.assertEqual(normalize('0.5" tall'),'0.5 in tall')

@@ -75,7 +75,16 @@ pub async fn audio(
         return Err(error("stale audio frame"));
     }
     match tokio::time::timeout(Duration::from_secs(10), worker.frame(n == 0, &data)).await {
-        Ok(Ok(value)) => {
+        Ok(Ok(mut value)) => {
+            let pcm: Vec<_> = data
+                .as_chunks::<2>()
+                .0
+                .iter()
+                .map(|b| i16::from_le_bytes([b[0], b[1]]))
+                .collect();
+            let (level, tail) = block_level(&pcm);
+            value["rms"] = Value::from(level / 32768.);
+            value["trailing_silence"] = Value::from(tail);
             worker.sequence += 1;
             if value["final"] == true || value["stop"] == true {
                 worker.session.clear()
@@ -87,4 +96,18 @@ pub async fn audio(
             Err(error("Local speech engine unavailable"))
         }
     }
+}
+
+// DeskDive src/models/speech/openai.rs e80f974, MIT, docs/licenses/DeskDive-MIT.txt
+// Zero padding can share a block with a short clip. Keep it in the WAV
+// and count the trailing samples toward the pause without diluting the RMS.
+fn block_level(block: &[i16]) -> (f32, usize) {
+    let Some(last) = block.iter().rposition(|&s| s != 0) else {
+        return (0.0, block.len());
+    };
+    let first = block.iter().take_while(|&&s| s == 0).count();
+    let signal = &block[first..=last];
+    let energy: i64 = signal.iter().map(|&s| i64::from(s).pow(2)).sum();
+    let rms = (energy as f32 / signal.len() as f32).sqrt();
+    (rms, block.len() - last - 1)
 }

@@ -3,7 +3,7 @@
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   import type { Snapshot } from './types';
-  let {snapshot=null,selected='top',onselect,onerror}: {snapshot?:Snapshot|null;selected?:string;onselect:(id:string)=>void;onerror:(message:string)=>void}=$props();
+  let {focus=undefined,snapshot=null,selected='top',onselect,onerror}: {focus?:{ids:string[]};snapshot?:Snapshot|null;selected?:string;onselect:(id:string)=>void;onerror:(message:string)=>void}=$props();
   let host: HTMLDivElement;
   let renderer=$state.raw<THREE.WebGLRenderer>();
   let world: THREE.Scene;
@@ -12,6 +12,7 @@
   let selection: THREE.BoxHelper | undefined;
   const meshes=new Map<string,THREE.Mesh>();
   const geometries=new Map<string,THREE.BufferGeometry>();
+  let lastFocus:typeof focus;
   let renderedRevision=-1;let dirty=true;
   function sync(data:Snapshot) {
     if(!renderer || !world)return;
@@ -23,11 +24,25 @@
       let mesh=meshes.get(id);
       if(!mesh){mesh=new THREE.Mesh(geometry,new THREE.MeshStandardMaterial({roughness:0.65,metalness:0.05,flatShading:true}));mesh.castShadow=true;mesh.receiveShadow=true;mesh.userData.id=id;world.add(mesh);meshes.set(id,mesh);}
       mesh.geometry=geometry;
-      const material=mesh.material as THREE.MeshStandardMaterial;material.color.setRGB(layer.rgba[0],layer.rgba[1],layer.rgba[2]);
+      const material=mesh.material as THREE.MeshStandardMaterial;material.metalness=layer.purpose.startsWith("Metal")?0.75:0.05;material.roughness=material.metalness>0.5?0.28:0.65;material.color.setRGB(layer.rgba[0],layer.rgba[1],layer.rgba[2]);
       const [x,y,z]=layer.transform;mesh.position.set(x/1000,z/1000,-y/1000);
     }
     for(const [id,mesh] of meshes){if(!data.scene.objects[id]){world.remove(mesh);(mesh.material as THREE.Material).dispose();meshes.delete(id);}}
     for(const [hash,geometry]of geometries){if(!used.has(hash)){geometry.dispose();geometries.delete(hash);}}
+    if(focus&&lastFocus!==focus){
+      const box=new THREE.Box3();
+      for(const id of focus.ids){const m=meshes.get(id);if(m)box.expandByObject(m);}
+      if(!box.isEmpty()){
+        const center=box.getCenter(new THREE.Vector3());
+        const radius=box.getSize(new THREE.Vector3()).length()/2;
+        const distance=radius*4.25/Math.min(1,camera.aspect);
+        controls.minDistance=Math.max(0.001,radius*0.25);
+        controls.maxDistance=Math.max(10,distance*4);
+        camera.near=Math.min(0.01,distance/100);camera.far=Math.max(100,distance*6);camera.updateProjectionMatrix();
+        center.y-=radius*0.15;controls.target.copy(center);camera.position.set(0.68,0.56,1).normalize().multiplyScalar(distance).add(center);
+        controls.update();lastFocus=focus;
+      }
+    }
     renderedRevision=data.scene.revision;renderer.shadowMap.needsUpdate=true;dirty=true;highlight();
   }
   function highlight(){dirty=true;if(!world)return;if(selection){world.remove(selection);selection.geometry.dispose();(selection.material as THREE.Material).dispose();selection=undefined;}const mesh=meshes.get(selected);if(mesh){mesh.updateMatrixWorld();selection=new THREE.BoxHelper(mesh,0xd9f76e);world.add(selection);}}

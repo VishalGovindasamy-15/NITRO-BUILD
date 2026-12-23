@@ -1,0 +1,26 @@
+import {test,expect} from '@playwright/test';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+test('speech to reviewed assembly, including spoken correction',async({page,context})=>{
+  test.setTimeout(90000);
+  await context.grantPermissions(['microphone']);
+  await page.goto('/');
+  const input=page.getByLabel('Modeling instruction');
+  await page.getByRole('button',{name:'Start voice input'}).click();
+  await expect(page.getByRole('alert')).toContainText('Review the draft',{timeout:26000});
+  const text=await input.inputValue();
+  const corrected=process.env.NITRO_WAV!.endsWith('request0.wav');
+  const phone=process.env.NITRO_WAV!.endsWith('request1.wav');
+  if(corrected)expect(text).toContain('1.5 m');
+  expect((await page.request.get('/api/scene').then(r=>r.json())).scene.revision).toBe(0);
+  await page.getByRole('button',{name:'Dismiss message'}).click();
+  await page.getByRole('button',{name:'Build',exact:true}).click();
+  await expect(input).toHaveValue('',{timeout:45000});
+  const {scene}=await page.request.get('/api/scene').then(r=>r.json());
+  expect(Object.keys(scene.objects)).toHaveLength(phone?6:5);
+  if(corrected)expect(scene.objects.table_top.geometry.size_mm[0]).toBe(1500);
+  if(phone)expect(scene.objects.backrest).toBeDefined();
+  await expect.poll(()=>page.evaluate(()=>window.nitroTrace.revision)).toBe(scene.revision);
+  await fs.writeFile(path.join(process.env.NITRO_REPORT_DIR!,'speech-design.json'),JSON.stringify({text,scene},null,2));
+  await page.screenshot({path:path.join(process.env.NITRO_REPORT_DIR!,'result.png')});
+});

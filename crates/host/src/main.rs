@@ -80,7 +80,7 @@ async fn model_turn(
     Json(input): Json<Prompt>,
 ) -> Result<axum::response::Response, ApiError> {
     use axum::{body::Body, response::IntoResponse};
-    use nitro_host::model::{run, Ollama};
+    use nitro_host::model::{interactive, Ollama};
     use serde_json::json;
     let permit = app.workers.clone().try_acquire_owned().map_err(error)?;
     let editor = app.editor.lock().map_err(error)?.clone();
@@ -95,7 +95,7 @@ async fn model_turn(
  let result=tokio::select!{
  biased;
  _=tx.closed()=>return,
- r=run(&Ollama,editor,&input.request,23,|_,turn|{
+ r=interactive(&Ollama,editor,&input.request,23,|_,turn|{
  if turn.count()>previous{
  previous=turn.count();
  tx.try_send(format!("{}\n",json!({"preview":turn.preview().snapshot()}))).map_err(|_|"cancelled")?;
@@ -111,7 +111,7 @@ async fn model_turn(
  }
  _=>json!({"error":"Scene changed during modeling"})
  },
- Ok(None)=>json!({"error":"Please specify a named part and exact dimensions."}),
+ Ok(None)=>json!({"error":"Which object should I change? You can also describe a new object without measurements."}),
  Err(e)=>json!({"error":e})
  };
  let _=tx.send(format!("{event}\n")).await;
