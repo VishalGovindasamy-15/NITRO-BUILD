@@ -52,19 +52,21 @@
   let objects=$derived(Object.values(snapshot?.scene.objects||{}));
   let location=$state([0,0,0]),finish=$state('matte'),tint=$state('#ffffff'),tinted=$state(false),group=$state(false);
   function hex(rgb:number[]){return '#'+rgb.slice(0,3).map(n=>Math.round(255*Math.pow(n,1/2.2)).toString(16).padStart(2,'0')).join('')}
+  let moving=$state(false),viewport:Viewport;
+  async function download(portable=false){try{await viewport.download(portable)}catch(e){message=String(e)}}
   function patch(finishOnly:boolean){
     if(!snapshot||busy)return;
     const color=tinted?[1,3,5].map(n=>Math.pow(parseInt(tint.slice(n,n+2),16)/255,2.2)):undefined;
-    const change=finishOnly?{material:finish,color}:{position:location,group};
+    const change=finishOnly?{material:finish,color,group}:{position:location,group};
     void request('/api/layer',{target:selected,base_rev:snapshot.scene.revision,...change});
   }
   function instruction(text:string){
     if(!layer)return text;
     return text.replace(/\b(?:the )?(?:selected|this) (?:layer|part|object|piece)\b/gi,()=>selected)
-      .replace(/^(make|move|paint|color|resize|change|set) (it|this|its)\b/i,(_,verb)=>verb+' '+selected)
+      .replace(/^(make|move|paint|color|resize|change|set|convert|turn|update) (it|this|its)\b/i,(_,verb)=>verb+' '+selected)
       .replace(/\b(on|near|beside|above|under) (?:it|this)$/i,(_,verb)=>verb+' '+selected);
   }
-  function select(id:string){selected=id;const l=snapshot?.scene.objects[id];if(l){location=[...l.transform];finish=l.material||'matte';tint=hex(l.rgba);tinted=false;group=false;[length,width,height]=l.geometry.size_mm;script=JSON.stringify({schema:1,op_id:crypto.randomUUID(),base_rev:snapshot!.scene.revision,op:{kind:'set_dimension',target:id,axis:0,value:length,unit:'mm'}},null,2);} }
+  function select(id:string){if(id!==selected)group=false;selected=id;const l=snapshot?.scene.objects[id];if(l){location=[...l.transform];finish=l.material||'matte';tint=hex(l.rgba);tinted=false;[length,width,height]=l.geometry.size_mm;script=JSON.stringify({schema:1,op_id:crypto.randomUUID(),base_rev:snapshot!.scene.revision,op:{kind:'set_dimension',target:id,axis:0,value:length,unit:'mm'}},null,2);} }
   async function request(path:string,body?:unknown){busy=true;message='';try{const response=await fetch(path,{method:body===undefined?'GET':'POST',headers:{'content-type':'application/json'},body:body===undefined?undefined:JSON.stringify(body)});const data=await response.json();if(!response.ok)throw new Error(data.error||`Request failed: ${response.status}`);snapshot=data;select(snapshot?.scene.objects[selected]?selected:Object.keys(snapshot?.scene.objects||{})[0]||'top');}catch(error){message=String(error);}finally{busy=false;}}
   function label(id:string){
     if(snapshot?.scene.objects[id]?.owner==='table'&&snapshot.scene.project==='table-fixture'){
@@ -198,7 +200,7 @@
             snapshot=event.final;
             const ids=Object.keys(event.final.scene.objects);
             const added=ids.filter(id=>!original.scene.objects[id]);
-            if(added.length)focus={ids:added};
+            if(added.length)focus={ids:added.some(id=>event.final.scene.objects[id].detail==='plume')?ids:added};
             select(added.find(id=>id.startsWith('table_top')||id.startsWith('base'))??added[0]??(event.final.scene.objects[selected]?selected:ids[0]??''));
             prompt='';return;
           }
@@ -236,11 +238,20 @@
   <header><a class="brand" href="/" aria-label="NITRO BUILD home"><span class="brand-mark">N</span><strong>NITRO<span>BUILD</span></strong></a><span class="divider"></span><div class="project">Untitled studio <span>{route.provider==='ollama'?'LOCAL SESSION':'CLOUD MODEL'}</span></div><div class="header-actions"><span class="connection"><i></i> {snapshot?'Connected':message?'Unavailable':'Connecting'}</span><button class="secondary undo" onclick={undo} disabled={!snapshot?.can_undo||busy} aria-label="Undo">↶ <span>Undo</span></button><select aria-label="Add shape" disabled={!snapshot||busy} onchange={(event)=>{void add(event.currentTarget.value);event.currentTarget.value='';}}><option value="">＋ Shape</option>{#each shapes as shape}<option value={shape}>{shape}</option>{/each}</select><button class="secondary example" onclick={create} disabled={busy} aria-label="Create table">Table demo</button></div></header>
   <main>
     <aside class={['layers-panel',{'mobile-open':drawer&&tab==='layers'}]}><button class="close-panel" aria-label="Close layers panel" onclick={()=>drawer=false}>×</button><div class="panel-heading"><span>SCENE</span><span class="count">{objects.length}</span></div><div class="scene-title">◈ &nbsp; Workspace</div>{#each objects as object}<button class={['layer-row',{selected:selected===object.id}]} onclick={()=>select(object.id)}><span class="cube">◇</span><span>{label(object.id)}</span><span class="layer-dot" style:background={hex(object.rgba)}></span></button>{/each}{#if !objects.length}<p class="muted empty-layers">Your layers will appear here.<br>Add a shape or apply a recipe.</p>{/if}<div class="layers-foot"><span>◇</span> Independent, editable parts</div></aside>
-    <section class="canvas-region" aria-label="Model workspace"><Viewport {viewRequest} {focus} {snapshot} {selected} onselect={select} onerror={(text)=>message=text}/><div class="viewport-top"><select class="engine" aria-label="Camera view" value={cameraView} onchange={e=>view(e.currentTarget.value)}>
+    <section class="canvas-region" aria-label="Model workspace"><Viewport bind:this={viewport} moving={moving&&!busy&&!listening} onmove={v=>{location=v;patch(false)}} {viewRequest} {focus} {snapshot} {selected} onselect={select} onerror={(text)=>message=text}/><div class="viewport-top"><select class="engine" aria-label="Camera view" value={cameraView} onchange={e=>view(e.currentTarget.value)}>
         <option value="fit">Orbit · Fit all</option><option value="selected">Focus layer</option>
         <option value="inside">Inside · Walk</option><option value="cutaway">Cutaway</option><option value="top">Top</option><option value="bottom">Bottom</option>
         <option value="front">Front</option><option value="back">Back</option><option value="left">Left</option><option value="right">Right</option>
-      </select><Providers bind:route disabled={busy||listening||opening}/><select aria-label="Voice engine" title="Voice engine" class="engine" bind:value={voice} disabled={busy||listening||opening}><option value="parakeet">Parakeet</option><option value="edge">Edge offline</option></select></div>{#if !objects.length}<div class="welcome"><div class="eyebrow">YOUR NEXT IDEA, IN DIMENSIONS</div><h1>What will<br>you build?</h1><p>Start with a shape or explore an editable model.</p><div class="shapes">{#each shapes as shape}<button class="primary" disabled={!snapshot||busy} onclick={()=>add(shape)}>Add {shape}</button>{/each}</div>
+      </select><Providers bind:route disabled={busy||listening||opening}/><select aria-label="Voice engine" title="Voice engine" class="engine" bind:value={voice} disabled={busy||listening||opening}><option value="parakeet">Parakeet</option><option value="edge">Edge offline</option></select></div>
+      {#if layer}
+        <div class="artifact-tools">
+          <button class="secondary" disabled={busy||listening} aria-pressed={moving} onclick={()=>moving=!moving}>{moving?'Finish move':'Move'}</button>
+          <button class="secondary" disabled={busy||listening} aria-pressed={group} onclick={()=>group=!group}>{group?'Assembly':'Layer'}</button>
+          <button class="secondary" disabled={busy||listening} onclick={()=>download()}>Export GLB</button>
+          <button class="secondary" disabled={busy||listening} onclick={()=>download(true)}>Artifact</button>
+        </div>
+      {/if}
+      {#if !objects.length}<div class="welcome"><div class="eyebrow">YOUR NEXT IDEA, IN DIMENSIONS</div><h1>What will<br>you build?</h1><p>Start with a shape or explore an editable model.</p><div class="shapes">{#each shapes as shape}<button class="primary" disabled={!snapshot||busy} onclick={()=>add(shape)}>Add {shape}</button>{/each}</div>
     <div class="examples"><span>EXAMPLES</span>{#each examples as name}<button disabled={busy||!snapshot} onclick={()=>example(name)}>{name}</button>{/each}</div></div>{/if}{#if active&&previews}<div class="live-stage">Layer {previews} · {stageName}</div>{/if}
       <div class="orientation" aria-label="Y-up viewport orientation"><span class="axis-y">Y ↑</span><span class="axis-z">Z ↙</span><span class="axis-x">X →</span></div><form class="model-bar" onsubmit={(event)=>{event.preventDefault();void model();}}>
       <input aria-label="Modeling instruction" placeholder="Describe an object…" maxlength="1024" bind:value={prompt} disabled={busy}/>
@@ -251,7 +262,7 @@
       {:else if active}<span role="status">{previews?'Preview '+previews:'Working…'}</span><button class="secondary" type="button" onclick={()=>active?.abort()}>Stop</button>
       {:else}<button class="primary" disabled={!snapshot||busy||listening||opening||!prompt.trim()}>Build</button>{/if}
     </form><div class="viewport-bottom"><span>{cameraView==='inside'?'Drag to look · WASD to walk · Q/E up or down':'Drag to orbit · Scroll to zoom'}</span><span>REV {snapshot?.scene.revision??0}</span></div></section>
-    <aside class={['inspector',{'mobile-open':drawer&&tab!=='layers'}]}><button class="close-panel" aria-label="Close properties panel" onclick={()=>drawer=false}>×</button><div class="inspector-tabs"><button class={{active:tab==='properties'}} onclick={()=>tab='properties'}>Properties</button><button class={{active:tab==='script'}} onclick={()=>tab='script'}>Script</button></div>{#if tab==='script'}<div class="inspector-content"><div class="eyebrow">EDITABLE RECIPE</div><h2>Build with precision.</h2><p class="muted">Review and edit a typed operation.</p><textarea aria-label="Modeling recipe" bind:value={script} spellcheck="false"></textarea><button class="primary full" onclick={applyScript} disabled={busy||!snapshot}>Apply recipe</button></div>{:else if layer}<div class="inspector-content"><div class="eyebrow">SELECTED LAYER</div><h2>{label(selected)}</h2><p class="purpose">{layer.purpose}</p><p class="layer-meta">{layer.geometry.recipe} · {layer.material||'matte'} · {layer.locked?'Locked':'Editable'}</p><div class="section-label">DIMENSIONS <span>mm</span></div><label>Length (mm)<div class="number-field"><input type="number" min="1" bind:value={length}/><span>mm</span></div></label><label>Width (mm)<div class="number-field"><input type="number" min="1" bind:value={width}/><span>mm</span></div></label><label>Height (mm)<div class="number-field"><input type="number" min="1" bind:value={height}/><span>mm</span></div></label><button class="primary full" onclick={dimensions} disabled={busy}>Apply dimensions</button><div class="detail-block">
+    <aside class={['inspector',{'mobile-open':drawer&&tab!=='layers'}]}><button class="close-panel" aria-label="Close properties panel" onclick={()=>drawer=false}>×</button><div class="inspector-tabs"><button class={{active:tab==='properties'}} onclick={()=>tab='properties'}>Properties</button><button class={{active:tab==='script'}} onclick={()=>tab='script'}>Script</button></div>{#if tab==='script'}<div class="inspector-content"><div class="eyebrow">EDITABLE RECIPE</div><h2>Build with precision.</h2><p class="muted">Review and edit a typed operation.</p><textarea aria-label="Modeling recipe" bind:value={script} spellcheck="false"></textarea><button class="primary full" onclick={applyScript} disabled={busy||!snapshot}>Apply recipe</button></div>{:else if layer}<div class="inspector-content"><div class="eyebrow">SELECTED LAYER</div><h2>{label(selected)}</h2><p class="purpose">{layer.purpose}</p><p class="layer-meta">{layer.detail||layer.geometry.recipe} · {layer.material||'matte'} · {layer.locked?'Locked':'Editable'}</p><div class="section-label">DIMENSIONS <span>mm</span></div><label>Length (mm)<div class="number-field"><input type="number" min="1" bind:value={length}/><span>mm</span></div></label><label>Width (mm)<div class="number-field"><input type="number" min="1" bind:value={width}/><span>mm</span></div></label><label>Height (mm)<div class="number-field"><input type="number" min="1" bind:value={height}/><span>mm</span></div></label><button class="primary full" onclick={dimensions} disabled={busy}>Apply dimensions</button><div class="detail-block">
         <div class="section-label">SURFACE <span>{layer.geometry.recipe}</span></div>
         <div class="finish-row">
           <select aria-label="Surface material" disabled={busy} bind:value={finish} onchange={()=>tinted=false}>

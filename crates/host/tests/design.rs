@@ -249,3 +249,56 @@ async fn isolated_groups_and_sequential_furnishing() {
         before.objects["floor"].transform
     );
 }
+
+#[tokio::test]
+async fn artifact_edits() {
+    let run = async |e: Editor, s: &str| {
+        interactive(&Draft(r#"["table 1400 800 740"]"#), e, s, 23, |_, _| Ok(()))
+            .await
+            .unwrap()
+            .unwrap()
+    };
+    let e = run(Editor::new(), "create a table full of glass").await;
+    assert!(e
+        .snapshot()
+        .scene
+        .objects
+        .values()
+        .all(|l| l.material == "glass"));
+    let e = run(e, "change all legs to wood").await;
+    assert_eq!(
+        e.snapshot()
+            .scene
+            .objects
+            .values()
+            .filter(|l| l.material == "wood")
+            .count(),
+        4
+    );
+    let mut e = run(e, "conver all the legs to glass").await;
+    assert_eq!(e.snapshot().scene.objects.len(), 5);
+    assert!(e
+        .snapshot()
+        .scene
+        .objects
+        .values()
+        .all(|l| l.material == "glass"));
+    e.undo().unwrap();
+    assert_eq!(e.snapshot().scene.objects["leg_2"].material, "wood");
+    let e = run(e, "build a steam engine with accurate gears").await;
+    let scene = e.snapshot().scene;
+    let n = scene.objects.len();
+    assert!(n > 25);
+    assert_eq!(
+        scene.objects["drive_gear"].transform[0] - scene.objects["driven_gear"].transform[0],
+        180.
+    );
+    let e = run(e, "add smoke on top of the engine").await;
+    let scene = e.snapshot().scene;
+    assert_eq!(scene.objects.len(), n + 1);
+    assert_eq!(
+        scene.objects["smoke"].transform[0],
+        scene.objects["chimney"].transform[0]
+    );
+    assert_eq!(scene.objects["smoke"].prerequisites, ["chimney"]);
+}

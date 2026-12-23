@@ -29,6 +29,8 @@ pub struct Layer {
     pub purpose: String,
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub material: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub detail: String,
     pub owner: String,
     pub owned_properties: BTreeSet<String>,
     pub prerequisites: Vec<String>,
@@ -317,6 +319,7 @@ impl Scene {
                 id.clone(),
                 Layer {
                     material: String::new(),
+                    detail: String::new(),
                     id: id.clone(),
                     parent: None,
                     purpose: if i == 0 {

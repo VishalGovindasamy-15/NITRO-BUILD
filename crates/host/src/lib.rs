@@ -254,6 +254,7 @@ impl Editor {
                     target.clone(),
                     Layer {
                         material: String::new(),
+                        detail: String::new(),
                         id: target.clone(),
                         parent: None,
                         purpose: purpose.clone(),

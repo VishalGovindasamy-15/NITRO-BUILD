@@ -79,3 +79,14 @@ Use Bottom to look up, Focus to frame a selection and Inside to enter the room. 
 ## Google profiles
 
 In Gemini plan, label a separate profile for each Google account. Sign in with Google for each new profile and confirm the chosen identity in the browser. Labels are local aliases. Switch profiles and reconnect using the selected saved sign-in. Only one profile is active at a time. Disconnect retains the saved sign-in. Log out locally clears the selected NITRO sign-in and leaves other profiles and the browser session intact. Keep .build private.
+
+## Editing and exporting artifacts
+
+Start the new build on another port with `NITRO_PORT=3213 target/release/nitro-host` to preserve an older in-memory workspace. Open http://127.0.0.1:3213. Separate hosts have separate scenes.
+
+- Try “Create a table full of glass”, “Convert all the legs to wood” and “Convert all the legs to glass”. The plural instruction applies across matching legs in the workspace. Undo reverses a group edit. For one specific leg, click it and say “Make the selected layer brass”.
+- Select a layer, choose Move and drag the handles. Click Layer to change the scope to Assembly. Assembly moves include dependent parts. The inspector accepts exact centre coordinates in mm. Apply finish also uses the assembly scope. To place a new part relative to a selection, try “Add a lamp on the selected layer”.
+- Try “Create a steam engine with accurate gears” followed by “Add smoke on top of the engine”. This uses a fixed stationary engine study. The smoke is a separate static translucent mesh. The 24 and 36 tooth gears use a sampled involute profile with a nominal module of 6 mm. No motion, pressure, strength or manufacturing validation is supplied.
+- Use Export GLB for the detailed scene in metres with millimetre layer metadata. Artifact exports a single HTML viewer for offline inspection, selection, orbit, zoom and exploded view. The viewer does not save edits. Both exports include all layers, including those hidden by Cutaway. They omit editor history and credentials.
+- Rebuild with `npm --prefix web run build` to generate the offline template. To package a previously exported scene use `node web/artifact/package.mjs input.glb output.html`. The viewer uses the bundled Three.js GLTFLoader, OrbitControls and RoomEnvironment. The editor uses TransformControls, RoundedBoxGeometry, ExtrudeGeometry and GLTFExporter under the Three.js MIT license.
+- Provider assemblies can specify up to 32 parts using the supported shapes. Detailed display geometry and GLB meshes use the layer detail field. The Rust geometry kernel continues to use primitive proxies for these shapes. Mesh detail does not certify fit or collision clearance. Verify unusual dimensions and placements manually.

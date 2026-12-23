@@ -1,5 +1,7 @@
 //! Interactive design mode chooses missing sizes, keeping strict record decoding for edits.
 use super::*;
+#[path = "engine.rs"]
+mod engine;
 #[path = "layout.rs"]
 mod layout;
 use crate::finish::{paint, surface};
@@ -109,6 +111,7 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
             n += 1
         }
         let unit = Unit::Mm;
+        let (purpose, detail) = purpose.split_once("|").unwrap_or((purpose, ""));
         let tag = purpose.to_lowercase();
         let (material, mut rgba) = surface(&tag).unwrap_or(("matte", rgba));
         if let Some(color) = paint(&tag) {
@@ -166,6 +169,7 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
             part.spatial_binding = Some(format!("Placed relative to {anchor}"));
         }
         part.material = material.to_string();
+        part.detail = detail.into();
         if let Some(first) = self.turn.steps.first() {
             part.owner = first.clone();
         }
@@ -178,12 +182,37 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
         let leg = (x.min(y) * 0.075).min(70.);
         let inset = leg * 0.75;
         let desc = self.turn.prompt.split(" with ").next().unwrap_or_default();
-        let top_surface = surface(if self.turn.prompt.contains("glass") {
+        let prompt = &self.turn.prompt;
+        let desc = if prompt.contains("glass table")
+            || prompt.contains("glass top")
+            || prompt.contains("table with glass surface")
+        {
             "glass"
         } else {
             desc
-        })
-        .map_or("Wood", |s| s.0);
+        };
+        let top_surface = surface(desc).map_or("Wood", |s| s.0);
+        let explicit = prompt
+            .split_once(" with ")
+            .and_then(|(_, rest)| rest.split_once("leg"))
+            .and_then(|(before, _)| surface(before));
+        let legs = explicit.map_or_else(
+            || {
+                if metal && top_surface != "metal" {
+                    "metal"
+                } else if prompt.contains("glass top") || prompt.contains("glass tabletop") {
+                    "wood"
+                } else {
+                    top_surface
+                }
+            },
+            |s| s.0,
+        );
+        let leg_label = match legs {
+            "metal" => "Metal leg".into(),
+            "wood" | "Wood" => "Wood leg".into(),
+            other => format!("{other} leg"),
+        };
         let mut purpose = format!("{top_surface} surface");
         if let Some(color) = desc.split_whitespace().find(|w| paint(w).is_some()) {
             purpose.push(' ');
@@ -210,7 +239,7 @@ impl<F: FnMut(&str, &Turn) -> Result<(), String>> Assembly<'_, F> {
                     b as f64 * (y / 2. - inset - leg / 2.),
                     (h - t) / 2.,
                 ],
-                if metal { "Metal leg" } else { "Wood leg" },
+                &leg_label,
                 if metal {
                     [0.18, 0.21, 0.24, 1.]
                 } else {
@@ -318,6 +347,45 @@ pub async fn interactive(
     if let Some(edited) = edits::edit(&editor, &lower, measures(&lower))? {
         return Ok(Some(edited));
     }
+    let smoke = words.contains(&"smoke");
+    let engine = lower.contains("steam engine") || lower.contains("steam-engine");
+    if (engine || smoke) && !lower.starts_with("move ") {
+        let existing = editor
+            .scene
+            .objects
+            .keys()
+            .any(|k| k.starts_with("chimney") || k.starts_with("exhaust_pipe"));
+        let build = engine
+            && (!smoke || !existing || lower.starts_with("create ") || lower.starts_with("build "));
+        let offset = if editor.scene.objects.is_empty() {
+            0.
+        } else {
+            editor
+                .scene
+                .objects
+                .values()
+                .map(|l| l.transform[0] + l.geometry.size_mm[0] / 2.)
+                .fold(0., f64::max)
+                + 950.
+        };
+        let mut a = Assembly {
+            turn: Turn::new(editor, prompt),
+            notify: &mut preview,
+            offset,
+            origin: [0.; 3],
+            anchor: None,
+            furnishing: false,
+        };
+        if build {
+            a.engine(smoke)?;
+        } else {
+            let stack = edits::named(&a.turn.original, &lower)
+                .filter(|id| id.starts_with("chimney") || id.starts_with("exhaust_pipe"))
+                .map(str::to_string);
+            a.plume(stack)?;
+        }
+        return Ok(Some(a.finish()?));
+    }
     let shell = words.contains(&"room")
         && !lower.starts_with("move ")
         && (!editor.scene.objects.contains_key("floor") || lower.starts_with("create "));
@@ -398,14 +466,14 @@ pub async fn interactive(
         ""
     };
     let instructions = if kind.is_empty() {
-        "Design the requested object as an assembly of 1-10 solid parts. Infer practical real-world dimensions and short unique names for any unspecified values. Honor explicit measurements and last corrections. Return a JSON array of strings. Each string is: shape id length width height centerX centerY centerZ material color. Choose wood, glass, brass, metal, fabric, stone, ceramic or plastic and an appropriate color word. Use box, cylinder or ellipsoid as shape. All numbers are decimal millimeters. Z up, ground at z=0. Use underscores for names. A sphere uses ellipsoid. Example: [\"cylinder stem 20 20 200 0 0 100 metal grey\",\"ellipsoid bulb 80 80 80 0 0 240 glass white\"]."
+        "Design the requested object as an coherent assembly of 1-32 parts. Use enough separate components to show meaningful mechanical and structural detail, aligned joints and correct contact points. Infer practical real-world dimensions and short unique names for any unspecified values. Honor explicit measurements and last corrections. Return a JSON array of strings. Each string is: shape id length width height centerX centerY centerZ material color. Choose wood, glass, brass, metal, fabric, stone, ceramic or plastic and an appropriate color word. Shapes: box, rounded, cylinder (vertical), shaft_x, shaft_y, cone, torus (horizontal ring), ellipsoid, wheel (spokes, axis Y), gear24 or gear36 (axis Y, outside diameter along X and Z). All numbers are decimal millimeters. Z up, ground at z=0. Use underscores for names. A sphere uses ellipsoid. Example: [\"cylinder stem 20 20 200 0 0 100 metal grey\",\"ellipsoid bulb 80 80 80 0 0 240 glass white\"]."
     } else {
         "Choose practical overall dimensions in millimeters. Keep user measurements, using the last correction. Infer any missing dimensions. Output exactly one JSON string inside an array. For a table output [\"table length width height\"], for a mobile phone stand output [\"stand width depth height\"]. Replace each dimension with a plain number. Example: [\"stand 90 100 140\"]."
     };
     let mut request = payload(&editor, prompt, seed);
     request["messages"][0]["content"] = json!(instructions);
     request["messages"][1]["content"] = json!(prompt);
-    request["options"]["num_predict"] = json!(500);
+    request["options"]["num_predict"] = json!(if kind.is_empty() { 1800 } else { 500 });
     let offset = if editor.scene.objects.is_empty() {
         0.
     } else {
@@ -453,7 +521,7 @@ pub async fn interactive(
                 if index == emitted {
                     let w: Vec<_> = line.split_whitespace().collect();
                     if kind.is_empty() {
-                        if !(8..=10).contains(&w.len()) || index >= 10 {
+                        if !(8..=10).contains(&w.len()) || index >= 32 {
                             return Err(
                                 "Expected a shape, name, size, center and optional finish".into()
                             );
@@ -471,9 +539,25 @@ pub async fn interactive(
                                 description.push_str(&format!(" {color}"))
                             }
                         }
+                        if description.contains('|') {
+                            return Err("Invalid finish".into());
+                        }
+                        let shape = match w[0] {
+                            "rounded" => {
+                                description.push_str("|rounded");
+                                "box"
+                            }
+                            "cone" | "torus" | "shaft_x" | "shaft_y" | "wheel" | "gear24"
+                            | "gear36" => {
+                                description.push('|');
+                                description.push_str(&w[0].replace('_', "-"));
+                                "cylinder"
+                            }
+                            shape => shape,
+                        };
                         assembly.part(
                             w[1],
-                            w[0],
+                            shape,
                             dimensions(&w[2..5])?,
                             dimensions(&w[5..8])?,
                             &description,
@@ -530,6 +614,13 @@ pub async fn interactive(
 // Never returned as a terminal design. Final measurements still go through the full interpreter.
 pub fn quick_preview(editor: &Editor, text: &str) -> Option<Editor> {
     let lower = text.to_lowercase();
+    if lower.contains("smoke")
+        || lower.contains("steam engine")
+        || lower.contains("legs to ")
+        || lower.starts_with("make the ")
+    {
+        return None;
+    }
     let w: Vec<_> = lower.split_whitespace().take(24).collect();
     if !matches!(
         w.first(),

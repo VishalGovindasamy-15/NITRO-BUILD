@@ -1,0 +1,55 @@
+import {test,expect} from '@playwright/test';
+import path from 'node:path';
+import fs from 'node:fs/promises';
+test('engine, attached smoke, placement and detailed GLB',async({page})=>{
+ const dir=process.env.NITRO_REPORT_DIR!;
+ await page.goto('/');
+ const build=async(text:string)=>{
+   const input=page.getByLabel('Modeling instruction');
+   await input.fill(text);
+   await page.getByRole('button',{name:'Build',exact:true}).click();
+   await expect(input).toHaveValue('',{timeout:20000});
+ };
+ const scene=async()=> (await (await page.request.get('/api/scene')).json()).scene.objects;
+ await build('create a steam engine with accurate gears');
+ const first=await scene();
+ await build('add smoke on top of the engine');
+ const layers=await scene();
+ expect(Object.keys(layers).length).toBe(44);
+ expect(layers.drive_gear).toEqual(first.drive_gear);
+ expect(layers.smoke.prerequisites).toEqual(['chimney']);
+ await page.getByLabel('Camera view').selectOption('front');
+ await page.waitForTimeout(400);
+ await page.screenshot({path:path.join(dir,'front.png')});
+ const download=page.waitForEvent('download');
+ await page.getByText('Export GLB',{exact:true}).click();
+ const file=path.join(dir,'steam-engine.glb');
+ await (await download).saveAs(file);
+ const portable=page.waitForEvent('download');
+ await page.getByRole('button',{name:'Artifact',exact:true}).click();
+ const html=path.join(dir,'steam-engine.html');
+ await (await portable).saveAs(html);
+ expect((await fs.readFile(html,'utf8')).includes((await fs.readFile(file)).toString('base64'))).toBe(true);
+ const glb=await fs.readFile(file);
+ expect(glb.readUInt32LE(8)).toBe(glb.length);
+ const doc=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)).toString());
+ expect(doc.nodes).toHaveLength(44);
+ for(const name of ['drive_gear','driven_gear','flywheel']){
+   const node=doc.nodes.find((n:any)=>n.name===name);
+   const primitive=doc.meshes[node.mesh].primitives[0];
+   expect(doc.accessors[primitive.attributes.POSITION].count).toBeGreaterThan(1500);
+ }
+ await page.getByText('drive_gear',{exact:true}).first().click();
+ await page.getByLabel('Camera view').selectOption('selected');
+ await page.getByRole('button',{name:'Move',exact:true}).click();
+ await page.waitForTimeout(400);
+ await page.screenshot({path:path.join(dir,'move.png')});
+ const box=(await page.locator('canvas').boundingBox())!;
+ const x=box.x+box.width/2,y=box.y+box.height/2;
+ await page.mouse.move(x,y);
+ await page.mouse.down();
+ await page.mouse.move(x+60,y+15,{steps:10});
+ await page.mouse.up();
+ await expect.poll(async()=>(await scene()).drive_gear.transform).not.toEqual(first.drive_gear.transform);
+ expect((await scene()).driven_gear.transform).toEqual(first.driven_gear.transform);
+});

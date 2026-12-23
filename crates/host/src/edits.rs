@@ -82,22 +82,28 @@ impl Editor {
             }
         }
         if material.is_some() || color.is_some() {
-            let (name, mut rgba) = match material.as_deref() {
-                Some("matte") => ("matte", [0.6, 0.7, 0.8, 1.]),
-                Some(m) => surface(m).ok_or("Unknown material")?,
-                None => (part.material.as_str(), part.rgba),
-            };
-            if let Some(c) = color {
-                rgba[..3].copy_from_slice(&c)
+            for item in
+                self.scene.objects.values().filter(|item| {
+                    item.id == target || group == Some(true) && item.owner == part.owner
+                })
+            {
+                let (name, mut rgba) = match material.as_deref() {
+                    Some("matte") => ("matte", [0.6, 0.7, 0.8, 1.]),
+                    Some(m) => surface(m).ok_or("Unknown material")?,
+                    None => (item.material.as_str(), item.rgba),
+                };
+                if let Some(c) = color {
+                    rgba[..3].copy_from_slice(&c)
+                }
+                work.apply(record(
+                    &work,
+                    Operation::SetColor {
+                        target: item.id.clone(),
+                        rgba,
+                    },
+                ))?;
+                work.scene.objects.get_mut(&item.id).unwrap().material = name.to_owned();
             }
-            work.apply(record(
-                &work,
-                Operation::SetColor {
-                    target: target.clone(),
-                    rgba,
-                },
-            ))?;
-            work.scene.objects.get_mut(&target).unwrap().material = name.to_owned();
         }
         if work.scene.revision == base_rev {
             return Err("Choose a change".into());
@@ -125,6 +131,8 @@ pub(super) fn named<'a>(editor: &'a Editor, text: &str) -> Option<&'a str> {
         .or_else(|| {
             [
                 ("table", "table_top"),
+                ("table", "top"),
+                ("engine", "bed"),
                 ("sofa", "sofa_seat"),
                 ("window", "window_north"),
             ]
@@ -176,12 +184,58 @@ pub(super) fn edit(
     }
     if ![
         "make ", "change ", "update ", "paint ", "color ", "colour ", "resize ", "move ", "set ",
-        "turn ", "convert ", "replace ",
+        "turn ", "conver ", "convert ", "replace ",
     ]
     .iter()
     .any(|s| text.starts_with(s))
     {
         return Ok(None);
+    }
+    let words: Vec<_> = text.split(|c: char| !c.is_alphanumeric()).collect();
+    if words.contains(&"legs")
+        || words.contains(&"everything")
+        || text.contains("all objects")
+        || text.contains("all layers")
+    {
+        let mut next = editor.clone();
+        let mut count = 0;
+        for part in editor.scene.objects.values().filter(|p| {
+            !words.contains(&"legs")
+                || p.id.starts_with("leg")
+                || p.purpose.to_lowercase().contains(" leg")
+        }) {
+            let mut rgba = surface(text).map_or(part.rgba, |s| s.1);
+            if let Some(c) = paint(text) {
+                rgba[..3].copy_from_slice(&c)
+            } else if surface(text).is_none() {
+                return Err("Specify a finish or select a layer to move.".into());
+            }
+            next.apply(record(
+                &next,
+                Operation::SetColor {
+                    target: part.id.clone(),
+                    rgba,
+                },
+            ))?;
+            let layer = next.scene.objects.get_mut(&part.id).unwrap();
+            if let Some((m, _)) = surface(text) {
+                layer.material = m.into();
+                if words.contains(&"legs") {
+                    layer.purpose = format!("{m} leg")
+                }
+            }
+            count += 1;
+        }
+        if count == 0 {
+            return Err("No matching layers to edit".into());
+        }
+        next.history = editor.history.clone();
+        next.history.push(editor.scene.clone());
+        if next.history.len() > 64 {
+            next.history.remove(0);
+        }
+        next.collect_assets();
+        return Ok(Some(next));
     }
     let subject = &text[..[
         " on ",
@@ -199,6 +253,11 @@ pub(super) fn edit(
     .min()
     .unwrap_or(text.len())];
     let Some(id) = named(editor, subject) else {
+        if !editor.scene.objects.is_empty()
+            && (!text.starts_with("make ") || text.starts_with("make the "))
+        {
+            return Err("Select a layer or specify an existing part to edit.".into());
+        }
         return Ok(None);
     };
     let part = &editor.scene.objects[id];
@@ -218,7 +277,7 @@ pub(super) fn edit(
         None
     };
     if color.is_none() && material.is_none() && size.is_none() && position.is_none() {
-        return Ok(None);
+        return Err("Specify a finish, dimension or destination for this layer.".into());
     }
     let mut result = editor.clone();
     result.patch(LayerPatch {
@@ -228,7 +287,12 @@ pub(super) fn edit(
         size,
         material,
         color,
-        group: Some(text.contains("whole ")),
+        group: Some(
+            words.contains(&"engine")
+                || text.contains("whole ")
+                || text.contains("entire ")
+                || words.contains(&"table") && !words.contains(&"top") && !words.contains(&"leg"),
+        ),
     })?;
     Ok(Some(result))
 }

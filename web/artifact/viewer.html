@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NITRO BUILD · Artifact inspector</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 52% 45%,#344050,#111622 78%);color:white;font:14px system-ui}
+canvas{display:block;touch-action:none}header,footer{position:fixed;display:flex;gap:16px;align-items:center;left:4vw;right:4vw;justify-content:space-between;flex-wrap:wrap;pointer-events:none}
+header{top:4vh}footer{bottom:4vh}strong{letter-spacing:.14em}b,input{color:#d9f672;accent-color:#d9f672}
+button,select,label{pointer-events:auto;color:white;background:#1a2231;border:1px solid #4b5665;border-radius:9px;padding:11px;font:inherit}
+input{vertical-align:middle;width:105px}button,select{cursor:pointer}button:hover{border-color:#d9f672}
+#info{font-size:14px;color:#dae2ee;max-width:55vw}
+@media(max-width:600px){header,footer{gap:7px}#info{max-width:100%}button,label,select{padding:7px}}
+</style>
+<header><strong>NITRO<b>BUILD</b>  /  ARTIFACT</strong><select aria-label="Inspect part"><option value="">All layers</option></select></header>
+<footer><div id="info">Loading geometry…</div><div><label>Explode <input type="range" min="0" max="100" value="0"></label> <button>Reset view</button></div></footer>
