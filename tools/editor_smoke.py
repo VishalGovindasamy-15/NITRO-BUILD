@@ -33,7 +33,7 @@ def run(model=False,wav=None,examples=False,design=False,spoken=False):
             rss=int(re.search(r'^VmRSS:\s+(\d+)',status,re.M)[1]);(directory/'host-resource.json').write_text(json.dumps({'idle_rss_kib':rss})+'\n')
             browser_env=dict(os.environ,NITRO_TEST_URL=address,NITRO_REPORT_DIR=str(directory))
             if wav:browser_env["NITRO_WAV"]=str(Path(wav).resolve())
-            result=subprocess.run(['npm','test','--','spoken-design.spec.ts' if spoken else 'design.spec.ts' if design else 'examples.spec.ts' if examples else 'stop.spec.ts' if stop else 'speech.spec.ts' if wav else 'model.spec.ts' if model else 'editor.spec.ts'],cwd=gate.ROOT/'web',env=browser_env,text=True,capture_output=True,timeout=240)
+            result=subprocess.run(['npm','test','--','spoken-design.spec.ts' if spoken else '/design[.]spec[.]ts$' if design else 'examples.spec.ts' if examples else 'stop.spec.ts' if stop else 'speech.spec.ts' if wav else 'model.spec.ts' if model else 'editor.spec.ts'],cwd=gate.ROOT/'web',env=browser_env,text=True,capture_output=True,timeout=240)
             (directory/'browser.log').write_text(result.stdout+result.stderr)
             if result.returncode:raise gate.GateError(f'Browser acceptance failed: {directory}')
             report=json.loads((directory/'browser-results.json').read_text())

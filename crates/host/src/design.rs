@@ -320,7 +320,7 @@ pub async fn interactive(
     request["options"]["num_predict"] = json!(500);
     let mut reply = String::new();
     let result = tokio::time::timeout(
-        Duration::from_secs(if kind.is_empty() { 60 } else { 8 }),
+        Duration::from_secs(60),
         provider.stream(request, |s| {
             if reply.len() + s.len() > 8192 {
                 return Err("Reply too large".into());
@@ -332,9 +332,8 @@ pub async fn interactive(
     .await;
     let lines = match result {
         Ok(Ok(())) => serde_json::from_str::<Vec<String>>(&reply).unwrap_or_default(),
-        _ if !kind.is_empty() => vec![],
         Ok(Err(e)) => return Err(e),
-        _ => return Err("Local model timed out".into()),
+        _ => return Err("Model timed out".into()),
     };
     let offset = if editor.scene.objects.is_empty() {
         0.

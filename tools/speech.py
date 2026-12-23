@@ -8,15 +8,27 @@ import struct
 import sys
 
 import numpy as np
-from tools.nitro_stream_probe import recognizer
+import sherpa_onnx
 from text_to_num import alpha2digit
 from tools.early import EarlyTranscriber
-from tools.final_speech import pool, transcribe
+from concurrent.futures import Future
+
+
+def recognizer():
+    folder=Path('.cache/parakeet')
+    return sherpa_onnx.OnlineRecognizer.from_transducer(
+        tokens=str(folder/'tokens.txt'),num_threads=4,feature_dim=128,
+        **{k:str(folder/f'{k}.int8.onnx') for k in ('encoder','decoder','joiner')},
+        enable_endpoint_detection=False,decoding_method='greedy_search',provider='cpu')
+
 
 
 def normalize(text):
     text=text.lower().replace('one and a half','1.5').replace('one and one half','1.5').replace('1 and a half','1.5')
     text=re.sub(r'(?<=\d)["″]', ' in',text)
+    text=re.sub(r'(?<=\d)\s*[×x]\s*(?=\d)',' by ',text)
+    text=re.sub(r'(?<=\d)(mm|cm|m|in)\b',r' \1',text)
+    text=re.sub(r'centered at (?=\d+(?: \d+)? (?:mm|cm|m|in)\b)','centered at [check coordinates] ',text)
     text=re.sub(r'centered at (\d{3,}) (?=mm|cm|millimet|centimet)',r'centered at [check coordinates] \1 ',text)
     # Only separate a triple when there is exactly one full numeric parse.
     match=re.fullmatch(r'(.*?centered at )([a-z ]+) (millimeters?|centimeters?|meters?|inches)',text)
@@ -47,22 +59,27 @@ class Session:
         self.quiet=0
         self.heard=False
         self.samples=0
-        self.audio=bytearray()
-        self.early=EarlyTranscriber(lambda pcm:pool.submit(transcribe,pcm),16000,pause_ms=400)
+
+        self.early=EarlyTranscriber(self.snapshot,16000,pause_ms=400)
+
+    def snapshot(self,_):
+        # Freeze only text on a short pause. Freefall invalidates it on resumed speech.
+        task=Future()
+        task.set_result(self.model.get_result(self.stream))
+        return task
 
     def result(self):
         while self.model.is_ready(self.stream):
             self.model.decode_stream(self.stream)
         text=self.model.get_result(self.stream).strip().lower() if self.heard else ''
-        return dict(raw=text,text=normalize(text),final=self.closed,stop=bool(re.search(r'\bstop\b',text)),samples=self.samples)
+        return dict(raw=text,engine="parakeet-unified-en-0.6b",text=normalize(text),final=self.closed,stop=bool(re.search(r'\bstop\b',text)),samples=self.samples)
 
     def feed(self,pcm):
         if self.closed or not 0<len(pcm)<=8000 or not np.isfinite(pcm).all():
             raise ValueError('invalid audio frame')
         self.samples+=len(pcm)
         data=np.rint(np.clip(pcm,-1,1)*32767).astype('<i2').tobytes()
-        self.audio.extend(data)
-        self.early.feed(data,self.audio)
+        self.early.feed(data,b"")
         if self.early._heard and self.early._silent< len(pcm):
             self.heard=True
             self.quiet=0
@@ -80,23 +97,7 @@ class Session:
         self.stream.accept_waveform(16000,np.zeros(12800,dtype=np.float32))
         self.stream.input_finished()
         result=self.result()
-        result['engine']='stream'
-        if self.heard and not result['stop']:
-            try:
-                text=self.early.take() or pool.submit(transcribe,bytes(self.audio)).result(timeout=7)
-                if text and text.lower().strip(' .!?') not in ('you','thank you','thanks for watching'):
-                    final=normalize(text)
-                    if '[check coordinates]' in final:
-                        # Only restore separators when BOTH recognizers agree on every digit.
-                        triple=re.search(r'centered at (\([0-9., ]+\)) (mm|cm)',result['text'])
-                        merged=re.search(r'centered at \[check coordinates\] (\d+) (mm|cm)',final)
-                        if triple and merged and triple[2]==merged[2] and re.sub('[, ]','',''.join(triple[1][1:-1]))==merged[1]:
-                            final=final.replace('[check coordinates] '+merged[1],triple[1])
-                    result.update(raw=text,text=final,engine='whisper',
-                                  stop=bool(re.search(r'\bstop\b',text.lower())))
-            except Exception:
-                result['fallback']=True
-        self.audio.clear()
+        self.early.take()
         return result
 
 

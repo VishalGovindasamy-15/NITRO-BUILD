@@ -51,6 +51,10 @@ class CorrectionTests(unittest.TestCase):
         self.assertTrue(tracker._valid)
         tracker.feed(loud,loud+silent+loud)
         self.assertIsNone(tracker.take())
+    def test_compact_dimensions(self):
+        self.assertEqual(normalize('800x60x900mm'),'800 by 60 by 900 mm')
+        self.assertIn('[check coordinates]',normalize('centered at 0060mm'))
+        self.assertIn('[check coordinates]',normalize('centered at 5 53 mm'))
     def test_ambiguous_coordinates(self):
         self.assertIn('[check coordinates]',normalize('centered at 0045 mm.'))
         self.assertEqual(normalize('0.5" tall'),'0.5 in tall')

@@ -29,3 +29,6 @@
 @media(max-height:590px){.welcome{top:14%;left:5%}.welcome h1,.welcome p,.welcome .eyebrow{display:none}}
 .orientation{bottom:124px}
 @media(max-width:600px){.header-actions select{width:94px}.model-bar input{font-size:12px}}
+.continuous{background:#252c38;color:#d0d8e6;border:1px solid #49556b;padding:8px;border-radius:8px;font-size:12px;min-height:44px}
+.continuous[aria-pressed=true]{color:#161c23;background:#c4f575}
+@media(max-width:620px){.voice-slot>div{display:none}.continuous{font-size:10px;padding:4px}footer{gap:4px}.mobile-tabs button{padding:6px}.model-bar button{padding:6px}}

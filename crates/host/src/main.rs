@@ -1,3 +1,9 @@
+mod catalogue;
+mod chatgpt_sign_in;
+mod drafts;
+mod loopback_redirect;
+mod provider_oauth;
+mod providers;
 mod speech;
 use axum::{
     extract::{DefaultBodyLimit, State},
@@ -13,6 +19,8 @@ use tokio::sync::Semaphore;
 use tower_http::services::ServeDir;
 #[derive(Clone)]
 struct App {
+    accounts: Arc<Mutex<providers::Accounts>>,
+    drafts: Arc<Mutex<drafts::Drafts>>,
     speech: Arc<tokio::sync::Mutex<Option<speech::Worker>>>,
     editor: Arc<Mutex<Editor>>,
     workers: Arc<Semaphore>,
@@ -74,19 +82,31 @@ async fn script(
 struct Prompt {
     request: String,
     base_rev: u64,
+    provider: Option<String>,
+    model: Option<String>,
+    #[serde(default)]
+    consent: bool,
+    #[serde(default)]
+    draft: bool,
 }
 async fn model_turn(
     State(app): State<App>,
     Json(input): Json<Prompt>,
 ) -> Result<axum::response::Response, ApiError> {
     use axum::{body::Body, response::IntoResponse};
-    use nitro_host::model::{interactive, Ollama};
+    use nitro_host::model::interactive;
     use serde_json::json;
     let permit = app.workers.clone().try_acquire_owned().map_err(error)?;
     let editor = app.editor.lock().map_err(error)?.clone();
     if editor.snapshot().scene.revision != input.base_rev {
         return Err(error("stale scene"));
     }
+    let route = app.accounts.lock().map_err(error)?.route(
+        input.provider.as_deref().unwrap_or("ollama"),
+        input.model.as_deref().unwrap_or("qwen2.5-coder:7b"),
+        input.consent,
+    )?;
+    let job = app.drafts.lock().map_err(error)?.begin();
     let (tx, rx) = tokio::sync::mpsc::channel::<String>(18);
     tokio::task::spawn_blocking(move || {
         let _permit = permit;
@@ -95,16 +115,25 @@ async fn model_turn(
  let result=tokio::select!{
  biased;
  _=tx.closed()=>return,
- r=interactive(&Ollama,editor,&input.request,23,|_,turn|{
+ r=interactive(&route,editor,&input.request,23,|_,turn|{
+ if !app.drafts.lock().map_err(|_|"Draft lock")?.current(job){return Err("Superseded".into())}
  if turn.count()>previous{
  previous=turn.count();
- tx.try_send(format!("{}\n",json!({"preview":turn.preview().snapshot()}))).map_err(|_|"cancelled")?;
+ tx.try_send(format!("{}\n",json!({"job":job,"preview":turn.preview().snapshot()}))).map_err(|_|"cancelled")?;
  }
  Ok(())
  })=>r
  };
  if tx.is_closed(){return}
- let event=match result{
+ let event={
+ let Ok(mut pending)=app.drafts.lock()else{return};
+ if !pending.current(job){return}
+ match result{
+ Ok(Some(next)) if input.draft=>{
+ let snapshot=next.snapshot();
+ pending.publish(job,input.base_rev,next);
+ json!({"draft":snapshot,"job":job})
+ },
  Ok(Some(next))=>match app.editor.lock(){
  Ok(mut current) if current.snapshot().scene.revision==input.base_rev&&!tx.is_closed()=>{
  *current=next;json!({"final":current.snapshot()})
@@ -113,7 +142,7 @@ async fn model_turn(
  },
  Ok(None)=>json!({"error":"Which object should I change? You can also describe a new object without measurements."}),
  Err(e)=>json!({"error":e})
- };
+ }};
  let _=tx.send(format!("{event}\n")).await;
  });
     });
@@ -131,6 +160,37 @@ async fn model_turn(
     )
         .into_response())
 }
+async fn resolve(State(app): State<App>, Json(id): Json<u64>) -> Result<Json<Snapshot>, ApiError> {
+    let mut pending = app.drafts.lock().map_err(error)?;
+    let mut e = app.editor.lock().map_err(error)?;
+    if id == 0 {
+        pending.begin();
+    } else {
+        pending.accept(id, &mut e).map_err(error)?;
+    }
+    Ok(Json(e.snapshot()))
+}
+async fn local_only(
+    req: axum::extract::Request,
+    next: axum::middleware::Next,
+) -> axum::response::Response {
+    use axum::response::IntoResponse;
+    let h = req.headers();
+    let host = h.get("host").and_then(|v| v.to_str().ok()).unwrap_or("");
+    if !matches!(host.split(':').next(), Some("localhost" | "127.0.0.1"))
+        || h.get("origin")
+            .is_some_and(|o| o != format!("http://{host}").as_str())
+        || (req.method() == "POST"
+            && req.uri().path() != "/api/audio"
+            && !req.uri().path().starts_with("/api/audio/")
+            && !h
+                .get("content-type")
+                .is_some_and(|v| v.as_bytes().starts_with(b"application/json")))
+    {
+        return StatusCode::FORBIDDEN.into_response();
+    }
+    next.run(req).await
+}
 #[tokio::main(worker_threads = 2)]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let port = std::env::var("NITRO_PORT")
@@ -138,6 +198,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .parse::<u16>()?;
     let web = std::env::var("NITRO_WEB_DIR").unwrap_or_else(|_| "web/dist".into());
     let state = App {
+        accounts: Default::default(),
+        drafts: Default::default(),
         speech: Arc::new(tokio::sync::Mutex::new(None)),
         editor: Arc::new(Mutex::new(Editor::new())),
         workers: Arc::new(Semaphore::new(2)),
@@ -150,12 +212,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .route("/api/scene", get(scene))
         .route("/api/table", post(table))
         .route("/api/model", post(model_turn))
+        .route("/api/resolve", post(resolve))
+        .route("/api/providers", post(providers::configure))
         .route("/api/audio/{id}/{n}", post(speech::audio))
         .route("/api/edit", post(edit))
         .route("/api/undo", post(undo))
         .route("/api/script", post(script))
         .layer(DefaultBodyLimit::max(1024 * 1024))
         .fallback_service(ServeDir::new(web))
+        .layer(axum::middleware::from_fn(local_only))
         .with_state(state);
     let listener = tokio::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, port)).await?;
     println!("NITRO BUILD http://{}", listener.local_addr()?);

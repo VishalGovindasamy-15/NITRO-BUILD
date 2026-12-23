@@ -1,7 +1,7 @@
 export interface Transcript {rms:number;engine?:string;fallback?:boolean;text:string;final:boolean;stop:boolean;samples:number}
-export async function listen(receive:(event:Transcript)=>void,failed:(e:unknown)=>void){
-  const id=crypto.randomUUID();
-  let n=0,closed=false,pending=0;
+export async function listen(receive:(event:Transcript)=>void,failed:(e:unknown)=>void,continuous=false){
+  let id=crypto.randomUUID();
+  let n=0,finishing=false,closed=false,pending=0;
   const microphone=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
   let ctx:AudioContext|undefined;
   const close=()=>{
@@ -16,6 +16,13 @@ export async function listen(receive:(event:Transcript)=>void,failed:(e:unknown)
     if(!response.ok)throw new Error('Speech engine unavailable');
     const event:Transcript=await response.json();
     if(closed)return;
+    if(event.final&&continuous&&!event.stop&&!finishing){
+      receive(event);
+      if(closed)return;
+      id=crypto.randomUUID();n=0;
+      await send(new ArrayBuffer(0));
+      return;
+    }
     if(event.stop||event.final)close();
     receive(event);
   }
@@ -34,6 +41,6 @@ export async function listen(receive:(event:Transcript)=>void,failed:(e:unknown)
     microphone.getAudioTracks()[0].onended=()=>abort(new Error('Microphone disconnected'));
     ctx.createMediaStreamSource(microphone).connect(node);
     node.connect(ctx.destination);
-    return {close,finish:()=>node.port.postMessage('finish')};
+    return {close,finish:()=>{finishing=true;node.port.postMessage('finish');}};
   }catch(e){close();throw e;}
 }
