@@ -43,8 +43,16 @@ pub struct Caution {
 pub fn catalogue() -> Vec<Provider> {
     vec![
         Provider {
+            id: "antigravity".into(),
+            name: "Gemini plan".into(),
+            summary: "Sign in with Google to use your eligible subscription via the isolated Antigravity CLI.".into(),
+            logins: vec![Login::Plan],
+            mark: None,
+            caution: None,
+        },
+        Provider {
             id: "google".into(),
-            name: "Google Gemini".into(),
+            name: "Gemini API".into(),
             summary: "Use a Google AI Studio key for the Gemini API.".into(),
             /*
              * An API key only. The sign-in ran everyone's calls on one shared Google Cloud

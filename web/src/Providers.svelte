@@ -3,10 +3,10 @@
   type Route={provider:string,model:string,consent:boolean};
   let {route=$bindable(),disabled}:{route:Route,disabled:boolean}=$props();
   const local={provider:'ollama',model:'qwen2.5-coder:7b',consent:false};
-  const endpoints:Record<string,string>={google:ENDPOINT_PRESETS.google.baseUrl,ollama:'http://127.0.0.1:11434',openai:'https://api.openai.com/v1'};
+  const endpoints:Record<string,string>={antigravity:'https://accounts.google.com',google:ENDPOINT_PRESETS.google.baseUrl,ollama:'http://127.0.0.1:11434',openai:'https://api.openai.com/v1'};
   let dialog:HTMLDialogElement;
   let providers=$state<{id:string,name:string,summary:string}[]>([]);
-  let provider=$state('google'),key=$state(''),model=$state(''),error=$state('');
+  let provider=$state('antigravity'),key=$state(''),model=$state(''),error=$state('');
   let models=$state<string[]>([]),consent=$state(false),busy=$state(false);
   let connected=$state<Record<string,boolean>>({});
   let ready=$derived(endpointReady(endpointIdentity(endpoints[provider]),model,provider!=='ollama','',!!connected[provider]));
@@ -33,8 +33,8 @@
       if(action==='status'){
         for(;;){
           const s=await api('status');
-          providers=s.providers;connected={google:s.google,openai:s.openai};
-          if(!popup||!s.waiting||!dialog.open||popup.closed){if(popup&&s.error)error=s.error;break;}
+          providers=s.providers;connected={antigravity:s.antigravity,google:s.google,openai:s.openai};
+          if(!popup||!s.waiting||!dialog.open){if(popup&&s.error)error=s.error;break;}
           await new Promise(resolve=>setTimeout(resolve,1200));
         }
       }else if(action==='disconnect'){
@@ -52,7 +52,7 @@
     finally{busy=false;key='';}
   }
 </script>
-<button class="picker" aria-label="Manage providers" title={"Manage providers · "+route.model} disabled={disabled||busy} onclick={()=>{choose('google');dialog.showModal();void run('status')}}>{route.provider==='ollama'?'Local':route.provider==='google'?'Gemini':'ChatGPT'} · {route.model} ▾</button>
+<button class="picker" aria-label="Manage providers" title={"Manage providers · "+route.model} disabled={disabled||busy} onclick={()=>{choose('antigravity');dialog.showModal();void run('status')}}>{route.provider==='ollama'?'Local':(route.provider==='google'||route.provider==='antigravity')?'Gemini':'ChatGPT'} · {route.model} ▾</button>
 <dialog bind:this={dialog} onclose={()=>key=''} aria-label="Model providers">
   <button class="close" aria-label="Close providers" onclick={()=>dialog.close()}>×</button>
   <h2>Model providers</h2>
@@ -67,7 +67,10 @@
   {#if connected[provider]&&provider!=='ollama'}
     <button disabled={busy} onclick={()=>run('disconnect')}>Disconnect</button>
   {/if}
-  {#if provider==='openai'&&!connected.openai}
+  {#if provider==='antigravity'&&!connected.antigravity}
+    <button disabled={busy} onclick={()=>run('login')}>Sign in with Google</button>
+    <button disabled={busy} onclick={()=>run('models')}>Use saved sign-in</button>
+  {:else if provider==='openai'&&!connected.openai}
     <button disabled={busy} onclick={()=>run('login')}>Sign in with ChatGPT</button>
   {:else}
     <button disabled={busy||(provider==='google'&&!connected.google&&!key.trim())} onclick={()=>run('models')}>Load models</button>
@@ -76,7 +79,7 @@
     <select aria-label="Available models" bind:value={model}>{#each models as m}<option>{m}</option>{/each}</select>
   {/if}
   {#if provider!=='ollama'}
-    <p>Credentials stay in memory until disconnect or server shutdown.</p>
+    <p>{provider==='antigravity'?'Google CLI saves sign-in in a separate local profile. Disconnect stops use in this session.':'Credentials stay in memory until disconnect or server shutdown.'}</p>
     <label><input type="checkbox" bind:checked={consent}/> Send instructions, scene context and live text drafts to this provider. Audio stays local. API charges may apply.</label>
   {/if}
   {#if busy}<p>Connecting…</p>{/if}

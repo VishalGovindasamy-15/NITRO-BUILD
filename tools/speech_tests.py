@@ -51,6 +51,9 @@ class CorrectionTests(unittest.TestCase):
         self.assertTrue(tracker._valid)
         tracker.feed(loud,loud+silent+loud)
         self.assertIsNone(tracker.take())
+    def test_joined_first_size(self):
+        self.assertEqual(normalize('a box called plate240 by 120 by 15 mm'),'a box called plate 240 by 120 by 15 mm')
+        self.assertEqual(normalize('a box called plate2 240 by 120 by 15 mm'),'a box called plate2 240 by 120 by 15 mm')
     def test_compact_dimensions(self):
         self.assertEqual(normalize('800x60x900mm'),'800 by 60 by 900 mm')
         self.assertIn('[check coordinates]',normalize('centered at 0060mm'))

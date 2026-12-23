@@ -2,6 +2,8 @@ import {test,expect} from '@playwright/test';
 test('Gemini first and installed local models',async({page})=>{
   await page.goto('/');
   await page.getByLabel('Manage providers').click();
+  await expect(page.getByRole('button',{name:'Sign in with Google'})).toBeVisible();
+  await page.getByRole('button',{name:'Gemini API',exact:true}).click();
   const dialog=page.getByRole('dialog');
   await expect(dialog.getByLabel('Gemini API key')).toHaveAttribute('type','password');
   await expect(dialog.getByText('Use model')).toBeDisabled();
@@ -18,6 +20,8 @@ test('Gemini consent before sending modeling instructions',async({page})=>{
   });
   await page.goto('/');
   await page.getByLabel('Manage providers').click();
+  await expect(page.getByRole('button',{name:'Sign in with Google'})).toBeVisible();
+  await page.getByRole('button',{name:'Gemini API',exact:true}).click();
   await page.getByLabel('Gemini API key').fill('mock');
   await page.getByText('Load models').click();
   await expect(page.getByLabel('Available models')).toHaveValue('gemini-test');
@@ -43,6 +47,8 @@ test('Google preset must be listed, keys clear on error, narrow screens fit',asy
   });
   await page.goto('/');
   await page.getByLabel('Manage providers').click();
+  await expect(page.getByRole('button',{name:'Sign in with Google'})).toBeVisible();
+  await page.getByRole('button',{name:'Gemini API',exact:true}).click();
   const key=page.getByLabel('Gemini API key');
   await key.fill('invalid-fixture');
   await page.getByText('Load models').click();

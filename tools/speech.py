@@ -45,6 +45,8 @@ def normalize(text):
             text=prefix+'('+', '.join(choices.pop())+') '+unit
         else:
             return normalize(prefix.strip())+' [check coordinates] '+coords+' '+unit
+    # Separate a fused first measurement only when the other two sizes and unit follow it.
+    text=re.sub(r'\b((?:called|named) [a-z_]+)(\d+(?:\.\d+)?)(?= by \d+(?:\.\d+)? by \d+(?:\.\d+)? (?:mm|cm|m|in|millimeters?|centimeters?|meters?|inches)\b)',r'\1 \2',text)
     text=alpha2digit(text,'en',threshold=0)
     for pattern,unit in [('millimet(?:er|re)s?','mm'),('centimet(?:er|re)s?','cm'),('met(?:er|re)s?','m'),('inch(?:es)?','in')]:
         text=re.sub(r'\b'+pattern+r'\b',unit,text)

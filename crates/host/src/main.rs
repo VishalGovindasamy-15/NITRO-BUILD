@@ -1,6 +1,7 @@
 mod catalogue;
 mod chatgpt_sign_in;
 mod drafts;
+mod gemini;
 mod loopback_redirect;
 mod provider_oauth;
 mod providers;

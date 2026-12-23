@@ -11,6 +11,9 @@ const OPENAI: &str = "https://api.openai.com/v1";
 const LOCAL: &str = "http://127.0.0.1:11434";
 #[derive(Default)]
 pub struct Accounts {
+    pub gemini: bool,
+    pub connecting: Option<tokio::task::JoinHandle<()>>,
+    pub gemini_error: bool,
     google: Option<String>,
     plan: Option<String>,
     signing: Option<Arc<login::SignIn>>,
@@ -40,6 +43,7 @@ fn client() -> Result<reqwest::Client, String> {
 impl Accounts {
     fn token(&self, provider: &str) -> Option<String> {
         match provider {
+            "antigravity" if self.gemini => Some(String::new()),
             "google" => self.google.clone(),
             "openai" => self.plan.as_ref().and_then(|s| {
                 let v: Value = serde_json::from_str(s).ok()?;
@@ -54,7 +58,7 @@ impl Accounts {
         }
     }
     pub fn route(&self, provider: &str, model: &str, consent: bool) -> Result<Route, ApiError> {
-        if !matches!(provider, "google" | "ollama" | "openai")
+        if !matches!(provider, "antigravity" | "google" | "ollama" | "openai")
             || model.is_empty()
             || model.len() > 128
             || !model
@@ -84,12 +88,15 @@ pub async fn configure(
     Json(c): Json<Command>,
 ) -> Result<Json<Value>, ApiError> {
     let name = c.provider.as_str();
+    if name == "antigravity" && matches!(c.action.as_str(), "login" | "disconnect" | "models") {
+        return super::gemini::configure(app, &c.action).await;
+    }
     let token = {
         let mut a = app.accounts.lock().map_err(error)?;
         match c.action.as_str() {
             "status" => {
                 return Ok(Json(
-                    json!({"providers":catalogue::catalogue(),"google":a.google.is_some(),"openai":a.token("openai").is_some(),"waiting":a.signing.is_some(),"error":a.failure}),
+                    json!({"providers":catalogue::catalogue(),"google":a.google.is_some(),"openai":a.token("openai").is_some(),"antigravity":a.gemini,"waiting":if name=="antigravity"{a.connecting.is_some()}else{a.signing.is_some()},"error":if name=="antigravity"{a.gemini_error.then_some("Google sign-in did not finish.")}else{a.failure.as_deref()}}),
                 ))
             }
             "disconnect" => {
@@ -214,6 +221,23 @@ impl Provider for Route {
         request["model"] = json!(self.model);
         if self.provider == "ollama" {
             return Ollama.stream(request, emit).await;
+        }
+        if self.provider == "antigravity" {
+            let mut p = super::gemini::Session::start(
+                json!({"action":"prompt","model":self.model,"messages":request["messages"]}),
+            )
+            .await?;
+            loop {
+                let event = p.read().await?;
+                if event["done"] == true {
+                    return Ok(());
+                }
+                emit(
+                    event["delta"]
+                        .as_str()
+                        .ok_or("Missing Google model output")?,
+                )?;
+            }
         }
         let google = self.provider == "google";
         let (url, body) = if google {
